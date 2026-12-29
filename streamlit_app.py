@@ -3,7 +3,7 @@ import streamlit as st
 # 1. Define all pages explicitly using st.Page
 welcome_page = st.Page("pages/home.py", title="Welcome", default=True)
 home_page = st.Page("pages/home.py", title="Home")
-quiz_page = st.Page("pages/home.py", title="Quiz")
+quiz_page = st.Page("pages/quiz.py", title="Quiz")
 
 # 2. Register them in st.navigation (position="hidden" hides the default sidebar menu if you only want your selectbox)
 pg = st.navigation(
