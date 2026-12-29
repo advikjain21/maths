@@ -19,9 +19,9 @@ welcome_page = st.Page(
 )
 home_page = st.Page("pages/quiz1.py", title="Volume")
 quiz_page = st.Page("pages/quiz.py", title="Profit and Loss")
-page4 = st.Page("pages/file4.py", title="Chapter 4")  # <-- Added
-page5 = st.Page("pages/file5.py", title="Chapter 5")  # <-- Added
-page6 = st.Page("pages/file6.py", title="Chapter 6")  # <-- Added
+page4 = st.Page("pages/file4.py", title="Chapter 4")  
+page5 = st.Page("pages/file5.py", title="Chapter 5")  
+page6 = st.Page("pages/file6.py", title="Chapter 6")  
 
 # 2. EDIT HERE: Add page4, page5, page6 inside the brackets
 pg = st.navigation(
