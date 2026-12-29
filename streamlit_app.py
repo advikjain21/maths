@@ -8,7 +8,7 @@ st.write("Let's go ahead")
 
 city = st.selectbox(
     "Choose a city",
-    ["Delhi", "Mumbai", "Bengaluru"]
+    ["class1", "class2", "class3","class4","class5","class6","class7","class8"]
 )
 
-st.write("Selected city:", city)
+st.write("Selected class:", city)
