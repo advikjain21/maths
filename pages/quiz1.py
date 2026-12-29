@@ -1,6 +1,6 @@
 import streamlit as st
 
-st.header("factors and multiples")
+st.header("Profit and Loss")
 
 st.sidebar.title("Filters")
 
