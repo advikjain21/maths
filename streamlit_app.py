@@ -19,7 +19,8 @@ pages = {
 }
 
 st.title("Welcome to Mathematics")
-st.write("In this website we are going to learn maths for class 5")
+st.write("In this website we are going to learn maths for class 5")\
+st.write("Choose your respective chapter")
 
 selected = st.selectbox(
     "go to:",
