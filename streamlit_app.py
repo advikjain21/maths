@@ -13,12 +13,10 @@ pages = {
 }
 
 def navigate():
-    selected = (
-      st.session_state.page_selector
-      )
-    target_page = pages.get(selected)
-    if target_page:
-        st.switch_page(target_page)
+  selected = st.session_state.page_selector
+  target_page = pages.get(selected)
+  if target_page:
+    st.switch_page(target_page)
 
 st.selectbox(
     "go to:",
