@@ -23,4 +23,5 @@ st.selectbox(
     optiions=list(pages.keys()),
     key+"page_selector",
     on_change_navigate
+)
 
