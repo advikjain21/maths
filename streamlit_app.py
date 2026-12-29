@@ -18,6 +18,9 @@ pages = {
     "quiz": quiz_page,
 }
 
+st.title("Welcome to Mathematics")
+
+
 selected = st.selectbox(
     "go to:",
     options=list(pages.keys()),
