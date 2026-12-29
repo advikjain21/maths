@@ -20,7 +20,7 @@ def navigate():
 
 st.selectbox(
     "go to:",
-    optiions=list(pages.keys()),
+    options=list(pages.keys()),
     key="page_selector",
     on_change_navigate
 )
