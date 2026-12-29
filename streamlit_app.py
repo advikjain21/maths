@@ -8,7 +8,7 @@ st.write("Let's go ahead")
 
 pages = {
     "select a page...": None,
-    "home": "app.py",
+    "home": "home.py",
     "quiz": "pages/quiz.py",
 }
 
