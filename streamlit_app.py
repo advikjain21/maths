@@ -23,3 +23,7 @@ selected_class = st.selectbox(
 # Switch to the selected page immediately upon selection
 if selected_class:
     st.switch_page(pages[selected_class])
+
+clas1
+
+st.write("hj")
