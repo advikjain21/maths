@@ -1,17 +1,21 @@
-import os
 import streamlit as st
 
-st.title("Primary Mathematics")
-st.header("Welcome to Mathematics")
-st.write(
-    "In this website you are going to get your chapters according to your class"
-    " in a simple way."
-)
-st.write("Let's go ahead")
+# 1. Define all pages explicitly using st.Page
+welcome_page = st.Page("pages/welcome.py", title="Welcome", default=True)
+home_page = st.Page("pages/home.py", title="Home")
+quiz_page = st.Page("pages/quiz.py", title="Quiz")
 
+# 2. Register them in st.navigation (position="hidden" hides the default sidebar menu if you only want your selectbox)
+pg = st.navigation(
+    [welcome_page, home_page, quiz_page],
+    position="hidden",
+)
+
+# 3. Map your selectbox options directly to the st.Page objects
 pages = {
-    "home": "pages/home.py",  # Points to home.py inside the pages folder
-    "quiz": "pages/quiz.py",
+    "welcome": welcome_page,
+    "home": home_page,
+    "quiz": quiz_page,
 }
 
 selected = st.selectbox(
@@ -22,11 +26,7 @@ selected = st.selectbox(
 )
 
 if selected:
-  target = pages[selected]
-  if os.path.exists(target):
-    st.switch_page(target)
-  else:
-    st.error(
-        f"File not found: `{target}`. Make sure `home.py` is inside the"
-        " `pages` folder."
-    )
+  st.switch_page(pages[selected])
+
+# 4. Render the selected page
+pg.run()
