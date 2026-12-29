@@ -1,9 +1,9 @@
 import streamlit as st
 
 # 1. Define all pages explicitly using st.Page
-Factors and Multiple = st.Page("pages/home.py", title="Welcome", default=True)
-Volume = st.Page("pages/quiz1.py", title="Home")
-Profit and loss= st.Page("pages/quiz.py", title="Quiz")
+"factors and multiples" = st.Page("pages/home.py", title="Welcome", default=True)
+"Volume" = st.Page("pages/quiz1.py", title="Home")
+"Profit asnd Loss"= st.Page("pages/quiz.py", title="Quiz")
 
 # 2. Register them in st.navigation (position="hidden" hides the default sidebar menu if you only want your selectbox)
 pg = st.navigation(
