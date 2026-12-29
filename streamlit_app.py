@@ -10,7 +10,7 @@ st.write(
 st.write("Let's go ahead")
 
 pages = {
-    "home": "home.py",
+    "home": "streamlit_app.py",
     "quiz": "pages/quiz.py",
 }
 
