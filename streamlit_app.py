@@ -10,7 +10,7 @@ st.write(
 st.write("Let's go ahead")
 
 pages = {
-    "home": "streamlit_app.py",
+    "home": "pages/home.py",
     "quiz": "pages/quiz.py",
 }
 
@@ -27,6 +27,6 @@ if selected:
     st.switch_page(target)
   else:
     st.error(
-        f"File not found: `{target}`. Check your GitHub folder and file"
-        " names."
+        f"File not found: `{target}`. Make sure `home.py` is inside the"
+        " `pages` folder."
     )
