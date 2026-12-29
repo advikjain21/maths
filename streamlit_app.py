@@ -10,7 +10,7 @@ st.write(
 st.write("Let's go ahead")
 
 pages = {
-    "home": "pages/hat.py",  # Points to home.py inside the pages folder
+    "home": "pages/home.py",  # Points to home.py inside the pages folder
     "quiz": "pages/quiz.py",
 }
 
