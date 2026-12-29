@@ -22,6 +22,6 @@ st.selectbox(
     "go to:",
     options=list(pages.keys()),
     key="page_selector",
-    on_change_navigate
+    on_change=navigate
 )
 
