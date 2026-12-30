@@ -1,20 +1,43 @@
 import streamlit as st
 
-st.header("Factors and Multiples")
+factors_page = st.Page("pages/home.py", title="Factors and Multiples")
+volume_page = st.Page("pages/quiz1.py", title="Volume")
+profit_loss_page = st.Page("pages/quiz.py", title="Profit and Loss")
 
-# Using st.selectbox directly on the page so you don't have to open a collapsed sidebar
-category = st.selectbox(
-    "Choose Category:", ["Explanation", "Examples", "Quiz"]
+pg = st.navigation(
+    [factors_page, volume_page, profit_loss_page], position="hidden"
 )
 
-if category == "Explanation":
-  st.subheader("Explanation")
-  st.write("A factor divides a number completely without leaving a remainder.")
+pages = {
+    "Factors and Multiples": factors_page,
+    "Volume": volume_page,
+    "Profit and Loss": profit_loss_page,
+}
 
-elif category == "Examples":
-  st.subheader("Examples")
-  st.write("Factors of 12 are: 1, 2, 3, 4, 6, and 12.")
+if "active_chapter" not in st.session_state:
+  st.session_state.active_chapter = None
 
-elif category == "Quiz":
-  st.subheader("Quiz")
-  st.write("Question 1: What are the factors of 8?")
+if st.session_state.active_chapter is None:
+  st.title("Welcome to Mathematics")
+  st.write("In this website we are going to learn maths for class 5")
+  st.write("Choose your respective chapter")
+
+  selected = st.selectbox(
+      "go to:",
+      options=list(pages.keys()),
+      index=None,
+      placeholder="select a chapter...",
+  )
+
+  if selected:
+    st.session_state.active_chapter = selected
+    st.switch_page(pages[selected])
+else:
+  with st.sidebar:
+    st.title("Navigation")
+    if st.button("← Change Chapter"):
+      st.session_state.active_chapter = None
+      st.rerun()
+    st.divider()
+
+  pg.run()
