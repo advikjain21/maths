@@ -1,40 +1,41 @@
+
 import streamlit as st
 
-st.header("Profit and Loss")
+st.header("Volume")
 
 st.sidebar.divider()
 st.sidebar.subheader("Chapter Sections")
 category = st.sidebar.radio(
     "Choose Category:",
     ["Explanation", "Examples", "Quiz"],
-    key="pl_category_radio",
+    key="volume_category_radio",
 )
 
 if category == "Explanation":
   st.subheader("Explanation")
   st.write(
-      "When Selling Price (SP) is greater than Cost Price (CP), there is a Profit (Profit = SP - CP). "
-      "When Cost Price (CP) is greater than Selling Price (SP), there is a Loss (Loss = CP - SP)."
+      "Volume is the amount of 3D space occupied by a solid object. "
+      "For a cuboid, Volume = Length × Breadth × Height."
   )
 
 elif category == "Examples":
   st.subheader("Examples")
-  st.write("A book is bought for ₹120 (CP) and sold for ₹150 (SP).")
-  st.write("Since SP > CP, Profit = ₹150 - ₹120 = ₹30.")
+  st.write(
+      "Find the volume of a cuboid with Length = 5 cm, Breadth = 4 cm, and Height = 3 cm."
+  )
+  st.write("Volume = 5 × 4 × 3 = 60 cubic cm (cm³).")
 
 elif category == "Quiz":
   st.subheader("Quiz")
-  st.write(
-      "**Question 1: If Cost Price (CP) = ₹200 and Selling Price (SP) = ₹175, what is the result?**"
-  )
+  st.write("**Question 1: What is the volume of a cube with side 2 cm?**")
 
-  opt1 = st.checkbox("Profit of ₹25", key="pl_q1_opt1")
-  opt2 = st.checkbox("Loss of ₹25", key="pl_q1_opt2")
-  opt3 = st.checkbox("Profit of ₹375", key="pl_q1_opt3")
-  opt4 = st.checkbox("No Profit, No Loss", key="pl_q1_opt4")
+  opt1 = st.checkbox("6 cm³", key="vol_q1_opt1")
+  opt2 = st.checkbox("8 cm³", key="vol_q1_opt2")
+  opt3 = st.checkbox("4 cm³", key="vol_q1_opt3")
+  opt4 = st.checkbox("12 cm³", key="vol_q1_opt4")
 
-  if st.button("Check Answer", key="pl_q1_btn"):
+  if st.button("Check Answer", key="vol_q1_btn"):
     if opt2 and not opt1 and not opt3 and not opt4:
-      st.success("Correct! Since CP > SP, Loss = ₹200 - ₹175 = ₹25.")
+      st.success("Correct! Volume of a cube = 2 × 2 × 2 = 8 cm³.")
     else:
-      st.error("Incorrect. Try again! (Hint: Compare CP and SP first)")
+      st.error("Incorrect. Try again! (Hint: Multiply side × side × side)")
