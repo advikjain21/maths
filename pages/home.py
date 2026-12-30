@@ -1,48 +1,18 @@
 import streamlit as st
 
-st.header("factors and multiples")
+st.header("Factors and Multiples")
 
-st.sidebar.title("Filters")
-
-category = st.sidebar.selectbox(
-    "Choose Category",
-    ["Explanation", "Examples", "Quiz"]
+# Sidebar or main dropdown to switch between Explanation, Examples, and Quiz
+category = st.selectbox(
+    "Choose Section:", ["Explanation", "Examples", "Quiz"]
 )
 
-st.write("Selected:", category)
-
-import streamlit as st
-
-# 1. EDIT HERE: Add 3 new st.Page lines below your existing 3
-welcome_page = st.Page(
-    "pages/hhome/explanation.py", title="Explanation", default=True
-)
-home_page = st.Page("pages/hhome/example.py", title="example")
-quiz_page = st.Page("pages/hhome/quiz.py", title="quiz")
-
-# 2. EDIT HERE: Add page4, page5, page6 inside the brackets
-pg = st.navigation(
-    [welcome_page, home_page, quiz_page],  # <-- Edited
-    position="hidden",
-)
-
-# 3. EDIT HERE: Add your 3 new chapter names and variables to the dictionary
-pages = {
-    "explanation": welcome_page,
-    "example": home_page,
-    "quiz": quiz_page,
-   
-}
-
-selected = st.selectbox(
-    "go to:",
-    options=list(pages.keys()),
-    index=None,
-    placeholder="select a chapter...",
-)
-
-if selected:
-  st.switch_page(pages[selected])
-
-# 4. Render the selected page
-pg.run()
+if category == "Explanation":
+  st.subheader("Explanation")
+  st.write("A factor divides a number completely without leaving a remainder.")
+elif category == "Examples":
+  st.subheader("Examples")
+  st.write("Factors of 12 are: 1, 2, 3, 4, 6, and 12.")
+elif category == "Quiz":
+  st.subheader("Quiz")
+  st.write("Question 1: What are the factors of 8?")
