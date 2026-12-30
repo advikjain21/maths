@@ -125,7 +125,7 @@ elif category == "Quiz":
   st.divider()
 
   # Question 2
-  st.write("**Question 2: Which of the following is a prime number?**")
+  st.write("**Question 2: Which of the following is a smallest and even prime number?**")
   q2_opt1 = st.checkbox("1", key="fm_q2_opt1")
   q2_opt2 = st.checkbox("2", key="fm_q2_opt2")
   q2_opt3 = st.checkbox("9", key="fm_q2_opt3")
@@ -205,7 +205,7 @@ elif category == "Quiz":
     else:
       st.error("Question 1: Incorrect. Factors of 8 are 1, 2, 4, and 8.")
 
-    if q2_opt3 and q2_opt4 and not q2_opt1 and not q2_opt2:
+    if q2_opt2 and not q2_opt4 and not q2_opt1 and not q2_opt3:
       st.success("Question 2: Correct! 2 is the smallest and only even prime number.")
       score += 1
     else:
