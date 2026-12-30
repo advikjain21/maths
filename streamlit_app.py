@@ -22,7 +22,7 @@ def welcome_screen():
     st.switch_page(profit_loss_page)
 
 
-welcome_page = st.Page(welcome_screen, title="Home / Chapters", default=True)
+welcome_page = st.Page(welcome_screen, title="welcome", default=True)
 factors_page = st.Page("pages/home.py", title="Factors and Multiples")
 volume_page = st.Page("pages/quiz1.py", title="Volume")
 profit_loss_page = st.Page("pages/quiz.py", title="Profit and Loss")
