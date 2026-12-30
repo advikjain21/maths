@@ -28,7 +28,7 @@ welcome_page = st.Page(welcome_screen, title="Welcome", default=True)
 factors_page = st.Page("pages/home.py", title="Factors and Multiples")
 volume_page = st.Page("pages/quiz1.py", title="Volume")
 profit_loss_page = st.Page("pages/quiz.py", title="Profit and Loss")
-game_page = st.Page("maths/game.py", title="Game")
+game_page = st.Page("pages/game.py", title="Game")
 
 
 pg = st.navigation([welcome_page, factors_page, volume_page, profit_loss_page,game_page])
