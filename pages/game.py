@@ -4,147 +4,208 @@ import pygame
 import streamlit as st
 
 import random
+import streamlit as st
+import streamlit.components.v1 as components
 
-pygame.init()
-surface = pygame.Surface((400, 300))
-surface.fill((30, 30, 60))
-pygame.draw.circle(surface, (255, 200, 0), (200, 150), 50)
+st.subheader("Factor Catcher - Class 5 Maths")
+st.write(
+    "Use your **Left (←) and Right (→) arrow keys** (or click/tap inside the"
+    " box) to catch factors of the target number!"
+)
 
-# Convert the Pygame surface into an image Streamlit can display
-pygame.image.save(surface, "frame.png")
-st.image("frame.png")
+game_html = """
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    background-color: transparent;
+    font-family: Arial, sans-serif;
+  }
+  canvas {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    outline: none;
+  }
+</style>
+</head>
+<body>
+<canvas id="gameCanvas" width="640" height="520" tabindex="1"></canvas>
 
+<script>
+  const canvas = document.getElementById("gameCanvas");
+  const ctx = canvas.getContext("2d");
+  canvas.focus();
 
-# 1. Initialize Pygame
-pygame.init()
-WIDTH, HEIGHT = 640, 520
-screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("Factor Catcher - Class 5 Maths")
-clock = pygame.time.Clock()
+  // Colors matching your Pygame code
+  const WHITE = "#FFFFFF";
+  const BG_COLOR = "#192030";
+  const PLAYER_COLOR = "#46BE78";
+  const ORB_COLOR = "#F0BE3C";
+  const TEXT_COLOR = "#F0F0F0";
+  const GOOD_COLOR = "#5AE682";
+  const BAD_COLOR = "#F05A5A";
 
-font = pygame.font.SysFont("arial", 26, bold=True)
-small_font = pygame.font.SysFont("arial", 20)
+  // Game State
+  const TARGETS =;
+  let targetNum = TARGETS[Math.floor(Math.random() * TARGETS.length)];
+  let score = 0;
+  let lives = 3;
+  let feedbackText = "Click game & use Left/Right arrows to catch factors!";
+  let feedbackColor = TEXT_COLOR;
 
-# Colors
-WHITE = (255, 255, 255)
-BG_COLOR = (25, 32, 48)
-PLAYER_COLOR = (70, 190, 120)
-ORB_COLOR = (240, 190, 60)
-TEXT_COLOR = (240, 240, 240)
-GOOD_COLOR = (90, 230, 130)
-BAD_COLOR = (240, 90, 90)
+  // Player basket
+  const player = { x: canvas.width / 2 - 55, y: canvas.height - 55, w: 110, h: 22, speed: 7 };
+  const keys = { ArrowLeft: false, ArrowRight: false };
 
-# 2. Game State
-TARGETS = [12, 16, 18, 20, 24, 30]
-target_num = random.choice(TARGETS)
-score = 0
-lives = 3
-feedback_text = "Catch factors of the target! Dodge non-factors."
-feedback_color = TEXT_COLOR
+  function spawnOrb(target) {
+    const factors = [];
+    const nonFactors = [];
+    for (let d = 1; d <= target; d++) {
+      if (target % d === 0) factors.push(d);
+      else if (d > 1) nonFactors.push(d);
+    }
+    let val;
+    if (Math.random() < 0.5 || nonFactors.length === 0) {
+      val = factors[Math.floor(Math.random() * factors.length)];
+    } else {
+      val = nonFactors[Math.floor(Math.random() * nonFactors.length)];
+    }
+    return {
+      x: Math.floor(Math.random() * (canvas.width - 80)) + 40,
+      y: -25,
+      radius: 24,
+      val: val,
+      speed: 3.5
+    };
+  }
 
-# Player basket
-player = pygame.Rect(WIDTH // 2 - 55, HEIGHT - 55, 110, 22)
-player_speed = 7
+  let orb = spawnOrb(targetNum);
 
-# Falling number orb
-def spawn_orb(target):
-  # 50% chance to spawn a true factor, 50% chance for a non-factor
-  factors = [d for d in range(1, target + 1) if target % d == 0]
-  non_factors = [d for d in range(2, target) if target % d != 0]
+  // Keyboard & Mouse/Touch controls
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      keys[e.key] = true;
+    }
+    if ((e.key === "r" || e.key === "R") && lives <= 0) {
+      score = 0;
+      lives = 3;
+      targetNum = TARGETS[Math.floor(Math.random() * TARGETS.length)];
+      orb = spawnOrb(targetNum);
+      feedbackText = "New game! Catch the factors.";
+      feedbackColor = TEXT_COLOR;
+    }
+  });
 
-  if random.random() < 0.5 or not non_factors:
-    val = random.choice(factors)
-  else:
-    val = random.choice(non_factors)
+  window.addEventListener("keyup", (e) => {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      keys[e.key] = false;
+    }
+  });
 
-  x = random.randint(40, WIDTH - 40)
-  return {"x": x, "y": -25, "radius": 24, "val": val, "speed": 4}
+  // Also allow moving basket with mouse/finger on mobile
+  canvas.addEventListener("mousemove", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mouseX = e.clientX - rect.left;
+    player.x = Math.max(10, Math.min(canvas.width - player.w - 10, mouseX - player.w / 2));
+  });
 
-orb = spawn_orb(target_num)
+  function update() {
+    if (lives <= 0) return;
 
-# 3. Main Game Loop
-running = True
-while running:
-  clock.tick(60)
+    if (keys.ArrowLeft && player.x > 10) player.x -= player.speed;
+    if (keys.ArrowRight && player.x + player.w < canvas.width - 10) player.x += player.speed;
 
-  for event in pygame.event.get():
-    if event.type == pygame.QUIT:
-      running = False
-    if event.type == pygame.KEYDOWN and lives <= 0 and event.key == pygame.K_r:
-      # Restart game on 'R'
-      score = 0
-      lives = 3
-      target_num = random.choice(TARGETS)
-      orb = spawn_orb(target_num)
-      feedback_text = "New game! Catch the factors."
-      feedback_color = TEXT_COLOR
+    orb.y += orb.speed;
 
-  if lives > 0:
-    # Move player with Left / Right arrow keys
-    keys = pygame.key.get_pressed()
-    if keys[pygame.K_LEFT] and player.left > 10:
-      player.x -= player_speed
-    if keys[pygame.K_RIGHT] and player.right < WIDTH - 10:
-      player.x += player_speed
+    // Collision check
+    const hitX = orb.x + orb.radius > player.x && orb.x - orb.radius < player.x + player.w;
+    const hitY = orb.y + orb.radius > player.y && orb.y - orb.radius < player.y + player.h;
 
-    # Move falling number
-    orb["y"] += orb["speed"]
-    orb_rect = pygame.Rect(
-        orb["x"] - orb["radius"],
-        orb["y"] - orb["radius"],
-        orb["radius"] * 2,
-        orb["radius"] * 2,
-    )
+    if (hitX && hitY) {
+      const val = orb.val;
+      const q = Math.floor(targetNum / val);
+      const r = targetNum % val;
 
-    # Check collision with player basket
-    if player.colliderect(orb_rect):
-      val = orb["val"]
-      q, r = divmod(target_num, val)
-      if r == 0:
-        score += 10
-        feedback_text = f"Great! {target_num} ÷ {val} = {q} (remainder 0 → Factor!)"
-        feedback_color = GOOD_COLOR
-        # Pick a new target every 30 points
-        if score % 30 == 0:
-          target_num = random.choice(TARGETS)
-      else:
-        lives -= 1
-        feedback_text = f"Oops! {target_num} ÷ {val} = {q} rem {r} (Not a factor)"
-        feedback_color = BAD_COLOR
+      if (r === 0) {
+        score += 10;
+        feedbackText = `Great! ${targetNum} ÷ ${val} = ${q} (remainder 0 → Factor!)`;
+        feedbackColor = GOOD_COLOR;
+        if (score % 30 === 0) {
+          targetNum = TARGETS[Math.floor(Math.random() * TARGETS.length)];
+        }
+      } else {
+        lives -= 1;
+        feedbackText = `Oops! ${targetNum} ÷ ${val} = ${q} rem ${r} (Not a factor)`;
+        feedbackColor = BAD_COLOR;
+      }
+      orb = spawnOrb(targetNum);
+    } else if (orb.y - orb.radius > canvas.height) {
+      orb = spawnOrb(targetNum);
+    }
+  }
 
-      orb = spawn_orb(target_num)
+  function draw() {
+    ctx.fillStyle = BG_COLOR;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    # Respawn if missed off bottom of screen
-    elif orb["y"] - orb["radius"] > HEIGHT:
-      orb = spawn_orb(target_num)
+    // Header text
+    ctx.fillStyle = WHITE;
+    ctx.font = "bold 24px Arial";
+    ctx.textAlign = "left";
+    ctx.fillText(`Target Number: ${targetNum}`, 20, 38);
 
-  # 4. Draw Everything
-  screen.fill(BG_COLOR)
+    ctx.font = "18px Arial";
+    ctx.textAlign = "right";
+    ctx.fillText(`Score: ${score}  |  Lives: ${lives}`, canvas.width - 20, 38);
 
-  # Header info
-  target_surf = font.render(f"Target Number: {target_num}", True, WHITE)
-  stats_surf = small_font.render(f"Score: {score}   |   Lives: {lives}", True, WHITE)
-  fb_surf = small_font.render(feedback_text, True, feedback_color)
+    ctx.fillStyle = feedbackColor;
+    ctx.textAlign = "left";
+    ctx.fillText(feedbackText, 20, 72);
 
-  screen.blit(target_surf, (20, 15))
-  screen.blit(stats_surf, (WIDTH - 220, 20))
-  screen.blit(fb_surf, (20, 55))
+    if (lives > 0) {
+      // Basket
+      ctx.fillStyle = PLAYER_COLOR;
+      ctx.beginPath();
+      ctx.roundRect(player.x, player.y, player.w, player.h, 8);
+      ctx.fill();
 
-  if lives > 0:
-    # Draw basket
-    pygame.draw.rect(screen, PLAYER_COLOR, player, border_radius=8)
+      // Falling number orb
+      ctx.fillStyle = ORB_COLOR;
+      ctx.beginPath();
+      ctx.arc(orb.x, orb.y, orb.radius, 0, Math.PI * 2);
+      ctx.fill();
 
-    # Draw falling number circle
-    pygame.draw.circle(screen, ORB_COLOR, (orb["x"], int(orb["y"])), orb["radius"])
-    num_surf = font.render(str(orb["val"]), True, BG_COLOR)
-    num_rect = num_surf.get_rect(center=(orb["x"], int(orb["y"])))
-    screen.blit(num_surf, num_rect)
-  else:
-    over_surf = font.render(f"Game Over! Final Score: {score}", True, BAD_COLOR)
-    retry_surf = small_font.render("Press R to play again", True, WHITE)
-    screen.blit(over_surf, over_surf.get_rect(center=(WIDTH // 2, HEIGHT // 2 - 20)))
-    screen.blit(retry_surf, retry_surf.get_rect(center=(WIDTH // 2, HEIGHT // 2 + 25)))
+      ctx.fillStyle = BG_COLOR;
+      ctx.font = "bold 22px Arial";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(orb.val, orb.x, orb.y);
+    } else {
+      ctx.fillStyle = BAD_COLOR;
+      ctx.font = "bold 28px Arial";
+      ctx.textAlign = "center";
+      ctx.fillText(`Game Over! Final Score: ${score}`, canvas.width / 2, canvas.height / 2 - 15);
 
-  pygame.display.flip()
+      ctx.fillStyle = WHITE;
+      ctx.font = "20px Arial";
+      ctx.fillText("Press R to play again", canvas.width / 2, canvas.height / 2 + 25);
+    }
+  }
 
-pygame.quit()
+  function loop() {
+    update();
+    draw();
+    requestAnimationFrame(loop);
+  }
+  loop();
+</script>
+</body>
+</html>
+"""
+
+components.html(game_html, height=540)
