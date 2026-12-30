@@ -2,8 +2,8 @@ import streamlit as st
 
 st.header("Factors and Multiples")
 
-st.sidebar.title("Filters")
-category = st.sidebar.selectbox(
+# Using st.selectbox directly on the page so you don't have to open a collapsed sidebar
+category = st.selectbox(
     "Choose Category:", ["Explanation", "Examples", "Quiz"]
 )
 
@@ -18,4 +18,3 @@ elif category == "Examples":
 elif category == "Quiz":
   st.subheader("Quiz")
   st.write("Question 1: What are the factors of 8?")
-
