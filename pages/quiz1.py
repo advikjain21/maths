@@ -38,4 +38,3 @@ elif category == "Quiz":
       st.success("Correct! Volume of a cube = 2 × 2 × 2 = 8 cm³.")
     else:
       st.error("Incorrect. Try again! (Hint: Multiply side × side × side)")
-CP and SP first)")
