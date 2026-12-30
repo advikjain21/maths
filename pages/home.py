@@ -15,28 +15,23 @@ import streamlit as st
 
 # 1. EDIT HERE: Add 3 new st.Page lines below your existing 3
 welcome_page = st.Page(
-    "pages/home.py", title="Factors and Multiples", default=True
+    "pages/hhome/explanation.py", title="Explanation", default=True
 )
-home_page = st.Page("pages/quiz1.py", title="Volume")
-quiz_page = st.Page("pages/quiz.py", title="Profit and Loss")
-page4 = st.Page("pages/file4.py", title="Chapter 4")  
-page5 = st.Page("pages/file5.py", title="Chapter 5")  
-page6 = st.Page("pages/file6.py", title="Chapter 6")  
+home_page = st.Page("pages/hhome/example.py", title="example")
+quiz_page = st.Page("pages/hhome/quiz.py", title="quiz")
 
 # 2. EDIT HERE: Add page4, page5, page6 inside the brackets
 pg = st.navigation(
-    [welcome_page, home_page, quiz_page, page4, page5, page6],  # <-- Edited
+    [welcome_page, home_page, quiz_page],  # <-- Edited
     position="hidden",
 )
 
 # 3. EDIT HERE: Add your 3 new chapter names and variables to the dictionary
 pages = {
-    "Factors and Multiples": welcome_page,
-    "Volume": home_page,
-    "Profit and Loss": quiz_page,
-    "Chapter 4": page4,  # <-- Added
-    "Chapter 5": page5,  # <-- Added
-    "Chapter 6": page6,  # <-- Added
+    "explanation": welcome_page,
+    "example": home_page,
+    "quiz": quiz_page,
+   
 }
 
 selected = st.selectbox(
