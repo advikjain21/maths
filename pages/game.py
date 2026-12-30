@@ -1,5 +1,19 @@
-import random
+import os
+os.environ["SDL_VIDEODRIVER"] = "dummy"
 import pygame
+import streamlit as st
+
+import random
+
+pygame.init()
+surface = pygame.Surface((400, 300))
+surface.fill((30, 30, 60))
+pygame.draw.circle(surface, (255, 200, 0), (200, 150), 50)
+
+# Convert the Pygame surface into an image Streamlit can display
+pygame.image.save(surface, "frame.png")
+st.image("frame.png")
+
 
 # 1. Initialize Pygame
 pygame.init()
