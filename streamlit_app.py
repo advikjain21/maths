@@ -20,7 +20,7 @@ def welcome_screen():
     st.switch_page(volume_page)
   elif selected == "Profit and Loss":
     st.switch_page(profit_loss_page)
-  elif selected == "game"
+  elif selected == "game":
     st.switch_page(game_page)
 
 
