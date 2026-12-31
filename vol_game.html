@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { margin: 0; display: flex; justify-content: center; background: transparent; font-family: Arial, sans-serif; }
+  canvas { border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.35); outline: none; max-width: 100%; touch-action: none; }
+</style>
+</head>
+<body>
+<canvas id="game" width="760" height="520" tabindex="1"></canvas>
+<script>
+  const canvas = document.getElementById("game"), ctx = canvas.getContext("2d");
+  const SHIPS = new Array(
+    { q: "Cube: side = 2 cm", ans: 8, opts: new Array(6, 8, 4, 12) },
+    { q: "Cuboid: 5 × 3 × 2 cm", ans: 30, opts: new Array(10, 25, 30, 15) },
+    { q: "Cube: side = 3 m", ans: 27, opts: new Array(9, 18, 27, 36) },
+    { q: "Cuboid: 4 × 4 × 2 cm", ans: 32, opts: new Array(16, 24, 32, 10) },
+    { q: "Cube: side = 4 cm", ans: 64, opts: new Array(16, 48, 64, 12) },
+    { q: "Cuboid: 6 × 5 × 2 m", ans: 60, opts: new Array(13, 30, 60, 50) },
+    { q: "Cube: side = 5 cm", ans: 125, opts: new Array(25, 75, 100, 125) },
+    { q: "Cuboid: 10 × 4 × 2 cm", ans: 80, opts: new Array(16, 40, 80, 20) }
+  );
+  let lvl = 0, score = 0, lives = 3, orb = null, fb = "Catch the correct Volume!", fbCol = "#FFFFFF";
+  const basket = { x: 305, y: 455, w: 150, h: 34 }, keys = { left: false, right: false };
+
+  function spawn() {
+    const cur = SHIPS.at(lvl);
+    const val = cur.opts.at(Math.floor(Math.random() * cur.opts.length));
+    orb = { x: Math.floor(Math.random() * 620) + 70, y: 135, r: 28, val: val, sp: 2.3 + lvl * 0.25 };
+  }
+  function reset() { lvl = 0; score = 0; lives = 3; fb = "Catch the correct Volume!"; fbCol = "#FFF"; spawn(); }
+
+  window.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); keys.left = true; }
+    if (e.key === "ArrowRight") { e.preventDefault(); keys.right = true; }
+    if ((e.key === "r" || e.key === "R") && (lives <= 0 || lvl >= SHIPS.length)) reset();
+  });
+  window.addEventListener("keyup", e => { if (e.key === "ArrowLeft") keys.left = false; if (e.key === "ArrowRight") keys.right = false; });
+  function mv(cx) { const r = canvas.getBoundingClientRect(); basket.x = Math.max(20, Math.min(590, (cx - r.left) * (760 / r.width) - 75)); }
+  canvas.addEventListener("mousemove", e => mv(e.clientX));
+  canvas.addEventListener("touchmove", e => { e.preventDefault(); if (e.touches.length) mv(e.touches.item(0).clientX); }, { passive: false });
+  canvas.addEventListener("click", () => { if (lives <= 0 || lvl >= SHIPS.length) reset(); });
+  canvas.addEventListener("touchstart", e => { if (lives <= 0 || lvl >= SHIPS.length) { e.preventDefault(); reset(); } else if (e.touches.length) mv(e.touches.item(0).clientX); }, { passive: false });
+
+  function update() {
+    if (lives <= 0 || lvl >= SHIPS.length) return;
+    if (keys.left && basket.x > 20) basket.x -= 8;
+    if (keys.right && basket.x < 590) basket.x += 8;
+    orb.y += orb.sp;
+    if (orb.x + orb.r > basket.x && orb.x - orb.r < basket.x + basket.w && orb.y + orb.r > basket.y && orb.y - orb.r < basket.y + basket.h) {
+      const cur = SHIPS.at(lvl);
+      if (orb.val === cur.ans) {
+        score += 20; lvl++; fb = "Correct! Volume = " + cur.ans + " cubic units!"; fbCol = "#2ECC71";
+      } else {
+        lives--; fb = "Wrong! " + orb.val + " is not the volume of " + cur.q; fbCol = "#E74C3C";
+      }
+      if (lives > 0 && lvl < SHIPS.length) spawn();
+    } else if (orb.y > 540) spawn();
+  }
+
+  function draw() {
+    ctx.fillStyle = "#161C2E"; ctx.fillRect(0, 0, 760, 520);
+    ctx.fillStyle = "#222B45"; ctx.beginPath(); ctx.roundRect(15, 12, 730, 105, 14); ctx.fill();
+    const cur = SHIPS.at(Math.min(lvl, SHIPS.length - 1));
+    ctx.fillStyle = "#F1C40F"; ctx.font = "bold 24px Arial"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.fillText("Find Volume: " + cur.q, 30, 46);
+    ctx.fillStyle = "#FFF"; ctx.font = "bold 18px Arial"; ctx.textAlign = "right";
+    ctx.fillText("Level: " + Math.min(lvl + 1, 8) + "/8 | Score: " + score + " | " + "♥".repeat(Math.max(0, lives)), 730, 44);
+    ctx.fillStyle = fbCol; ctx.font = "16px Arial"; ctx.textAlign = "left"; ctx.fillText(fb, 30, 92);
+
+    if (lives > 0 && lvl < SHIPS.length) {
+      ctx.fillStyle = "#F1C40F"; ctx.beginPath(); ctx.arc(orb.x, orb.y, orb.r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#161C2E"; ctx.font = "bold 20px Arial"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(orb.val, orb.x, orb.y);
+      ctx.fillStyle = "#3498DB"; ctx.beginPath(); ctx.roundRect(basket.x, basket.y, basket.w, basket.h, 12); ctx.fill();
+      ctx.fillStyle = "#FFF"; ctx.font = "bold 14px Arial"; ctx.fillText("CATCH VOLUME", basket.x + 75, basket.y + 17);
+    } else {
+      ctx.fillStyle = "rgba(15,20,35,0.9)"; ctx.fillRect(0, 0, 760, 520);
+      ctx.fillStyle = lvl >= SHIPS.length ? "#2ECC71" : "#E74C3C"; ctx.font = "bold 30px Arial"; ctx.textAlign = "center";
+      ctx.fillText(lvl >= SHIPS.length ? "🎉 All Volume Levels Complete!" : "Game Over!", 380, 210);
+      ctx.fillStyle = "#FFF"; ctx.font = "bold 20px Arial"; ctx.fillText("Final Score: " + score, 380, 255);
+      ctx.fillStyle = "#2ECC71"; ctx.fillText("Tap Screen or Press R to Play Again", 380, 305);
+    }
+  }
+  function loop() { update(); draw(); requestAnimationFrame(loop); }
+  spawn(); loop();
+</script>
+</body>
+</html>
