@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+  *{box-sizing:border-box;user-select:none}
+  body{margin:0;background:transparent;font-family:monospace;color:#0f4;display:flex;justify-content:center}
+  #cab{width:100%;max-width:680px;background:#0b0c10;border:4px solid #0f4;padding:8px}
+  .hud{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:6px;flex-wrap:wrap;font-size:13px;font-weight:bold}
+  .box{background:#14181f;border:2px solid #0f4;padding:4px 8px}
+  button{color:#fff;border:2px solid #fff;padding:5px 8px;font-family:monospace;font-weight:bold;cursor:pointer}
+  canvas{width:100%;height:auto;display:block;background:#050508;border:2px solid #333;touch-action:none}
+  .sld{margin-top:8px;background:#14181f;border:2px solid #0ff;padding:8px;text-align:center;color:#0ff;font-size:12px;font-weight:bold}
+  input[type=range]{width:100%;margin-top:6px;accent-color:#fe0}
+</style>
+</head>
+<body>
+<div id="cab">
+  <div class="hud">
+    <div class="box" id="hL">LVL 1/5</div>
+    <div class="box" id="hS">SCORE:0</div>
+    <div class="box" id="hH">♥♥♥</div>
+    <div>
+      <button style="background:#0a4" onclick="startG()">START</button>
+      <button style="background:#f05" onclick="stopG()">STOP</button>
+      <button style="background:#08c" onclick="setupG()">RESTART</button>
+    </div>
+  </div>
+  <canvas id="c" width="640" height="380"></canvas>
+  <div class="sld">◄ SLIDE TO MOVE CATCHER ►<input type="range" id="sl" min="10" max="510" value="260"></div>
+</div>
+<script>
+const c=document.getElementById("c"),x=c.getContext("2d"),sl=document.getElementById("sl");
+const LVLS=;
+let tot=5,idx=0,scr=0,liv=3,st="SETUP",fac=,fnd=new Set(),orb=null,msg="",mc="#0f4";
+const pad={x:260,y:340,w:120,h:18};
+const getF=n=>{let a=;for(let d=1;d<=n;d++)if(n%d===0)a.push(d);return a};
+function hud(){document.getElementById("hL").innerText="LVL "+(Math.min(idx+1,tot))+"/"+tot;document.getElementById("hS").innerText="SCORE:"+scr;document.getElementById("hH").innerText="♥".repeat(Math.max(0,liv))+"♡".repeat(Math.max(0,3-liv))}
+function spn(){let t=LVLS[idx],u=fac.filter(f=>!fnd.has(f)),nf=;for(let d=2;d<t;d++)if(t%d!==0)nf.push(d);
+let v=(u.length&&(Math.random()<0.6||!nf.length))?u[Math.floor(Math.random()*u.length)]:nf[Math.floor(Math.random()*nf.length)];
+orb={x:Math.random()*(c.width-80)+40,y:95,r:19,v:v,sp:2.3+idx*0.3}}
+function load(i){idx=i;let t=LVLS[idx];fac=getF(t);fnd=new Set();st="PLAY";msg="GOING ON: LEVEL "+(idx+1)+"/"+tot+" - CATCH FACTORS OF "+t;mc="#0ff";hud();spn()}
+function startG(){scr=0;liv=3;load(0)}
+function stopG(){if(st==="PLAY"||st==="LSTOP")st="STOP"}
+function setupG(){scr=0;liv=3;idx=0;st="SETUP";hud()}
+sl.oninput=()=>pad.x=+sl.value;
+function mv(cx){let r=c.getBoundingClientRect();pad.x=Math.max(10,Math.min(c.width-pad.w-10,(cx-r.left)*(c.width/r.width)-pad.w/2));sl.value=Math.round(pad.x)}
+c.onmousemove=e=>{if(st==="PLAY")mv(e.clientX)};
+c.ontouchmove=e=>{e.preventDefault();if(st==="PLAY"&&e.touches)mv(e.touches.clientX)};
+function tap(cx,cy){let r=c.getBoundingClientRect(),tx=(cx-r.left)*(c.width/r.width),ty=(cy-r.top)*(c.height/r.height);
+if(st==="SETUP"){for(let i=1;i<=8;i++){let bx=75+(i-1)*62;if(tx>=bx&&tx<=bx+50&&ty>=165&&ty<=210){tot=i;hud();return}}if(ty>=240&&ty<=300)startG();return}
+if(st==="STOP"||st==="OVER"||st==="WON"){setupG();return}
+if(st==="LSTOP"){if(ty>245)stopG();else load(idx+1)}}
+c.onclick=e=>tap(e.clientX,e.clientY);
+c.ontouchstart=e=>{if(st!=="PLAY"&&e.touches){e.preventDefault();tap(e.touches.clientX,e.touches.clientY)}else if(e.touches)mv(e.touches.clientX)};
+function upd(){if(st!=="PLAY")return;orb.y+=orb.sp;
+if(orb.x+orb.r>pad.x&&orb.x-orb.r<pad.x+pad.w&&orb.y+orb.r>pad.y&&orb.y-orb.r<pad.y+pad.h){
+let t=LVLS[idx],v=orb.v,q=Math.floor(t/v),r=t%v;
+if(r===0){if(!fnd.has(v)){fnd.add(v);scr+=100;msg="HIT! "+t+"/"+v+"="+q+" (REM 0)";mc="#0f4"}else{scr+=20;msg="BONUS +20!";mc="#fe0"}}
+else{liv--;msg="MISS! "+t+"/"+v+"="+q+" REM "+r;mc="#f05"}
+hud();if(liv<=0){st="OVER";return}if(fnd.size===fac.length){scr+=250;hud();st=(idx+1<tot)?"LSTOP":"WON";return}spn()
+}else if(orb.y-orb.r>c.height)spn()}
+function drw(){x.fillStyle="#050508";x.fillRect(0,0,c.width,c.height);
+if(st==="SETUP"){x.textAlign="center";x.fillStyle="#fe0";x.font="bold 24px monospace";x.fillText("FACTOR CATCHER 1985",320,65);
+x.fillStyle="#0ff";x.font="bold 16px monospace";x.fillText("SELECT NUMBER OF LEVELS:",320,130);
+for(let i=1;i<=8;i++){let bx=75+(i-1)*62,ok=i===tot;x.fillStyle=ok?"#0f4":"#1a1a2e";x.fillRect(bx,165,50,45);x.strokeStyle="#fff";x.strokeRect(bx,165,50,45);x.fillStyle=ok?"#000":"#fff";x.font="bold 20px monospace";x.fillText(i,bx+25,195)}
+x.fillStyle="#0f4";x.fillRect(160,245,320,50);x.fillStyle="#000";x.font="bold 20px monospace";x.fillText("► START ("+tot+" LEVELS)",320,277)
+}else if(st==="PLAY"){let t=LVLS[idx];x.strokeStyle="#0f4";x.strokeRect(10,8,620,76);
+x.textAlign="left";x.fillStyle="#fe0";x.font="bold 18px monospace";x.fillText("TARGET: "+t,20,32);
+x.textAlign="right";x.fillStyle="#0f4";x.font="bold 15px monospace";x.fillText("GOING ON: LVL "+(idx+1)+"/"+tot,620,32);
+let sx=165;fac.forEach(f=>{let ok=fnd.has(f);x.fillStyle=ok?"#0f4":"#1a1a2e";x.fillRect(sx,15,28,22);x.fillStyle=ok?"#000":"#0ff";x.textAlign="center";x.font="bold 14px monospace";x.fillText(ok?f:"?",sx+14,31);sx+=33});
+x.textAlign="left";x.fillStyle=mc;x.font="bold 14px monospace";x.fillText(msg,20,72);
+x.fillStyle="#fe0";x.fillRect(orb.x-orb.r,orb.y-orb.r,orb.r*2,orb.r*2);x.fillStyle="#000";x.textAlign="center";x.font="bold 18px monospace";x.fillText(orb.v,orb.x,orb.y+6);
+x.fillStyle="#0ff";x.fillRect(pad.x,pad.y,pad.w,pad.h)
+}else if(st==="LSTOP"){x.textAlign="center";x.fillStyle="#0f4";x.font="bold 22px monospace";x.fillText("LEVEL "+(idx+1)+" OF "+tot+" CLEAR!",320,115);
+x.fillStyle="#fe0";x.font="15px monospace";x.fillText("FACTORS: ["+fac.join(", ")+"]",320,150);
+x.fillStyle="#0f4";x.fillRect(150,180,340,46);x.fillStyle="#000";x.font="bold 16px monospace";x.fillText("► TAP FOR LEVEL "+(idx+2)+"/"+tot,320,209);
+x.fillStyle="#f05";x.fillRect(150,245,340,44);x.fillStyle="#fff";x.fillText("■ STOP GAME HERE",320,273)
+}else{x.textAlign="center";x.fillStyle=st==="WON"?"#0f4":(st==="STOP"?"#fe0":"#f05");x.font="bold 24px monospace";
+x.fillText(st==="WON"?"ALL "+tot+" LEVELS CLEAR!":(st==="STOP"?"GAME STOPPED":"GAME OVER"),320,120);
+x.fillStyle="#fff";x.font="bold 16px monospace";x.fillText("FINAL SCORE: "+scr+" | LEVEL "+(idx+1)+"/"+tot,320,165);
+x.fillStyle="#0ff";x.fillRect(140,215,360,50);x.fillStyle="#000";x.font="bold 16px monospace";x.fillText("🔄 TAP TO CHOOSE LEVELS & RESTART",320,246)}}
+function loop(){upd();drw();requestAnimationFrame(loop)}hud();loop();
+</script>
+</body>
+</html>
