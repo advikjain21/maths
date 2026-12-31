@@ -212,6 +212,19 @@ elif category == "Quiz":
       score += 1
     else:
       st.error("Question 8: Incorrect. The total volume is 10 cm³.")
+elif category == "Game":
+  v_game = st.radio(
+      "Select Volume Arcade Game:",
+      ["🎮 Volume Builder Arcade", "🕹️ Volume Catcher 1985 (Retro)"],
+      horizontal=True,
+      key="vol_game_selector",
+  )
+  if v_game == "🎮 Volume Builder Arcade":
+    with open("vol_game.html", "r", encoding="utf-8") as f:
+      components.html(f.read(), height=540)
+  else:
+    with open("vol_retro.html", "r", encoding="utf-8") as f:
+      components.html(f.read(), height=500
 
     if q9_opt1 and not q9_opt2 and not q9_opt3 and not q9_opt4:
       st.success("Question 9: Correct! Box A (24 cm³) > Box B (20 cm³).")
