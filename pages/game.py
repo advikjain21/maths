@@ -1,282 +1,333 @@
-import random
 import streamlit as st
+import streamlit.components.v1 as components
 
-# 1. Retro Arcade Styling (Pure CSS inside Python)
-st.markdown(
-    """
-    <style>
-    @import url('https://googleapis.com');
-
-    .crt-box {
-        background-color: #050508;
-        border: 4px solid #00FF41;
-        box-shadow: 0 0 18px rgba(0, 255, 65, 0.45);
-        padding: 14px;
-        border-radius: 6px;
-        font-family: 'Press Start 2P', monospace;
-        color: #00FF41;
-        text-align: center;
-        margin-bottom: 10px;
-    }
-    .crt-title {
-        color: #FFE600;
-        font-size: 14px;
-        margin-bottom: 8px;
-        text-shadow: 2px 2px #FF0055;
-    }
-    .crt-hud {
-        color: #00F0FF;
-        font-size: 10px;
-        margin-bottom: 8px;
-    }
-    .crt-arena {
-        background-color: #0D1117;
-        border: 2px dashed #30363D;
-        padding: 10px;
-        margin: 10px 0;
-        font-family: monospace;
-        font-size: 16px;
-        line-height: 1.4;
-        color: #FFE600;
-    }
-    .crt-msg {
-        color: #FFFFFF;
-        font-size: 10px;
-        line-height: 1.5;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
+st.title("🕹️ Factor Catcher 1985")
+st.write(
+    "Choose your **Number of Levels**, press **START**, and slide the catcher"
+    " to collect all factors!"
 )
 
-# 2. 8 Progressive Stages
-STAGES = {
-    1: 12,
-    2: 16,
-    3: 18,
-    4: 20,
-    5: 24,
-    6: 28,
-    7: 30,
-    8: 36,
-}
+arcade_html = """
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+  body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: transparent;
+    font-family: 'Press Start 2P', monospace;
+  }
+  #cabinet {
+    width: 100%;
+    max-width: 720px;
+    background: #0B0C10;
+    border: 4px solid #00FF41;
+    box-shadow: 0 0 18px rgba(0, 255, 65, 0.45);
+    padding: 10px;
+  }
+  .hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    font-size: 10px;
+    color: #00FF41;
+  }
+  .hud-box {
+    background: #14181F;
+    border: 2px solid #00FF41;
+    padding: 6px 8px;
+  }
+  .btn-group {
+    display: flex;
+    gap: 6px;
+  }
+  .action-btn {
+    color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+    padding: 6px 9px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    cursor: pointer;
+  }
+  .action-btn:active { transform: translateY(2px); }
+  #startBtn { background: #00AA44; }
+  #stopBtn { background: #FF0055; }
+  #restartBtn { background: #0088CC; }
 
-LANES = 5
-ROWS = 5
+  canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #050508;
+    border: 2px solid #333;
+    touch-action: none;
+    image-rendering: pixelated;
+  }
+  .slider-panel {
+    margin-top: 10px;
+    background: #14181F;
+    border: 2px solid #00F0FF;
+    padding: 10px 14px;
+    text-align: center;
+  }
+  .slider-label {
+    color: #00F0FF;
+    font-size: 10px;
+    margin-bottom: 8px;
+    display: block;
+  }
+  input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    background: transparent;
+  }
+  input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 14px;
+    background: #1A1A2E;
+    border: 2px solid #00FF41;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 28px;
+    width: 44px;
+    background: #FFE600;
+    border: 3px solid #FF0055;
+    cursor: pointer;
+    margin-top: -9px;
+  }
+</style>
+</head>
+<body>
+<div id="cabinet">
+  <div class="hud">
+    <div class="hud-box" id="lvlHud">LEVEL: 1 / 5</div>
+    <div class="hud-box" id="scrHud">1UP: 0000</div>
+    <div class="hud-box" id="livHud">♥♥♥</div>
+    <div class="btn-group">
+      <button class="action-btn" id="startBtn" onclick="startGame()">START</button>
+      <button class="action-btn" id="stopBtn" onclick="stopGame()">STOP</button>
+      <button class="action-btn" id="restartBtn" onclick="goToSetup()">RESTART</button>
+    </div>
+  </div>
 
-def get_factors(n):
-  return sorted([d for d in range(1, n + 1) if n % d == 0])
+  <canvas id="game" width="680" height="410" tabindex="1"></canvas>
 
-def spawn_falling_number(target, found_set):
-  factors = get_factors(target)
-  unfound = [f for f in factors if f not in found_set]
-  non_factors = [d for d in range(2, target) if target % d != 0]
+  <div class="slider-panel">
+    <span class="slider-label">◄ SLIDE TO MOVE CATCHER ►</span>
+    <input type="range" id="paddleSlider" min="10" max="550" value="280">
+  </div>
+</div>
 
-  if unfound and (random.random() < 0.65 or not non_factors):
-    val = random.choice(unfound)
-  else:
-    val = random.choice(non_factors)
+<script>
+  const canvas = document.getElementById("game");
+  const ctx = canvas.getContext("2d");
+  const slider = document.getElementById("paddleSlider");
 
-  st.session_state.sl_orb_val = val
-  st.session_state.sl_orb_lane = random.randint(1, LANES)
-  st.session_state.sl_orb_row = 0
+  const ALL_LEVELS = [
+    { level: 1, target: 12, speed: 2.4 },
+    { level: 2, target: 16, speed: 2.7 },
+    { level: 3, target: 18, speed: 3.0 },
+    { level: 4, target: 20, speed: 3.3 },
+    { level: 5, target: 24, speed: 3.6 },
+    { level: 6, target: 28, speed: 3.9 },
+    { level: 7, target: 30, speed: 4.2 },
+    { level: 8, target: 36, speed: 4.5 }
+  ];
 
-def reset_slider_game():
-  st.session_state.sl_stage = 1
-  st.session_state.sl_score = 0
-  st.session_state.sl_lives = 3
-  st.session_state.sl_found = set()
-  st.session_state.sl_stopped = False
-  st.session_state.sl_msg = f"STAGE 1: CATCH ALL FACTORS OF {STAGES[1]}!"
-  spawn_falling_number(STAGES[1], set())
+  const stars = Array.from({ length: 30 }, () => ({
+    x: Math.random() * 680,
+    y: Math.random() * 410,
+    s: Math.random() < 0.5 ? 2 : 3,
+    v: 0.4 + Math.random() * 0.7
+  }));
 
-# 3. Initialize Game Memory
-if "sl_stage" not in st.session_state:
-  reset_slider_game()
+  let totalLevels = 5;
+  let levelIdx = 0;
+  let score = 0;
+  let lives = 3;
+  let state = "SETUP"; // SETUP, PLAYING, LEVEL_STOP, STOPPED, GAME_OVER, WON
+  let blink = 0;
+  let factors = [];
+  let found = new Set();
+  let orb = null;
+  let msg = "";
+  let msgColor = "#00FF41";
 
-stage = st.session_state.sl_stage
-target = STAGES[stage]
-actual_factors = get_factors(target)
-hearts = "♥ " * st.session_state.sl_lives + "♡ " * (3 - st.session_state.sl_lives)
-slots_display = " ".join(
-    [f"[{f}]" if f in st.session_state.sl_found else "[?]" for f in actual_factors]
-)
+  const paddle = { x: 280, y: 365, w: 120, h: 20, speed: 8 };
+  const keys = { left: false, right: false };
 
-# 4. Top Mobile Touch Buttons: STOP and RESTART (Always accessible on phones!)
-top_b1, top_b2 = st.columns(2)
-if top_b1.button("🛑 STOP GAME", key="top_stop_btn", use_container_width=True):
-  st.session_state.sl_stopped = True
-  st.rerun()
+  function getFactors(n) {
+    const arr = [];
+    for (let d = 1; d <= n; d++) if (n % d === 0) arr.push(d);
+    return arr;
+  }
 
-if top_b2.button("🔄 RESTART GAME", key="top_restart_btn", use_container_width=True):
-  reset_slider_game()
-  st.rerun()
+  function updateHud() {
+    const currentNum = Math.min(levelIdx + 1, totalLevels);
+    document.getElementById("lvlHud").innerText = "LEVEL: " + currentNum + " / " + totalLevels;
+    document.getElementById("scrHud").innerText = "1UP:" + String(score).padStart(4, "0");
+    document.getElementById("livHud").innerText = "♥".repeat(Math.max(0, lives)) + "♡".repeat(Math.max(0, 3 - lives));
+  }
 
-# 5. Stopped State
-if st.session_state.sl_stopped:
-  st.warning(
-      f"**GAME STOPPED AT STAGE {stage}** | FINAL SCORE:"
-      f" **{st.session_state.sl_score:04d}** | FACTORS OF {target}:"
-      f" **{actual_factors}**"
-  )
-  if st.button(
-      "▶️ TAP HERE TO START AGAIN",
-      key="sl_restart_stop",
-      type="primary",
-      use_container_width=True,
-  ):
-    reset_slider_game()
-    st.rerun()
+  function spawnOrb() {
+    const target = ALL_LEVELS[levelIdx].target;
+    const unfound = factors.filter(f => !found.has(f));
+    const nonFactors = [];
+    for (let d = 2; d < target; d++) if (target % d !== 0) nonFactors.push(d);
+    const val = (unfound.length > 0 && (Math.random() < 0.6 || nonFactors.length === 0))
+      ? unfound[Math.floor(Math.random() * unfound.length)]
+      : nonFactors[Math.floor(Math.random() * nonFactors.length)];
+    orb = { x: Math.floor(Math.random() * (canvas.width - 90)) + 45, y: 112, r: 20, val: val, speed: ALL_LEVELS[levelIdx].speed };
+  }
 
-# 6. Game Over State
-elif st.session_state.sl_lives <= 0:
-  st.error(
-      f"**GAME OVER!** FINAL SCORE: **{st.session_state.sl_score:04d}** |"
-      f" FACTORS OF {target} WERE: **{actual_factors}**"
-  )
-  if st.button(
-      "🔄 TAP HERE TO RESTART",
-      key="sl_restart_over",
-      type="primary",
-      use_container_width=True,
-  ):
-    reset_slider_game()
-    st.rerun()
+  function loadLevel(idx) {
+    levelIdx = idx;
+    const target = ALL_LEVELS[levelIdx].target;
+    factors = getFactors(target);
+    found = new Set();
+    state = "PLAYING";
+    msg = "LEVEL " + (levelIdx + 1) + " OF " + totalLevels + ": CATCH FACTORS OF " + target;
+    msgColor = "#00F0FF";
+    updateHud();
+    spawnOrb();
+  }
 
-# 7. Stage Complete State
-elif len(st.session_state.sl_found) == len(actual_factors):
-  st.balloons()
-  if stage < len(STAGES):
-    st.success(
-        f"⭐ **STAGE {stage} CLEAR!** ALL FACTORS OF {target} CAUGHT:"
-        f" **{actual_factors}**"
-    )
-    c1, c2 = st.columns(2)
-    if c1.button(
-        f"▶️ STAGE {stage + 1}",
-        key="sl_next_stage",
-        type="primary",
-        use_container_width=True,
-    ):
-      st.session_state.sl_stage += 1
-      next_t = STAGES[st.session_state.sl_stage]
-      st.session_state.sl_found = set()
-      st.session_state.sl_msg = (
-          f"STAGE {st.session_state.sl_stage}: CATCH FACTORS OF {next_t}!"
-      )
-      spawn_falling_number(next_t, set())
-      st.rerun()
+  function startGame() {
+    score = 0;
+    lives = 3;
+    loadLevel(0);
+  }
 
-    if c2.button("🛑 STOP HERE", key="sl_stop_stage", use_container_width=True):
-      st.session_state.sl_stopped = True
-      st.rerun()
-  else:
-    st.success(
-        f"🏆 **ALL 8 STAGES CLEARED! FINAL SCORE: {st.session_state.sl_score:04d}**"
-    )
-    if st.button(
-        "🔄 TAP TO PLAY AGAIN FROM STAGE 1",
-        key="sl_win_restart",
-        type="primary",
-        use_container_width=True,
-    ):
-      reset_slider_game()
-      st.rerun()
+  function stopGame() {
+    if (state === "PLAYING" || state === "LEVEL_STOP") {
+      state = "STOPPED";
+    }
+  }
 
-# 8. Active Slider Gameplay
-else:
-  paddle_lane = st.slider(
-      "🕹️ SLIDE TO MOVE CATCHER (LANE 1 – 5):",
-      min_value=1,
-      max_value=LANES,
-      value=3,
-      key="sl_paddle_slider",
-  )
+  function goToSetup() {
+    score = 0;
+    lives = 3;
+    levelIdx = 0;
+    state = "SETUP";
+    updateHud();
+  }
 
-  # Build 5-lane x 5-row visual arcade grid
-  grid_lines = []
-  for r in range(ROWS - 1):
-    row_cells = []
-    for c in range(1, LANES + 1):
-      if r == st.session_state.sl_orb_row and c == st.session_state.sl_orb_lane:
-        row_cells.append(f"[{st.session_state.sl_orb_val:^3}]")
-      else:
-        row_cells.append("  .  ")
-    grid_lines.append("".join(row_cells))
+  slider.addEventListener("input", () => {
+    paddle.x = Number(slider.value);
+  });
 
-  paddle_cells = [
-      "[===]" if c == paddle_lane else "  _  " for c in range(1, LANES + 1)
-  ]
-  grid_lines.append("".join(paddle_cells))
-  arena_text = "<br>".join(grid_lines)
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); keys.left = true; }
+    if (e.key === "ArrowRight") { e.preventDefault(); keys.right = true; }
+  });
+  window.addEventListener("keyup", (e) => {
+    if (e.key === "ArrowLeft") keys.left = false;
+    if (e.key === "ArrowRight") keys.right = false;
+  });
 
-  st.markdown(
-      f"""
-      <div class="crt-box">
-          <div class="crt-title">🕹️ FACTOR CATCHER 1985 🕹️</div>
-          <div class="crt-hud">
-              STAGE {stage}/{len(STAGES)} &nbsp;|&nbsp; 1UP: {st.session_state.sl_score:04d} &nbsp;|&nbsp; {hearts}
-          </div>
-          <div style="color:#FFE600; font-size:12px; margin:6px 0;">
-              TARGET: {target} &nbsp; {slots_display}
-          </div>
-          <div class="crt-arena">{arena_text}</div>
-          <div class="crt-msg">{st.session_state.sl_msg}</div>
-      </div>
-      """,
-      unsafe_allow_html=True,
-  )
+  function movePaddle(clientX) {
+    const rect = canvas.getBoundingClientRect();
+    const x = (clientX - rect.left) * (canvas.width / rect.width);
+    paddle.x = Math.max(10, Math.min(canvas.width - paddle.w - 10, x - paddle.w / 2));
+    slider.value = Math.round(paddle.x);
+  }
 
-  # Mobile Action Buttons
-  b1, b2 = st.columns(2)
-  step_clicked = b1.button(
-      "⬇️ DROP 1 STEP", key="sl_step_btn", use_container_width=True
-  )
-  catch_clicked = b2.button(
-      "⚡ DROP ALL THE WAY",
-      key="sl_drop_btn",
-      type="primary",
-      use_container_width=True,
-  )
+  canvas.addEventListener("mousemove", (e) => { if (state === "PLAYING") movePaddle(e.clientX); });
+  canvas.addEventListener("touchmove", (e) => {
+    e.preventDefault();
+    if (state === "PLAYING" && e.touches.length > 0) movePaddle(e.touches[0].clientX);
+  }, { passive: false });
 
-  if step_clicked or catch_clicked:
-    if catch_clicked:
-      st.session_state.sl_orb_row = ROWS - 1
-    else:
-      st.session_state.sl_orb_row += 1
+  function handleCanvasTap(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    const tapX = (clientX - rect.left) * (canvas.width / rect.width);
+    const tapY = (clientY - rect.top) * (canvas.height / rect.height);
 
-    if st.session_state.sl_orb_row >= ROWS - 1:
-      val = st.session_state.sl_orb_val
-      q, r = divmod(target, val)
+    if (state === "SETUP") {
+      // Check if user tapped one of the 1..8 Level boxes
+      for (let i = 1; i <= 8; i++) {
+        const bx = 95 + (i - 1) * 62;
+        const by = 185;
+        if (tapX >= bx && tapX <= bx + 50 && tapY >= by && tapY <= by + 46) {
+          totalLevels = i;
+          updateHud();
+          return;
+        }
+      }
+      // Check if user tapped the START GAME button on screen
+      if (tapY >= 265 && tapY <= 330) {
+        startGame();
+      }
+      return;
+    }
 
-      if st.session_state.sl_orb_lane == paddle_lane:
-        if r == 0:
-          if val not in st.session_state.sl_found:
-            st.session_state.sl_found.add(val)
-            st.session_state.sl_score += 100
-            st.session_state.sl_msg = (
-                f"CAUGHT {val}! {target} / {val} = {q} (REM 0) -> FACTOR!"
-            )
-          else:
-            st.session_state.sl_score += 20
-            st.session_state.sl_msg = f"ALREADY CAUGHT {val}! +20 BONUS"
-        else:
-          st.session_state.sl_lives -= 1
-          st.session_state.sl_msg = (
-              f"OUCH! {target} / {val} = {q} REM {r} (NOT A FACTOR!)"
-          )
-      else:
-        if r == 0:
-          st.session_state.sl_msg = (
-              f"MISSED FACTOR {val}! SLIDE UNDER IT NEXT TIME."
-          )
-        else:
-          st.session_state.sl_score += 10
-          st.session_state.sl_msg = (
-              f"GOOD DODGE! {val} IS NOT A FACTOR OF {target} (+10)"
-          )
+    if (state === "STOPPED" || state === "GAME_OVER" || state === "WON") {
+      goToSetup();
+      return;
+    }
 
-      spawn_falling_number(target, st.session_state.sl_found)
+    if (state === "LEVEL_STOP") {
+      if (tapY > 265) {
+        stopGame();
+      } else {
+        loadLevel(levelIdx + 1);
+      }
+    }
+  }
 
-    st.rerun()
+  canvas.addEventListener("click", (e) => handleCanvasTap(e.clientX, e.clientY));
+  canvas.addEventListener("touchstart", (e) => {
+    if (state !== "PLAYING" && e.touches.length > 0) {
+      e.preventDefault();
+      handleCanvasTap(e.touches[0].clientX, e.touches[0].clientY);
+    } else if (e.touches.length > 0) {
+      movePaddle(e.touches[0].clientX);
+    }
+  }, { passive: false });
 
+  function update() {
+    blink = (blink + 1) % 60;
+    stars.forEach(st => { st.y += st.v; if (st.y > canvas.height) { st.y = 0; st.x = Math.random() * canvas.width; } });
+
+    if (state !== "PLAYING") return;
+
+    if (keys.left && paddle.x > 10) { paddle.x -= paddle.speed; slider.value = Math.round(paddle.x); }
+    if (keys.right && paddle.x + paddle.w < canvas.width - 10) { paddle.x += paddle.speed; slider.value = Math.round(paddle.x); }
+
+    orb.y += orb.speed;
+    const hitX = orb.x + orb.r > paddle.x && orb.x - orb.r < paddle.x + paddle.w;
+    const hitY = orb.y + orb.r > paddle.y && orb.y - orb.r < paddle.y + paddle.h;
+
+    if (hitX && hitY) {
+      const target = ALL_LEVELS[levelIdx].target, val = orb.val, q = Math.floor(target / val), r = target % val;
+      if (r === 0) {
+        if (!found.has(val)) {
+          found.add(val);
+          score += 100;
+          msg = "HIT! " + target + " / " + val + " = " + q + " (REM 0)";
+          msgColor = "#00FF41";
+        } else {
+          score += 20;
+          msg = "BONUS! " + val + " ALREADY LOCKED +20";
+          msgColor = "#FFE600";
+        }
+      } else {
+        lives -= 1;
+        msg = "MISS! " + target + " / " + val + " = " + q + " REM " + r;
+        msgColor = "#FF0055";
+      }
+
+      updateHud();
+      if (lives <= 0) { state = "GAME_OVER"; return; }
+      if (found.size === factors.length) {
