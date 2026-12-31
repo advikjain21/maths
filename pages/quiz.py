@@ -232,3 +232,17 @@ elif category == "Quiz":
       st.error("Question 9: Incorrect. Profit = ₹1,050 - ₹900 = ₹150.")
 
     st.info(f"**Your Final Score: {score} / 9**")
+elif category == "Game":
+  pl_game = st.radio(
+      "Select Profit & Loss Arcade Game:",
+      ["🎮 Profit & Loss Builder Arcade", "🕹️ Profit & Loss 1985 (Retro)"],
+      horizontal=True,
+      key="pl_game_selector",
+  )
+  if pl_game == "🎮 Profit & Loss Builder Arcade":
+    with open("pl_game.html", "r", encoding="utf-8") as f:
+      components.html(f.read(), height=540)
+  else:
+    with open("pl_retro.html", "r", encoding="utf-8") as f:
+      components.html(f.read(), height=500)
+
