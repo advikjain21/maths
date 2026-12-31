@@ -116,10 +116,7 @@ elif category == "Examples":
 elif category == "Quiz":
   st.subheader("Quiz: Factors and Multiples")
 
-  st.write(
-      "**Question 1: Which of the following are factors of 8? (Select all that"
-      " apply)**"
-  )
+  st.write("**Question 1: Which of the following are factors of 8? (Select all that apply)**")
   q1_opt1 = st.checkbox("2", key="fm_q1_opt1")
   q1_opt2 = st.checkbox("3", key="fm_q1_opt2")
   q1_opt3 = st.checkbox("4", key="fm_q1_opt3")
@@ -135,10 +132,7 @@ elif category == "Quiz":
 
   st.divider()
 
-  st.write(
-      "**Question 3: Which number is divisible by both 2 and 3 (i.e., divisible"
-      " by 6)?**"
-  )
+  st.write("**Question 3: Which number is divisible by both 2 and 3 (i.e., divisible by 6)?**")
   q3_opt1 = st.checkbox("14", key="fm_q3_opt1")
   q3_opt2 = st.checkbox("18", key="fm_q3_opt2")
   q3_opt3 = st.checkbox("21", key="fm_q3_opt3")
@@ -146,10 +140,7 @@ elif category == "Quiz":
 
   st.divider()
 
-  st.write(
-      "**Question 4: Which of the following are multiples of 7? (Select all"
-      " that apply)**"
-  )
+  st.write("**Question 4: Which of the following are multiples of 7? (Select all that apply)**")
   q4_opt1 = st.checkbox("14", key="fm_q4_opt1")
   q4_opt2 = st.checkbox("22", key="fm_q4_opt2")
   q4_opt3 = st.checkbox("28", key="fm_q4_opt3")
@@ -162,13 +153,9 @@ elif category == "Quiz":
   q5_opt2 = st.checkbox("5 and 7", key="fm_q5_opt2")
   q5_opt3 = st.checkbox("7 and 11", key="fm_q5_opt3")
   q5_opt4 = st.checkbox("9 and 11", key="fm_q5_opt4")
-
   st.divider()
 
-  st.write(
-      "**Question 6: Which pair of numbers is Co-prime (has only 1 as a common"
-      " factor)?**"
-  )
+  st.write("**Question 6: Which pair of numbers is Co-prime (has only 1 as a common factor)?**")
   q6_opt1 = st.checkbox("4 and 6", key="fm_q6_opt1")
   q6_opt2 = st.checkbox("6 and 9", key="fm_q6_opt2")
   q6_opt3 = st.checkbox("8 and 15", key="fm_q6_opt3")
@@ -176,9 +163,7 @@ elif category == "Quiz":
 
   st.divider()
 
-  st.write(
-      "**Question 7: What is the HCF (Highest Common Factor) of 16 and 24?**"
-  )
+  st.write("**Question 7: What is the HCF (Highest Common Factor) of 16 and 24?**")
   q7_opt1 = st.checkbox("4", key="fm_q7_opt1")
   q7_opt2 = st.checkbox("6", key="fm_q7_opt2")
   q7_opt3 = st.checkbox("8", key="fm_q7_opt3")
@@ -186,9 +171,7 @@ elif category == "Quiz":
 
   st.divider()
 
-  st.write(
-      "**Question 8: What is the LCM (Lowest Common Multiple) of 4 and 6?**"
-  )
+  st.write("**Question 8: What is the LCM (Lowest Common Multiple) of 4 and 6?**")
   q8_opt1 = st.checkbox("10", key="fm_q8_opt1")
   q8_opt2 = st.checkbox("12", key="fm_q8_opt2")
   q8_opt3 = st.checkbox("18", key="fm_q8_opt3")
@@ -214,15 +197,10 @@ elif category == "Quiz":
       st.error("Question 1: Incorrect. Factors of 8 are 1, 2, 4, and 8.")
 
     if q2_opt2 and not q2_opt1 and not q2_opt3 and not q2_opt4:
-      st.success(
-          "Question 2: Correct! 2 is the smallest and only even prime number."
-      )
+      st.success("Question 2: Correct! 2 is the smallest and only even prime number.")
       score += 1
     else:
-      st.error(
-          "Question 2: Incorrect. 2 is the correct prime number (1 is neither"
-          " prime nor composite)."
-      )
+      st.error("Question 2: Incorrect. 2 is the correct prime number (1 is neither prime nor composite).")
 
     if q3_opt2 and not q3_opt1 and not q3_opt3 and not q3_opt4:
       st.success("Question 3: Correct! 18 is divisible by both 2 and 3.")
@@ -231,26 +209,19 @@ elif category == "Quiz":
       st.error("Question 3: Incorrect. 18 is divisible by both 2 and 3.")
 
     if q4_opt1 and q4_opt3 and not q4_opt2 and not q4_opt4:
-      st.success(
-          "Question 4: Correct! 14 (7×2) and 28 (7×4) are multiples of 7."
-      )
+      st.success("Question 4: Correct! 14 (7×2) and 28 (7×4) are multiples of 7.")
       score += 1
     else:
       st.error("Question 4: Incorrect. 14 and 28 are the multiples of 7.")
 
     if q5_opt2 and not q5_opt1 and not q5_opt3 and not q5_opt4:
-      st.success(
-          "Question 5: Correct! 5 and 7 are prime numbers with a difference of"
-          " 2."
-      )
+      st.success("Question 5: Correct! 5 and 7 are prime numbers with a difference of 2.")
       score += 1
     else:
       st.error("Question 5: Incorrect. 5 and 7 are Twin Primes.")
 
     if q6_opt3 and not q6_opt1 and not q6_opt2 and not q6_opt4:
-      st.success(
-          "Question 6: Correct! 8 and 15 share only 1 as a common factor."
-      )
+      st.success("Question 6: Correct! 8 and 15 share only 1 as a common factor.")
       score += 1
     else:
       st.error("Question 6: Incorrect. 8 and 15 are Co-prime numbers.")
@@ -268,23 +239,14 @@ elif category == "Quiz":
       st.error("Question 8: Incorrect. The LCM of 4 and 6 is 12.")
 
     if q9_opt2 and not q9_opt1 and not q9_opt3 and not q9_opt4:
-      st.success(
-          "Question 9: Correct! 3 + 4 + 2 = 9, which is divisible by 9."
-      )
+      st.success("Question 9: Correct! 3 + 4 + 2 = 9, which is divisible by 9.")
       score += 1
     else:
-      st.error(
-          "Question 9: Incorrect. 342 is divisible by 9 (3 + 4 + 2 = 9)."
-      )
+      st.error("Question 9: Incorrect. 342 is divisible by 9 (3 + 4 + 2 = 9).")
 
     st.info(f"**Your Final Score: {score} / 9**")
 
 elif category == "Game":
   st.subheader("🕹️ Factor Catcher 1985")
-  components.html(
-      """<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<style>*{box-sizing:border-box;user-select:none}body{margin:0;background:transparent;font-family:monospace;color:#0f4;display:flex;justify-content:center}
-#cab{width:100%;max-width:680px;background:#0b0c10;border:4px solid #0f4;padding:8px}
-.hud{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:6px;flex-wrap:wrap;font-size:13px;font-weight:bold}
-.box{background:#14181f;border:2px solid #0f4;padding:4px 8px}
-button{color:#fff;border:2px solid #fff;padding:5px 8px;font-family:monospace;font-weight:bold;cursor:pointer}
+  with open("game.html", "r", encoding="utf-8") as f:
+    components.html(f.read(), height=510)
