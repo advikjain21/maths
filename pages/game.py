@@ -124,10 +124,7 @@ game_html = """
       }
     }
   }
-if level 10 == 10
-    print("done")
-else
-    print("not done")
+
   function draw() {
     ctx.fillStyle = BG_TOP; ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = PANEL_BG; ctx.beginPath(); ctx.roundRect(15, 12, canvas.width - 30, 125, 14); ctx.fill();
