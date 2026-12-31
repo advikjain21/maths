@@ -31,12 +31,12 @@
 </div>
 <script>
 const c=document.getElementById("c"),x=c.getContext("2d"),sl=document.getElementById("sl");
-const LVLS=;
-let tot=5,idx=0,scr=0,liv=3,st="SETUP",fac=,fnd=new Set(),orb=null,msg="",mc="#0f4";
+const LVLS=[12,16,18,20,24,28,30,36];
+let tot=5,idx=0,scr=0,liv=3,st="SETUP",fac=[],fnd=new Set(),orb=null,msg="",mc="#0f4";
 const pad={x:260,y:340,w:120,h:18};
-const getF=n=>{let a=;for(let d=1;d<=n;d++)if(n%d===0)a.push(d);return a};
+const getF=n=>{let a=[];for(let d=1;d<=n;d++)if(n%d===0)a.push(d);return a};
 function hud(){document.getElementById("hL").innerText="LVL "+(Math.min(idx+1,tot))+"/"+tot;document.getElementById("hS").innerText="SCORE:"+scr;document.getElementById("hH").innerText="♥".repeat(Math.max(0,liv))+"♡".repeat(Math.max(0,3-liv))}
-function spn(){let t=LVLS[idx],u=fac.filter(f=>!fnd.has(f)),nf=;for(let d=2;d<t;d++)if(t%d!==0)nf.push(d);
+function spn(){let t=LVLS[idx],u=fac.filter(f=>!fnd.has(f)),nf=[];for(let d=2;d<t;d++)if(t%d!==0)nf.push(d);
 let v=(u.length&&(Math.random()<0.6||!nf.length))?u[Math.floor(Math.random()*u.length)]:nf[Math.floor(Math.random()*nf.length)];
 orb={x:Math.random()*(c.width-80)+40,y:95,r:19,v:v,sp:2.3+idx*0.3}}
 function load(i){idx=i;let t=LVLS[idx];fac=getF(t);fnd=new Set();st="PLAY";msg="GOING ON: LEVEL "+(idx+1)+"/"+tot+" - CATCH FACTORS OF "+t;mc="#0ff";hud();spn()}
@@ -46,13 +46,13 @@ function setupG(){scr=0;liv=3;idx=0;st="SETUP";hud()}
 sl.oninput=()=>pad.x=+sl.value;
 function mv(cx){let r=c.getBoundingClientRect();pad.x=Math.max(10,Math.min(c.width-pad.w-10,(cx-r.left)*(c.width/r.width)-pad.w/2));sl.value=Math.round(pad.x)}
 c.onmousemove=e=>{if(st==="PLAY")mv(e.clientX)};
-c.ontouchmove=e=>{e.preventDefault();if(st==="PLAY"&&e.touches)mv(e.touches.clientX)};
+c.ontouchmove=e=>{e.preventDefault();if(st==="PLAY"&&e.touches[0])mv(e.touches[0].clientX)};
 function tap(cx,cy){let r=c.getBoundingClientRect(),tx=(cx-r.left)*(c.width/r.width),ty=(cy-r.top)*(c.height/r.height);
 if(st==="SETUP"){for(let i=1;i<=8;i++){let bx=75+(i-1)*62;if(tx>=bx&&tx<=bx+50&&ty>=165&&ty<=210){tot=i;hud();return}}if(ty>=240&&ty<=300)startG();return}
 if(st==="STOP"||st==="OVER"||st==="WON"){setupG();return}
 if(st==="LSTOP"){if(ty>245)stopG();else load(idx+1)}}
 c.onclick=e=>tap(e.clientX,e.clientY);
-c.ontouchstart=e=>{if(st!=="PLAY"&&e.touches){e.preventDefault();tap(e.touches.clientX,e.touches.clientY)}else if(e.touches)mv(e.touches.clientX)};
+c.ontouchstart=e=>{if(st!=="PLAY"&&e.touches[0]){e.preventDefault();tap(e.touches[0].clientX,e.touches[0].clientY)}else if(e.touches[0])mv(e.touches[0].clientX)};
 function upd(){if(st!=="PLAY")return;orb.y+=orb.sp;
 if(orb.x+orb.r>pad.x&&orb.x-orb.r<pad.x+pad.w&&orb.y+orb.r>pad.y&&orb.y-orb.r<pad.y+pad.h){
 let t=LVLS[idx],v=orb.v,q=Math.floor(t/v),r=t%v;
