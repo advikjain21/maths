@@ -17,7 +17,7 @@
   const BASKET_COLOR = "#3498DB", BASKET_TRIM = "#85C1E9", ORB_COLOR = "#F1C40F", ORB_SHADOW = "#B7950B";
   const WHITE = "#FFFFFF", TEXT_MUTED = "#BDC3C7", GOOD_GREEN = "#2ECC71", BAD_RED = "#E74C3C";
 
-  const LEVEL_TARGETS =;[1]
+  const LEVEL_TARGETS = new Array(12, 16, 18, 20, 24, 28, 30, 36);
   let level = 1, score = 0, lives = 3, target = 12;
   let usedTargets = [], factors = [], found = new Set(), orbs = [], popups = [];
   let spawnTimer = 0, feedback = "", feedbackColor = WHITE;
@@ -185,3 +185,4 @@
 </script>
 </body>
 </html>
+
