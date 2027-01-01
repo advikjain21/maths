@@ -1,7 +1,7 @@
 import streamlit as st
 import streamlit.components.v1 as components
 
-st.header("Factors and Multiples")
+st.header("🔢 Factors and Multiples")
 
 st.sidebar.divider()
 st.sidebar.subheader("Chapter Sections")
