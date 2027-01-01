@@ -3,70 +3,228 @@
 <head>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <style>
-  *{box-sizing:border-box;user-select:none}body{margin:0;background:transparent;font-family:monospace;color:#0f4;display:flex;justify-content:center}
-  #cab{width:100%;max-width:680px;background:#0b0c10;border:4px solid #0f4;padding:8px}
-  .hud{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:6px;flex-wrap:wrap;font-size:13px;font-weight:bold}
-  .box{background:#14181f;border:2px solid #0f4;padding:4px 8px}
-  button{color:#fff;border:2px solid #fff;padding:5px 8px;font-family:monospace;font-weight:bold;cursor:pointer}
-  canvas{width:100%;height:auto;display:block;background:#050508;border:2px solid #333;touch-action:none}
-  .sld{margin-top:8px;background:#14181f;border:2px solid #0ff;padding:8px;text-align:center;color:#0ff;font-size:12px;font-weight:bold}
-  input[type=range]{width:100%;margin-top:6px;accent-color:#fe0}
+  * { box-sizing: border-box; font-family: Arial, sans-serif; }
+  body { margin: 0; background: transparent; color: #E4E6EB; display: flex; justify-content: center; }
+  #app {
+    width: 100%;
+    max-width: 680px;
+    background: #161C2E;
+    border: 2px solid #3498DB;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #222B45;
+    padding: 10px 16px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+  .title { font-size: 18px; font-weight: bold; color: #F1C40F; }
+  .score { font-size: 16px; font-weight: bold; color: #2ECC71; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .field { flex: 1; min-width: 200px; }
+  label { display: block; font-size: 13px; color: #BDC3C7; margin-bottom: 5px; font-weight: bold; }
+  input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 2px solid #344163;
+    background: #222B45;
+    color: #FFFFFF;
+    font-size: 15px;
+    outline: none;
+  }
+  input:focus, select:focus { border-color: #3498DB; }
+  button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .btn-primary { background: #3498DB; color: #FFFFFF; }
+  .btn-primary:hover { background: #2980B9; }
+  .btn-success { background: #2ECC71; color: #161C2E; margin-top: 10px; }
+  .btn-success:hover { background: #27AE60; }
+  .btn-next { background: #F1C40F; color: #161C2E; margin-top: 10px; }
+  #challengeBox {
+    display: none;
+    margin-top: 16px;
+    padding: 14px;
+    background: #222B45;
+    border-radius: 10px;
+    border-left: 5px solid #F1C40F;
+  }
+  .dims-grid {
+    display: flex;
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .dim-card {
+    flex: 1;
+    background: #161C2E;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #344163;
+  }
+  .dim-lbl { font-size: 12px; color: #BDC3C7; }
+  .dim-val { font-size: 20px; font-weight: bold; color: #00F0FF; margin-top: 4px; }
+  #feedback {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    display: none;
+  }
+  .fb-ok { background: rgba(46, 204, 113, 0.2); border: 1px solid #2ECC71; color: #2ECC71; }
+  .fb-err { background: rgba(231, 76, 60, 0.2); border: 1px solid #E74C3C; color: #FF7675; }
 </style>
 </head>
 <body>
-<div id="cab">
-  <div class="hud"><div class="box" id="hL">LVL 1/5</div><div class="box" id="hS">SCORE:0</div><div class="box" id="hH">♥♥♥</div>
-  <div><button style="background:#0a4" onclick="startG()">START</button> <button style="background:#f05" onclick="stopG()">STOP</button> <button style="background:#08c" onclick="setupG()">RESTART</button></div></div>
-  <canvas id="c" width="640" height="380"></canvas>
-  <div class="sld">◄ SLIDE TO MOVE CATCHER ►<input type="range" id="sl" min="10" max="510" value="260"></div>
+<div id="app">
+  <div class="top-bar">
+    <div class="title">📦 Object & Shape Volume Challenge</div>
+    <div class="score" id="scoreDisplay">Score: 0</div>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="thingInput">1. Enter any thing (object):</label>
+      <input type="text" id="thingInput" placeholder="e.g., Brick, Dice, Gift Box, Book...">
+    </div>
+    <div class="field">
+      <label for="shapeSelect">2. Select the shape:</label>
+      <select id="shapeSelect">
+        <option value="Cuboid">Cuboid</option>
+        <option value="Cube">Cube</option>
+      </select>
+    </div>
+  </div>
+
+  <button class="btn-primary" onclick="assignDimensions()">🎲 Assign Length, Breadth & Height</button>
+
+  <div id="challengeBox">
+    <div id="assignedHeader" style="font-size: 16px; font-weight: bold; color: #F1C40F;"></div>
+    <div class="dims-grid">
+      <div class="dim-card">
+        <div class="dim-lbl">Length (L)</div>
+        <div class="dim-val" id="valL">-</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-lbl">Breadth (B)</div>
+        <div class="dim-val" id="valB">-</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-lbl">Height (H)</div>
+        <div class="dim-val" id="valH">-</div>
+      </div>
+    </div>
+
+    <label for="volInput" id="volPrompt">3. Enter the Volume (in cm³):</label>
+    <input type="number" id="volInput" min="0" placeholder="Type calculated volume...">
+
+    <button class="btn-success" onclick="checkVolume()">✅ Submit Volume</button>
+    <div id="feedback"></div>
+    <button class="btn-next" id="nextBtn" style="display:none;" onclick="resetRound()">🔄 Try Another Thing</button>
+  </div>
 </div>
+
 <script>
-const c=document.getElementById("c"),x=c.getContext("2d"),sl=document.getElementById("sl");
-const LVLS=new Array(
-  {q:"CUBE SIDE=2",a:8,o:new Array(6,8,4,12)},{q:"CUBOID 5x3x2",a:30,o:new Array(10,30,15,25)},
-  {q:"CUBE SIDE=3",a:27,o:new Array(9,18,27,36)},{q:"CUBOID 4x4x2",a:32,o:new Array(16,32,24,10)},
-  {q:"CUBE SIDE=4",a:64,o:new Array(16,48,64,12)},{q:"CUBOID 6x5x2",a:60,o:new Array(30,60,50,13)},
-  {q:"CUBE SIDE=5",a:125,o:new Array(25,75,125,100)},{q:"CUBOID 10x4x2",a:80,o:new Array(40,80,20,16)}
-);
-let tot=5,idx=0,scr=0,liv=3,st="SETUP",orb=null,msg="",mc="#0f4";
-const pad={x:260,y:340,w:120,h:18};
-function hud(){document.getElementById("hL").innerText="LVL "+(Math.min(idx+1,tot))+"/"+tot;document.getElementById("hS").innerText="SCORE:"+scr;document.getElementById("hH").innerText="♥".repeat(Math.max(0,liv))+"♡".repeat(Math.max(0,3-liv))}
-function spn(){let cur=LVLS.at(idx),v=cur.o.at(Math.floor(Math.random()*cur.o.length));orb={x:Math.random()*540+50,y:95,r:21,v:v,sp:2.3+idx*0.3}}
-function load(i){idx=i;st="PLAY";msg="GOING ON: LVL "+(idx+1)+"/"+tot+" - CATCH VOLUME!";mc="#0ff";hud();spn()}
-function startG(){scr=0;liv=3;load(0)}
-function stopG(){if(st==="PLAY")st="STOP"}
-function setupG(){scr=0;liv=3;idx=0;st="SETUP";hud()}
-sl.oninput=()=>pad.x=+sl.value;
-function mv(cx){let r=c.getBoundingClientRect();pad.x=Math.max(10,Math.min(510,(cx-r.left)*(640/r.width)-60));sl.value=Math.round(pad.x)}
-c.onmousemove=e=>{if(st==="PLAY")mv(e.clientX)};
-c.ontouchmove=e=>{e.preventDefault();if(st==="PLAY"&&e.touches.length)mv(e.touches.item(0).clientX)};
-function tap(cx,cy){let r=c.getBoundingClientRect(),tx=(cx-r.left)*(640/r.width),ty=(cy-r.top)*(380/r.height);
-if(st==="SETUP"){for(let i=1;i<=8;i++){let bx=75+(i-1)*62;if(tx>=bx&&tx<=bx+50&&ty>=165&&ty<=210){tot=i;hud();return}}if(ty>=240&&ty<=300)startG();return}
-if(st==="STOP"||st==="OVER"||st==="WON")setupG()}
-c.onclick=e=>tap(e.clientX,e.clientY);
-c.ontouchstart=e=>{if(st!=="PLAY"&&e.touches.length){e.preventDefault();tap(e.touches.item(0).clientX,e.touches.item(0).clientY)}else if(e.touches.length)mv(e.touches.item(0).clientX)};
-function upd(){if(st!=="PLAY")return;orb.y+=orb.sp;
-if(orb.x+orb.r>pad.x&&orb.x-orb.r<pad.x+pad.w&&orb.y+orb.r>pad.y&&orb.y-orb.r<pad.y+pad.h){
-let cur=LVLS.at(idx);
-if(orb.v===cur.a){scr+=150;if(idx+1>=tot){st="WON";hud();return}load(idx+1);msg="HIT! VOLUME = "+cur.a+"! NEXT LVL!";mc="#0f4"}
-else{liv--;msg="MISS! "+orb.v+" IS WRONG!";mc="#f05";hud();if(liv<=0){st="OVER";return}spn()}
-}else if(orb.y-orb.r>380)spn()}
-function drw(){x.fillStyle="#050508";x.fillRect(0,0,640,380);
-if(st==="SETUP"){x.textAlign="center";x.fillStyle="#fe0";x.font="bold 24px monospace";x.fillText("VOLUME CATCHER 1985",320,65);
-x.fillStyle="#0ff";x.font="bold 16px monospace";x.fillText("SELECT NUMBER OF LEVELS:",320,130);
-for(let i=1;i<=8;i++){let bx=75+(i-1)*62,ok=i===tot;x.fillStyle=ok?"#0f4":"#1a1a2e";x.fillRect(bx,165,50,45);x.strokeStyle="#fff";x.strokeRect(bx,165,50,45);x.fillStyle=ok?"#000":"#fff";x.font="bold 20px monospace";x.fillText(i,bx+25,195)}
-x.fillStyle="#0f4";x.fillRect(160,245,320,50);x.fillStyle="#000";x.font="bold 20px monospace";x.fillText("► START ("+tot+" LEVELS)",320,277)
-}else if(st==="PLAY"){let cur=LVLS.at(idx);x.strokeStyle="#0f4";x.strokeRect(10,8,620,76);
-x.textAlign="left";x.fillStyle="#fe0";x.font="bold 18px monospace";x.fillText(cur.q,20,34);
-x.textAlign="right";x.fillStyle="#0f4";x.font="bold 15px monospace";x.fillText("GOING ON: LVL "+(idx+1)+"/"+tot,620,34);
-x.textAlign="left";x.fillStyle=mc;x.font="bold 14px monospace";x.fillText(msg,20,70);
-x.fillStyle="#fe0";x.fillRect(orb.x-orb.r,orb.y-orb.r,orb.r*2,orb.r*2);x.fillStyle="#000";x.textAlign="center";x.font="bold 16px monospace";x.fillText(orb.v,orb.x,orb.y+6);
-x.fillStyle="#0ff";x.fillRect(pad.x,pad.y,pad.w,pad.h)
-}else{x.textAlign="center";x.fillStyle=st==="WON"?"#0f4":(st==="STOP"?"#fe0":"#f05");x.font="bold 24px monospace";
-x.fillText(st==="WON"?"ALL "+tot+" LEVELS CLEAR!":(st==="STOP"?"GAME STOPPED":"GAME OVER"),320,120);
-x.fillStyle="#fff";x.font="bold 16px monospace";x.fillText("FINAL SCORE: "+scr+" | LEVEL "+(idx+1)+"/"+tot,320,165);
-x.fillStyle="#0ff";x.fillRect(140,215,360,50);x.fillStyle="#000";x.font="bold 16px monospace";x.fillText("🔄 TAP TO CHOOSE LEVELS & RESTART",320,246)}}
-function loop(){upd();drw();requestAnimationFrame(loop)}hud();loop();
+  let score = 0;
+  let currentItem = null;
+
+  function randInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function assignDimensions() {
+    const thing = document.getElementById("thingInput").value.trim();
+    const shape = document.getElementById("shapeSelect").value;
+
+    if (!thing) {
+      alert("Please enter the name of a thing first!");
+      return;
+    }
+
+    let l, b, h;
+    if (shape === "Cube") {
+      const s = randInt(2, 12);
+      l = s; b = s; h = s;
+    } else {
+      l = randInt(4, 15);
+      b = randInt(3, 10);
+      h = randInt(2, 8);
+    }
+
+    currentItem = {
+      thing: thing,
+      shape: shape,
+      l: l,
+      b: b,
+      h: h,
+      volume: l * b * h,
+      solved: false
+    };
+
+    document.getElementById("assignedHeader").innerText =
+      "📏 Assigned Dimensions for your " + thing + " (" + shape + "):";
+    document.getElementById("valL").innerText = l + " cm";
+    document.getElementById("valB").innerText = b + " cm";
+    document.getElementById("valH").innerText = h + " cm";
+    document.getElementById("volPrompt").innerText =
+      "3. Now enter the Volume of your " + thing + " (in cm³):";
+
+    document.getElementById("volInput").value = "";
+    document.getElementById("feedback").style.display = "none";
+    document.getElementById("nextBtn").style.display = "none";
+    document.getElementById("challengeBox").style.display = "block";
+  }
+
+  function checkVolume() {
+    if (!currentItem) return;
+    const guess = Number(document.getElementById("volInput").value);
+    const fb = document.getElementById("feedback");
+    fb.style.display = "block";
+
+    if (document.getElementById("volInput").value === "") {
+      fb.className = "fb-err";
+      fb.innerText = "⚠️ Please enter a number for the volume first!";
+      return;
+    }
+
+    if (guess === currentItem.volume) {
+      if (!currentItem.solved) {
+        score += 10;
+        currentItem.solved = true;
+        document.getElementById("scoreDisplay").innerText = "Score: " + score;
+      }
+      fb.className = "fb-ok";
+      fb.innerText =
+        "🎉 Correct! Volume of your " + currentItem.thing + " (" + currentItem.shape + ") = " +
+        currentItem.l + " × " + currentItem.b + " × " + currentItem.h + " = " + currentItem.volume + " cm³ (+10 pts)";
+      document.getElementById("nextBtn").style.display = "block";
+    } else {
+      fb.className = "fb-err";
+      fb.innerText =
+        "❌ Incorrect! Formula: Volume = Length × Breadth × Height → " +
+        currentItem.l + " × " + currentItem.b + " × " + currentItem.h + " = " + currentItem.volume + " cm³";
+    }
+  }
+
+  function resetRound() {
+    document.getElementById("thingInput").value = "";
+    document.getElementById("challengeBox").style.display = "none";
+    currentItem = null;
+  }
 </script>
 </body>
 </html>
