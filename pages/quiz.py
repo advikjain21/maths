@@ -128,7 +128,7 @@ elif category == "Quiz":
 elif category == "Game":
   pl_game = st.radio(
       "Select Profit & Loss Arcade Game:",
-      ["🎮 Profit & Loss Builder Arcade", "🕹️ Profit & Loss 1985 (Retro)"],
+      ["🎮 Profit & Loss Builder Arcade", "🛒 shoping game"],
       horizontal=True,
       key="pl_game_selector",
   )
@@ -137,4 +137,4 @@ elif category == "Game":
       components.html(f.read(), height=540)
   else:
     with open("pl_retro.html", "r", encoding="utf-8") as f:
-      components.html(f.read(), height=500)
+      components.html(f.read(), height=650)
