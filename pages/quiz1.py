@@ -123,7 +123,7 @@ elif category == "Game":
   v_game = st.radio(
       "Select Volume Arcade Game:",
       ["🎮 Volume Builder Arcade", "🕹️ Volume Catcher 1985 (Retro)"],
-      horizontal=True,
+      Verticle=True,
       key="vol_game_selector",
   )
   if v_game == "🎮 Volume Builder Arcade":
