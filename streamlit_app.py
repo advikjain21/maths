@@ -33,7 +33,7 @@ pg.run()
 
 
   # Dark blue box at the end showing all details
-  st.markdown(
+st.markdown(
       """
         <div style="
             background-color: #0B3D91;
