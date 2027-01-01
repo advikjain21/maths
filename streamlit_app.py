@@ -2,7 +2,7 @@ import streamlit as st
 
 
 def welcome_screen():
-  st.title("Welcome to Mathematics")
+  st.title("📘 Welcome to Mathematics")
   st.write("In this website we are going to learn maths for class 5")
   st.write("Choose your respective chapter")
 
@@ -40,8 +40,8 @@ def welcome_screen():
             <ul style="line-height: 1.7; margin-bottom: 0;">
                 <li><b>Mentor:</b> Nishant Jain.</li>
                 <li><b>Developer:</b> Advik Jain.</li>
-                <li><b>Mobile no.:</b> 7895451577 / 9927516722.</li>
-                <li><b>Email ID:</b> Nehajain.cutegirl@gmail.com.</li>
+                <li><b>📞 Mobile no.:</b> 7895451577 / 9927516722.</li>
+                <li><b>✉Email ID:</b> Nehajain.cutegirl@gmail.com.</li>
             </ul>
         </div>
         """,
