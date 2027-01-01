@@ -1,7 +1,7 @@
 import streamlit as st
 import streamlit.components.v1 as components
 
-st.header("Profit and Loss")
+st.header("💰 Profit and Loss")
 
 st.sidebar.divider()
 st.sidebar.subheader("Chapter Sections")
