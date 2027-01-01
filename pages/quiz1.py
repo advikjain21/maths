@@ -131,4 +131,4 @@ elif category == "Game":
       components.html(f.read(), height=540)
   else:
     with open("vol_retro.html", "r", encoding="utf-8") as f:
-      components.html(f.read(), height=480)
+      components.html(f.read(), height=620)
