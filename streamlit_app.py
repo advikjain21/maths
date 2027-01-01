@@ -43,12 +43,11 @@ st.markdown(
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
         ">
             <h3 style="margin-top: 0; color: #FFFFFF;">📘 Class 5 Mathematics — Chapter Guide</h3>
-            <ul style="line-height: 1.7; margin-bottom: 0;">
-                <li><b>Grade Level:</b> Class 5</li>
-                <li><b>Factors and Multiples:</b> Learn how to find factors, multiples, and common multiples.</li>
-                <li><b>Volume:</b> Understand and calculate the volume of 3D shapes.</li>
-                <li><b>Profit and Loss:</b> Practice Cost Price (CP), Selling Price (SP), profit, and loss.</li>
-                <li><b>How to Start:</b> Choose any chapter from the dropdown above or the left sidebar.</li>
+            <ul style="line-height: 1.7; margin-bottom: 0;"
+                <li><b>Mentor:</b> Nishant Jain.</li>
+                <li><b>Developer:</b> Advik Jian.</li>
+                <li><b>Mobile no.:</b> 7895451577/9927516722.</li>
+                <li><b>Email ID:</b> Nehajain.cutegirl@gmail.com.</li>
             </ul>
         </div>
         """,
