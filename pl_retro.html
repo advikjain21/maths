@@ -9,10 +9,12 @@
         .container { max-width: 950px; width: 100%; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
         h1, h2 { text-align: center; color: #2c3e50; margin-top: 0; }
         .hidden { display: none !important; }
-        .setup-box { max-width: 580px; margin: 0 auto; text-align: center; }
+        .setup-box { max-width: 600px; margin: 0 auto; text-align: center; }
         .input-group { margin: 15px 0; }
         .input-group label { display: block; font-weight: bold; margin-bottom: 6px; }
         .text-input { padding: 10px; font-size: 16px; border: 2px solid #ccc; border-radius: 6px; width: 250px; text-align: center; }
+        .dual-inputs { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin: 15px 0; }
+        .dual-box { background: #f8f9fa; padding: 12px 18px; border-radius: 8px; border: 1px solid #e0e0e0; }
         .emoji-grid { display: flex; justify-content: center; gap: 10px; margin: 12px 0; flex-wrap: wrap; }
         .emoji-btn { font-size: 34px; padding: 8px 12px; border: 3px solid #ddd; border-radius: 10px; background: #fff; cursor: pointer; }
         .emoji-btn.selected { border-color: #3498db; background: #ebf5fb; }
@@ -69,10 +71,15 @@
                 <input type="text" id="custom-emoji" class="text-input" style="width: 190px; font-size: 14px;" placeholder="Or paste any emoji" oninput="typeCustomEmoji()">
             </div>
 
-            <div class="input-group">
-                <label for="days-count">3. Enter Number of Days (1 to 15):</label>
-                <input type="number" id="days-count" class="text-input" style="width: 120px;" min="1" max="15" value="3">
-                <div style="font-size: 13px; color: #666; margin-top: 4px;">(2 customers will visit your shop each day)</div>
+            <div class="dual-inputs">
+                <div class="dual-box">
+                    <label for="days-count" style="display:block; font-weight:bold; margin-bottom:6px;">3. Number of Days:</label>
+                    <input type="number" id="days-count" class="text-input" style="width: 110px;" min="1" max="30" value="3">
+                </div>
+                <div class="dual-box">
+                    <label for="people-per-day" style="display:block; font-weight:bold; margin-bottom:6px;">4. Customers Per Day:</label>
+                    <input type="number" id="people-per-day" class="text-input" style="width: 110px;" min="1" max="50" value="2">
+                </div>
             </div>
 
             <div class="preview-badge" id="avatar-preview">Your Avatar: 🧑‍💼 Shopkeeper</div>
@@ -179,11 +186,11 @@ Day 1 - Watch: CP = 500, SP = 525"></textarea>
         document.getElementById('avatar-preview').innerText = 'Your Avatar: ' + chosenEmoji + ' ' + chosenName;
     }
 
-    function buildScheduleByDays(days) {
+    function buildScheduleByDays(days, perDay) {
         var list = [];
         var itemCounter = 0;
         for (var d = 1; d <= days; d++) {
-            for (var c = 1; c <= customersPerDay; c++) {
+            for (var c = 1; c <= perDay; c++) {
                 var itemName = itemCatalog[itemCounter % itemCatalog.length];
                 itemCounter++;
                 var custIcon = customerIcons[Math.floor(Math.random() * customerIcons.length)];
@@ -201,10 +208,15 @@ Day 1 - Watch: CP = 500, SP = 525"></textarea>
         updatePreview();
         var daysInput = parseInt(document.getElementById('days-count').value, 10);
         if (isNaN(daysInput) || daysInput < 1) { daysInput = 1; }
-        if (daysInput > 15) { daysInput = 15; }
+        if (daysInput > 30) { daysInput = 30; }
         totalDays = daysInput;
 
-        generatedCustomers = buildScheduleByDays(totalDays);
+        var peopleInput = parseInt(document.getElementById('people-per-day').value, 10);
+        if (isNaN(peopleInput) || peopleInput < 1) { peopleInput = 1; }
+        if (peopleInput > 50) { peopleInput = 50; }
+        customersPerDay = peopleInput;
+
+        generatedCustomers = buildScheduleByDays(totalDays, customersPerDay);
         soldItems = [];
         currentIndex = 0;
 
