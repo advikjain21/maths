@@ -21,7 +21,7 @@ def welcome_screen():
   elif selected == "Profit and Loss":
     st.switch_page(profit_loss_page)
 
-  st.divider()
+  st.divider(50)
 
 welcome_page = st.Page(welcome_screen, title="Home / Chapters", default=True)
 factors_page = st.Page("pages/home.py", title="Factors and Multiples")
