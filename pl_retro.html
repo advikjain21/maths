@@ -28,18 +28,36 @@ items = [
     {"customer": "👦", "name": "Football", "cp": 600, "sp": 480},
 ]
 
+
+# Callback functions (Runs BEFORE the page redraws—no st.rerun needed!)
+def start_shop():
+    st.session_state.avatar = st.session_state.chosen_avatar
+    st.session_state.stage = "shop"
+
+
+def sell_current_item():
+    if st.session_state.item_idx + 1 < len(items):
+        st.session_state.item_idx += 1
+    else:
+        st.session_state.stage = "quiz"
+
+
+def reset_game():
+    st.session_state.stage = "avatar"
+    st.session_state.item_idx = 0
+    st.session_state.notes = ""
+
+
 # SCREEN 1: CHOOSE AVATAR
 if st.session_state.stage == "avatar":
     st.subheader("Step 1: Choose Your Shopkeeper Avatar")
-    avatar_choice = st.radio(
+    st.radio(
         "Pick your character:",
         ["🧑‍💼 Alex", "👩‍🎨 Maya", "🧙‍♂️ Merlin", "🤖 Robo-9"],
         horizontal=True,
+        key="chosen_avatar",
     )
-    if st.button("Open My Shop", type="primary"):
-        st.session_state.avatar = avatar_choice
-        st.session_state.stage = "shop"
-        st.rerun()
+    st.button("Open My Shop", type="primary", on_click=start_shop)
 
 # SCREEN 2: SELL ITEMS & KEEP NOTES
 elif st.session_state.stage == "shop":
@@ -61,13 +79,9 @@ elif st.session_state.stage == "shop":
         st.caption(
             "Write the Cost Price and Selling Price in your notepad on the right before selling!"
         )
-
-        if st.button("Sell Item to Customer", type="primary"):
-            if st.session_state.item_idx + 1 < len(items):
-                st.session_state.item_idx += 1
-            else:
-                st.session_state.stage = "quiz"
-            st.rerun()
+        st.button(
+            "Sell Item to Customer", type="primary", on_click=sell_current_item
+        )
 
     with col2:
         st.markdown("### 📝 Shopkeeper's Notepad")
@@ -127,11 +141,7 @@ elif st.session_state.stage == "quiz":
 
             st.subheader(f"Final Score: {score} / {len(items)}")
 
-        if st.button("Play Again"):
-            st.session_state.stage = "avatar"
-            st.session_state.item_idx = 0
-            st.session_state.notes = ""
-            st.rerun()
+        st.button("Play Again", on_click=reset_game)
 
     with col2:
         st.markdown("### 📝 Your Saved Notes")
