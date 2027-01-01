@@ -29,7 +29,7 @@ profit_loss_page = st.Page("pages/quiz.py", title="Profit and Loss")
 pg = st.navigation([welcome_page, factors_page, volume_page, profit_loss_page])
 pg.run()
 
-st.divider(5)
+st.divider()
 
   # Dark blue box at the end showing all details
 st.markdown(
