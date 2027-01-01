@@ -110,7 +110,6 @@
         </div>
     </div>
 </div>
-
 <script>
     var chosenEmoji = '🧑‍💼';
     var chosenName = 'Shopkeeper';
@@ -172,6 +171,57 @@
     function showQuizScreen() {
         document.getElementById('screen-shop').classList.add('hidden');
         document.getElementById('screen-quiz').classList.remove('hidden');
+        document.getElementById('notepad-review').value = document.getElementById('notepad').value;
+        var tbody = document.getElementById('quiz-body');
+        tbody.innerHTML = '';
+        for (var i = 0; i < shopItems.length; i++) {
+            var item = shopItems[i];
+            var tr = document.createElement('tr');
+            var tdName = document.createElement('td'); tdName.innerText = item.name;
+            var tdCp = document.createElement('td'); tdCp.innerText = '₹' + item.cp;
+            var tdSp = document.createElement('td'); tdSp.innerText = '₹' + item.sp;
+            var tdSelect = document.createElement('td');
+            var sel = document.createElement('select'); sel.id = 'type-' + i;
+            sel.add(new Option('--Select--', '')); sel.add(new Option('Profit', 'Profit')); sel.add(new Option('Loss', 'Loss'));
+            tdSelect.appendChild(sel);
+            var tdInput = document.createElement('td');
+            var inp = document.createElement('input'); inp.type = 'number'; inp.id = 'amount-' + i; inp.placeholder = '0';
+            tdInput.appendChild(inp);
+            var tdRes = document.createElement('td'); tdRes.id = 'result-' + i; tdRes.innerText = '-';
+            tr.appendChild(tdName); tr.appendChild(tdCp); tr.appendChild(tdSp);
+            tr.appendChild(tdSelect); tr.appendChild(tdInput); tr.appendChild(tdRes);
+            tbody.appendChild(tr);
+        }
+    }
+
+    function checkAnswers() {
+        var score = 0;
+        for (var i = 0; i < shopItems.length; i++) {
+            var item = shopItems[i];
+            var userType = document.getElementById('type-' + i).value;
+            var userAmount = parseFloat(document.getElementById('amount-' + i).value);
+            var resultCell = document.getElementById('result-' + i);
+            var actualDiff = item.sp - item.cp;
+            var actualType = actualDiff >= 0 ? 'Profit' : 'Loss';
+            var actualAmount = Math.abs(actualDiff);
+            if (userType === actualType && userAmount === actualAmount) {
+                score++; resultCell.className = 'correct'; resultCell.innerText = '✅ Correct!';
+            } else {
+                resultCell.className = 'wrong'; resultCell.innerText = '❌ ' + actualType + ' of ₹' + actualAmount;
+            }
+        }
+        document.getElementById('final-score').innerText = chosenName + ', you scored ' + score + ' out of ' + shopItems.length + '!';
+        document.getElementById('restart-btn').classList.remove('hidden');
+    }
+
+    function resetGame() {
+        currentIndex = 0;
+        document.getElementById('notepad').value = '';
+        document.getElementById('final-score').innerText = '';
+        document.getElementById('restart-btn').classList.add('hidden');
+        document.getElementById('screen-quiz').classList.add('hidden');
+        document.getElementById('screen-avatar').classList.remove('hidden');
+    }
 </script>
 </body>
 </html>
