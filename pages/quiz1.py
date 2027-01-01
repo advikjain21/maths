@@ -122,7 +122,7 @@ elif category == "Quiz":
 elif category == "Game":
   v_game = st.radio(
       "Select Volume Arcade Game:",
-      ["🎮 Volume Builder Arcade", "🕹️ Volume Catcher 1985 (Retro)"],
+      ["🎮 Volume Builder Arcade", "📦 Object & Shape Volume Challenge"],
    horizontal = True,
       key="vol_game_selector",
   )
@@ -131,4 +131,4 @@ elif category == "Game":
       components.html(f.read(), height=540)
   else:
     with open("vol_retro.html", "r", encoding="utf-8") as f:
-      components.html(f.read(), height=500)
+      components.html(f.read(), height=480)
