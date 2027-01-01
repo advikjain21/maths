@@ -21,18 +21,12 @@ def welcome_screen():
   elif selected == "Profit and Loss":
     st.switch_page(profit_loss_page)
 
-welcome_page = st.Page(welcome_screen, title="Home / Chapters", default=True)
-factors_page = st.Page("pages/home.py", title="Factors and Multiples")
-volume_page = st.Page("pages/quiz1.py", title="Volume")
-profit_loss_page = st.Page("pages/quiz.py", title="Profit and Loss")
+  # Pushes the dark blue box down so it appears only when scrolling
+  st.markdown('<div style="margin-top: 80vh;"></div>', unsafe_allow_html=True)
+  st.divider()
 
-pg = st.navigation([welcome_page, factors_page, volume_page, profit_loss_page])
-pg.run()
-
-st.divider()
-
-  # Dark blue box at the end showing all details
-st.markdown(
+  # Dark blue box at the end showing your details
+  st.markdown(
       """
         <div style="
             background-color: #0B3D91;
@@ -41,12 +35,12 @@ st.markdown(
             border-radius: 10px;
             border-left: 6px solid #60A5FA;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            margin-bottom: 40px;
         ">
-            <h3 style="margin-top: 0; color: #FFFFFF;">📘 Class 5 Mathematics — Chapter Guide</h3>
-            <ul style="line-height: 1.7; margin-bottom: 0;"
+            <ul style="line-height: 1.7; margin-bottom: 0;">
                 <li><b>Mentor:</b> Nishant Jain.</li>
-                <li><b>Developer:</b> Advik Jian.</li>
-                <li><b>Mobile no.:</b> 7895451577/9927516722.</li>
+                <li><b>Developer:</b> Advik Jain.</li>
+                <li><b>Mobile no.:</b> 7895451577 / 9927516722.</li>
                 <li><b>Email ID:</b> Nehajain.cutegirl@gmail.com.</li>
             </ul>
         </div>
@@ -54,3 +48,11 @@ st.markdown(
       unsafe_allow_html=True,
   )
 
+
+welcome_page = st.Page(welcome_screen, title="Home / Chapters", default=True)
+factors_page = st.Page("pages/home.py", title="Factors and Multiples")
+volume_page = st.Page("pages/quiz1.py", title="Volume")
+profit_loss_page = st.Page("pages/quiz.py", title="Profit and Loss")
+
+pg = st.navigation([welcome_page, factors_page, volume_page, profit_loss_page])
+pg.run()
