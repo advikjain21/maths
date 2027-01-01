@@ -95,7 +95,7 @@
                 </div>
                 <div class="bargain-msg" id="bargain-msg"></div>
                 <div class="btn-row">
-                    <button type="button" id="bargain-btn" class="action-btn warning" onclick="bargainPrice()">💬 Ask Higher Price</button>
+                    <button type="button" id="bargain-btn" class="action-btn warning" onclick="bargainPrice()">💬 Raise Price (+₹25)</button>
                     <button type="button" class="action-btn success" onclick="sellItem()">✅ Sell Item</button>
                     <button type="button" class="action-btn danger" onclick="skipItem()">❌ Don't Sell</button>
                 </div>
@@ -104,7 +104,7 @@
                 <h3>📝 Shopkeeper's Notepad</h3>
                 <p style="font-size: 12px; margin-top: -5px;">Note the final CP & SP of items you sell:</p>
                 <textarea id="notepad" placeholder="Example:
-Watch: CP = 500, SP = 620"></textarea>
+Watch: CP = 500, SP = 525"></textarea>
             </div>
         </div>
     </div>
@@ -136,7 +136,7 @@ Watch: CP = 500, SP = 620"></textarea>
     var chosenEmoji = '🧑‍💼';
     var chosenName = 'Shopkeeper';
     var currentIndex = 0;
-    var bargainCount = 0;
+    var hasBargained = false;
     var generatedCustomers = [];
     var soldItems = [];
 
@@ -178,9 +178,9 @@ Watch: CP = 500, SP = 620"></textarea>
         for (var i = 0; i < count; i++) {
             var itemName = itemCatalog[i % itemCatalog.length];
             var custIcon = customerIcons[Math.floor(Math.random() * customerIcons.length)];
-            var cp = (Math.floor(Math.random() * 18) + 3) * 50; // ₹150 to ₹1000
-            var offset = (Math.floor(Math.random() * 9) - 4) * 25; // -₹100 to +₹100
-            if (offset === 0) { offset = -50; }
+            var cp = (Math.floor(Math.random() * 18) + 3) * 50;
+            var offset = (Math.floor(Math.random() * 9) - 4) * 25;
+            if (offset === 0) { offset = -25; }
             var sp = Math.max(50, cp + offset);
             list.push({ customer: custIcon, name: itemName, cp: cp, sp: sp });
         }
@@ -204,7 +204,7 @@ Watch: CP = 500, SP = 620"></textarea>
     }
 
     function loadItem() {
-        bargainCount = 0;
+        hasBargained = false;
         var item = generatedCustomers[currentIndex];
         document.getElementById('progress-info').innerText = 'Customer ' + (currentIndex + 1) + ' of ' + generatedCustomers.length + ' (Sold: ' + soldItems.length + ')';
         document.getElementById('customer-emoji').innerText = item.customer;
@@ -216,17 +216,13 @@ Watch: CP = 500, SP = 620"></textarea>
     }
 
     function bargainPrice() {
-        var item = generatedCustomers[currentIndex];
-        if (bargainCount < 2) {
-            bargainCount++;
-            var increase = (Math.floor(Math.random() * 3) + 2) * 25; // +₹50, +₹75, or +₹100
-            item.sp += increase;
+        if (!hasBargained) {
+            hasBargained = true;
+            var item = generatedCustomers[currentIndex];
+            item.sp += 25;
             document.getElementById('item-sp').innerText = item.sp;
-            document.getElementById('bargain-msg').innerText = 'Customer agreed to raise their offer by ₹' + increase + '!';
-            if (bargainCount === 2) {
-                document.getElementById('bargain-btn').disabled = true;
-                document.getElementById('bargain-msg').innerText += ' (Final offer!)';
-            }
+            document.getElementById('bargain-msg').innerText = 'Customer agreed to +₹25! (Final offer)';
+            document.getElementById('bargain-btn').disabled = true;
         }
     }
 
