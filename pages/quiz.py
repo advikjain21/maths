@@ -128,22 +128,16 @@ elif category == "Quiz":
 elif category == "Game":
   pl_game = st.radio(
       "Select Profit & Loss Arcade Game:",
-      [
-          "🎮 Profit & Loss Builder Arcade",
-          "🛒 shoping game",
-          "💰 Budget Game",
-      ],
+      ["🎮 Profit & Loss Builder Arcade", "🛒 shoping game", "💰 Budget Game"],
       horizontal=True,
+      key="pl_game_selector",
   )
-
-  if "Builder Arcade" in pl_game:
+  if pl_game == "🎮 Profit & Loss Builder Arcade":
     with open("pl_game.html", "r", encoding="utf-8") as f:
-      components.html(f.read(), height=600, scrolling=True)
-
-  elif "shoping game" in pl_game:
+      components.html(f.read(), height=540)
+  elif pl_game == "🛒 shoping game":
     with open("pl_retro.html", "r", encoding="utf-8") as f:
-      components.html(f.read(), height=740, scrolling=True)
-
+      components.html(f.read(), height=1000)
   elif "Budget Game" in pl_game:
     with open("pl_budget_game.html", "r", encoding="utf-8") as f:
       components.html(f.read(), height=680, scrolling=True)
