@@ -246,27 +246,27 @@ elif category == "Quiz":
 
          st.info(f"**Your Final Score: {score} / 9**")
 elif category == "Game":
-  game_choice = st.radio(
-      "Select Arcade Game:",
-      [
-          "🎮 Factor Builder Arcade",
-          "🕹️ Factor Catcher 1985 (Retro)",
-          "🏎️ Road Multiple Game",
-      ],
-      horizontal=True,
-  )
+    game_choice = st.radio(
+        "Select Arcade Game:",
+        [
+            "🎮 Factor Builder Arcade",
+            "🕹️ Factor Catcher 1985 (Retro)",
+            "🏎️ Road Multiple Game",
+        ],
+        horizontal=True,
+    )
 
-  if game_choice == "🎮 Factor Builder Arcade":
+    if game_choice == "🎮 Factor Builder Arcade":
         st.subheader("🎮 Factor Builder Arcade")
-    with open("game.html", "r", encoding="utf-8") as f:
-      components.html(f.read(), height=600, scrolling=True)
+        with open("game.html", "r", encoding="utf-8") as f:
+            components.html(f.read(), height=600, scrolling=True)
 
-  elif game_choice == "🕹️ Factor Catcher 1985 (Retro)":
+    elif game_choice == "🕹️ Factor Catcher 1985 (Retro)":
         st.subheader("🕹️ Factor Catcher 1985 (Retro)")
-    with open("retro_game.html", "r", encoding="utf-8") as f:
-      components.html(f.read(), height=600, scrolling=True)
+        with open("retro_game.html", "r", encoding="utf-8") as f:
+            components.html(f.read(), height=600, scrolling=True)
 
-  elif "Road Multiple Game" in game_choice:
-    st.subheader("🏎️ Road Multiple Game")
-    with open("road_multiples.html", "r", encoding="utf-8") as f:
-      components.html(f.read(), height=680, scrolling=True)
+    elif "Road Multiple Game" in game_choice:
+        st.subheader("🏎️ Road Multiple Game")
+        with open("road_multiples.html", "r", encoding="utf-8") as f:
+            components.html(f.read(), height=680, scrolling=True)
