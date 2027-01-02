@@ -31,6 +31,8 @@ def welcome_screen():
       "Games — These Fun Educational Games help your child learn topics in a"
       " new and a friendly way."
   )
+st.subheader(" What is the website about ")
+st. write("the website is related to Maths of class 5 which includes Factors and Multiples,Volume and Profit and Loss")
 
   st.divider()
 
