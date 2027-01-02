@@ -1,5 +1,6 @@
 import streamlit as st
 
+
 def welcome_screen():
   # 1. Title & Chapter Selectbox Part
   st.title("📘 Welcome to Mathematics")
@@ -31,13 +32,18 @@ def welcome_screen():
       "Games — These Fun Educational Games help your child learn topics in a"
       " new and a friendly way."
   )
-st.subheader(" What is the website about ")
-st. write("the website is related to Maths of class 5 which includes Factors and Multiples,Volume and Profit and Loss")
 
-st.divider()
+  # 3. What is the website about
+  st.subheader("What is the website about")
+  st.write(
+      "The website is related to Maths of class 5 which includes Factors and"
+      " Multiples, Volume and Profit and Loss."
+  )
 
-  # 3. Last Summary (Dark Blue Box)
-st.markdown(
+  st.divider()
+
+  # 4. Last Summary (Dark Blue Box)
+  st.markdown(
       """
         <div style="
             background-color: #0B3D91;
