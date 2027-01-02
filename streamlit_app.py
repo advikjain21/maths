@@ -22,7 +22,7 @@ def welcome_screen():
   elif selected == "Profit and Loss":
     st.switch_page(profit_loss_page)
 
-  st.divider()
+st.divider()
 
   # 2. Understanding Level Part
   st.subheader("Understanding Level in the website")
