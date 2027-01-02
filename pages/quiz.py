@@ -128,7 +128,7 @@ elif category == "Quiz":
 elif category == "Game":
   pl_game = st.radio(
       "Select Profit & Loss Arcade Game:",
-      ["🎮 Profit & Loss Builder Arcade", "🛒 shoping game"],
+      ["🎮 Profit & Loss Builder Arcade", "🛒 shoping game","💰 Budget Game"],
       horizontal=True,
       key="pl_game_selector",
   )
@@ -141,7 +141,7 @@ elif category == "Game":
 import streamlit as st
 import streamlit.components.v1 as components
 
-st.title("💰 Profit and Loss — ₹90,000 Budget Game")
+st.title("💰 Budget Game")
 
 with open("pl_budget_game.html", "r", encoding="utf-8") as f:
   components.html(f.read(), height=680, scrolling=True)
