@@ -1,6 +1,7 @@
 import streamlit as st
 
 def welcome_screen():
+  # 1. Title & Chapter Selectbox Part
   st.title("📘 Welcome to Mathematics")
   st.write("In this website we are going to learn maths for class 5")
   st.write("Choose your respective chapter")
@@ -20,18 +21,21 @@ def welcome_screen():
   elif selected == "Profit and Loss":
     st.switch_page(profit_loss_page)
 
-  # Pushes the dark blue box down so it appears only when scrolling
-  st.markdown('<div style="margin-top: 80vh;"></div>', unsafe_allow_html=True)
-  
-st.subheader(" Understanding Level in the website")
-st.write("Read & Understand — Clear, easy chapter explanations.")
-st.write("Examples & Test — Easy examples and Simple questions.")
-st.write(" Games — These Fun Educational Games help your child learn topics in a new and a freindly way.")
-        
-st.divider()
+  st.divider()
 
-  # Dark blue box at the end showing your details
-st.markdown(
+  # 2. Understanding Level Part
+  st.subheader("Understanding Level in the website")
+  st.write("Read & Understand — Clear, easy chapter explanations.")
+  st.write("Examples & Test — Easy examples and Simple questions.")
+  st.write(
+      "Games — These Fun Educational Games help your child learn topics in a"
+      " new and a friendly way."
+  )
+
+  st.divider()
+
+  # 3. Last Summary (Dark Blue Box)
+  st.markdown(
       """
         <div style="
             background-color: #0B3D91;
@@ -46,7 +50,7 @@ st.markdown(
                 <li><b>Mentor:</b> Nishant Jain.</li>
                 <li><b>Developer:</b> Advik Jain.</li>
                 <li><b>📞 Mobile no.:</b> 7895451577 / 9927516722.</li>
-                <li><b>✉ Email ID:</b>advik21.jain@gmail.com.</li>
+                <li><b>✉ Email ID:</b> advik21.jain@gmail.com.</li>
             </ul>
         </div>
         """,
