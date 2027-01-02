@@ -258,12 +258,12 @@ elif category == "Games":
 
   if game_choice == "🎮 Factor Builder Arcade":
     st.subheader("🎮 Factor Builder Arcade")
-    with open("factor_builder.html", "r", encoding="utf-8") as f:
+    with open("game.html", "r", encoding="utf-8") as f:
       components.html(f.read(), height=600, scrolling=True)
 
   elif game_choice == "🕹️ Factor Catcher 1985 (Retro)":
     st.subheader("🕹️ Factor Catcher 1985 (Retro)")
-    with open("factor_catcher.html", "r", encoding="utf-8") as f:
+    with open("retro_game.html", "r", encoding="utf-8") as f:
       components.html(f.read(), height=600, scrolling=True)
 
   elif "Road Multiple Game" in game_choice:
