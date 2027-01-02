@@ -73,7 +73,7 @@ def welcome_screen():
 
 welcome_page = st.Page(welcome_screen, title="Home / Chapters", default=True)
 factors_page = st.Page("pages/Factors and multiples.py", title="Factors and Multiples")
-volume_page = st.Page("pages/quiz1.py", title="Volume")
+volume_page = st.Page("pages/Profit and loss.py", title="Volume")
 profit_loss_page = st.Page("pages/quiz.py", title="Profit and Loss")
 
 pg = st.navigation([welcome_page, factors_page, volume_page, profit_loss_page])
