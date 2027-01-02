@@ -153,6 +153,7 @@ elif category == "Quiz":
   q5_opt2 = st.checkbox("5 and 7", key="fm_q5_opt2")
   q5_opt3 = st.checkbox("7 and 11", key="fm_q5_opt3")
   q5_opt4 = st.checkbox("9 and 11", key="fm_q5_opt4")
+
   st.divider()
 
   st.write("**Question 6: Which pair of numbers is Co-prime (has only 1 as a common factor)?**")
@@ -244,29 +245,30 @@ elif category == "Quiz":
     else:
       st.error("Question 9: Incorrect. 342 is divisible by 9 (3 + 4 + 2 = 9).")
 
-         st.info(f"**Your Final Score: {score} / 9**")
+    st.info(f"**Your Final Score: {score} / 9**")
+
 elif category == "Game":
-    game_choice = st.radio(
-        "Select Arcade Game:",
-        [
-            "🎮 Factor Builder Arcade",
-            "🕹️ Factor Catcher 1985 (Retro)",
-            "🏎️ Road Multiple Game",
-        ],
-        horizontal=True,
-    )
+  game_choice = st.radio(
+      "Select Arcade Game:",
+      [
+          "🎮 Factor Builder Arcade",
+          "🕹️ Factor Catcher 1985 (Retro)",
+          "🏎️ Road Multiple Game",
+      ],
+      horizontal=True,
+  )
 
-    if game_choice == "🎮 Factor Builder Arcade":
-        st.subheader("🎮 Factor Builder Arcade")
-        with open("game.html", "r", encoding="utf-8") as f:
-            components.html(f.read(), height=600, scrolling=True)
+  if game_choice == "🎮 Factor Builder Arcade":
+    st.subheader("🎮 Factor Builder Arcade")
+    with open("game.html", "r", encoding="utf-8") as f:
+      components.html(f.read(), height=600, scrolling=True)
 
-    elif game_choice == "🕹️ Factor Catcher 1985 (Retro)":
-        st.subheader("🕹️ Factor Catcher 1985 (Retro)")
-        with open("retro_game.html", "r", encoding="utf-8") as f:
-            components.html(f.read(), height=600, scrolling=True)
+  elif game_choice == "🕹️ Factor Catcher 1985 (Retro)":
+    st.subheader("🕹️ Factor Catcher 1985 (Retro)")
+    with open("retro_game.html", "r", encoding="utf-8") as f:
+      components.html(f.read(), height=600, scrolling=True)
 
-    elif "Road Multiple Game" in game_choice:
-        st.subheader("🏎️ Road Multiple Game")
-        with open("road_multiples.html", "r", encoding="utf-8") as f:
-            components.html(f.read(), height=680, scrolling=True)
+  elif "Road Multiple Game" in game_choice:
+    st.subheader("🏎️ Road Multiple Game")
+    with open("road_multiples.html", "r", encoding="utf-8") as f:
+      components.html(f.read(), height=680, scrolling=True)
