@@ -1,0 +1,299 @@
+<script>
+    var targetNum = 4;
+    var currentLane = 1; // 0 = left, 1 = middle, 2 = right
+    var lanePositions =;
+    var score = 0;
+    var lives = 3;
+    var collected = [];
+    var gameLoop = null;
+    var activeRow = [];
+    var rowY = -50;
+    var speed = 4;
+
+    function startRace() {
+        targetNum = parseInt(document.getElementById('multiple-choice').value, 10);
+        currentLane = 1;
+        score = 0;
+        lives = 3;
+        collected = [];
+        speed = 4;
+
+        document.getElementById('hud-target').innerText = 'Multiples of ' + targetNum;
+        document.getElementById('hud-score').innerText = 'Score: 0';
+        document.getElementById('hud-lives').innerText = '❤️❤️❤️';
+        document.getElementById('player-car').style.left = lanePositions[currentLane] + 'px';
+
+        document.getElementById('screen-start').classList.add('hidden');
+        document.getElementById('screen-end').classList.add('hidden');
+        document.getElementById('screen-play').classList.remove('hidden');
+
+        spawnRow();
+        if (gameLoop) { clearInterval(gameLoop); }
+        gameLoop = setInterval(updateGame, 30);
+    }
+
+    function moveLeft() {
+        if (currentLane > 0) {
+            currentLane--;
+            document.getElementById('player-car').style.left = lanePositions[currentLane] + 'px';
+        }
+    }
+
+    function moveRight() {
+        if (currentLane < 2) {
+            currentLane++;
+            document.getElementById('player-car').style.left = lanePositions[currentLane] + 'px';
+        }
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowLeft') { moveLeft(); }
+        if (e.key === 'ArrowRight') { moveRight(); }
+    });
+
+    function spawnRow() {
+        clearGates();
+        rowY = -50;
+        var correctLane = Math.floor(Math.random() * 3);
+        var road = document.getElementById('road');
+
+        for (var lane = 0; lane < 3; lane++) {
+            var num;
+            if (lane === correctLane) {
+                num = targetNum * (Math.floor(Math.random() * 12) + 1);
+            } else {
+                do {
+                    num = Math.floor(Math.random() * (targetNum * 12)) + 1;
+                } while (num % targetNum === 0);
+            }
+
+            var gate = document.createElement('div');
+            gate.className = 'gate';
+            gate.style.left = (lanePositions[lane] - 3) + 'px';
+            gate.style.top = rowY + 'px';
+            gate.innerText = num;
+            road.appendChild(gate);
+            activeRow.push({ el: gate, lane: lane, val: num });
+        }
+    }
+
+    function clearGates() {
+        for (var i = 0; i < activeRow.length; i++) {
+            activeRow[i].el.remove();
+        }
+        activeRow = [];
+    }
+
+    function updateGame() {
+        rowY += speed;
+        for (var i = 0; i < activeRow.length; i++) {
+            activeRow[i].el.style.top = rowY + 'px';
+        }
+
+        // Check collision when row reaches the car (y between 320 and 385)
+        if (rowY >= 325 && rowY <= 375) {
+            var hitVal = activeRow[currentLane].val;
+            var fb = document.getElementById('feedback');
+
+            if (hitVal % targetNum === 0) {
+                score += 10;
+                collected.push(hitVal);
+                fb.className = 'feedback good';
+                fb.innerText = '✅ Great! ' + hitVal + ' is a multiple of ' + targetNum + ' (+10)';
+                if (score % 30 === 0 && speed < 8) { speed += 0.5; }
+            } else {
+                lives--;
+                fb.className = 'feedback bad';
+                fb.innerText = '❌ Oops! ' + hitVal + ' is NOT a multiple of ' + targetNum;
+            }
+
+            document.getElementById('hud-score').innerText = 'Score: ' + score;
+            document.getElementById('hud-lives').innerText = lives > 0 ? '❤️'.repeat(lives) : '💔';
+
+            if (lives <= 0) {
+                endRace();
+                return;
+            }
+            spawnRow();
+        }
+    }
+
+    function endRace() {
+        clearInterval(gameLoop);
+        clearGates();
+        document.getElementById('screen-play').classList.add('hidden');
+        document.getElementById('screen-end').classList.remove('hidden');
+        document.getElementById('final-stats').innerText = 'Final Score: ' + score + ' points!';
+        document.getElementById('collected-list').innerText = collected.length > 0
+            ? 'Multiples of ' + targetNum + ' collected: ' + collected.join(', ')
+            : 'No multiples collected this run. Try again!';
+    }
+
+    function resetRace() {
+        document.getElementById('screen-end').classList.add('hidden');
+        document.getElementById('screen-start').classList.remove('hidden');
+    }
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road Multiples Luxury Car Game</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #e8f5e9; color: #222; margin: 0; padding: 15px; display: flex; justify-content: center; }
+        .container { max-width: 850px; width: 100%; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.12); text-align: center; }
+        h1, h2 { color: #1b5e20; margin-top: 0; }
+        .hidden { display: none !important; }
+        .setup-box { max-width: 620px; margin: 0 auto; }
+        .input-group { margin: 16px 0; }
+        .input-group label { display: block; font-weight: bold; margin-bottom: 8px; }
+        select, input[type="number"] { padding: 10px; font-size: 16px; border-radius: 8px; border: 2px solid #2e7d32; width: 170px; text-align: center; }
+        .car-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        @media (max-width: 550px) { .car-grid { grid-template-columns: repeat(2, 1fr); } }
+        .car-card { padding: 12px 8px; border: 3px solid #ccc; border-radius: 10px; background: #f9f9f9; cursor: pointer; transition: 0.2s; }
+        .car-card:hover { transform: translateY(-2px); }
+        .car-card.selected { border-color: #2e7d32; background: #e8f5e9; box-shadow: 0 3px 8px rgba(46,125,50,0.25); }
+        .car-title { font-weight: bold; font-size: 15px; display: block; margin-top: 4px; }
+        .car-sub { font-size: 11px; color: #555; }
+        button.action-btn { background: #2e7d32; color: #fff; border: none; padding: 12px 26px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; margin-top: 10px; }
+        button.action-btn:hover { background: #1b5e20; }
+        .hud { display: flex; justify-content: space-around; background: #263238; color: #fff; padding: 10px; border-radius: 8px; font-size: 15px; font-weight: bold; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+        .game-area { display: flex; justify-content: center; align-items: center; gap: 25px; flex-wrap: wrap; }
+        .road { position: relative; width: 380px; height: 420px; background: #37474f; border-left: 8px solid #fbc02d; border-right: 8px solid #fbc02d; overflow: hidden; border-radius: 8px; }
+        .lane-line { position: absolute; top: 0; bottom: 0; width: 4px; background: repeating-linear-gradient(to bottom, #fff 0px, #fff 18px, transparent 18px, transparent 36px); }
+        .l1 { left: 124px; }
+        .l2 { left: 252px; }
+        /* Custom Styled Luxury Car on Road */
+        .car { position: absolute; width: 78px; height: 72px; text-align: center; user-select: none; z-index: 5; }
+        .car-body { border-radius: 14px 14px 8px 8px; padding: 6px 4px; color: #fff; font-weight: bold; border: 2px solid #fff; box-shadow: 0 4px 8px rgba(0,0,0,0.5); }
+        .car-brand-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; display: block; }
+        .car-num-tag { font-size: 17px; display: block; margin-top: 2px; }
+        .num-box { position: absolute; width: 54px; height: 40px; line-height: 40px; background: #fff; color: #111; font-weight: bold; font-size: 18px; border-radius: 8px; border: 3px solid #0288d1; box-shadow: 0 3px 6px rgba(0,0,0,0.3); user-select: none; }
+        .dpad { display: grid; grid-template-columns: repeat(3, 68px); grid-template-rows: repeat(3, 58px); gap: 6px; justify-content: center; }
+        .dpad button { background: #0288d1; color: #fff; border: none; border-radius: 10px; font-size: 22px; cursor: pointer; font-weight: bold; }
+        .dpad button:active { background: #01579b; transform: scale(0.95); }
+        .feedback { font-size: 16px; font-weight: bold; min-height: 24px; margin-top: 10px; }
+        .good { color: #2e7d32; }
+        .bad { color: #c62828; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+        th { background: #c62828; color: #fff; }
+        .punish-banner { background: #ffebee; border: 2px solid #c62828; color: #b71c1c; padding: 12px; border-radius: 8px; margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- SCREEN 1: SETUP -->
+    <div id="screen-start">
+        <h1>🏎️ Road Multiples Challenge</h1>
+        <div class="setup-box">
+            <div class="input-group">
+                <label>1. Choose Your Car Brand:</label>
+                <div class="car-grid">
+                    <div class="car-card selected" onclick="selectCar('Bugatti', '#0d47a1', 55, this)">
+                        <span style="font-size:28px;">🏎️</span>
+                        <span class="car-title">Bugatti</span>
+                        <span class="car-sub">Hyper Speed • Royal Blue</span>
+                    </div>
+                    <div class="car-card" onclick="selectCar('Rolls-Royce', '#4a148c', 40, this)">
+                        <span style="font-size:28px;">🚘</span>
+                        <span class="car-title">Rolls-Royce</span>
+                        <span class="car-sub">Smooth Luxury • Purple</span>
+                    </div>
+                    <div class="car-card" onclick="selectCar('Lamborghini', '#f57f17', 52, this)">
+                        <span style="font-size:28px;">🏎️</span>
+                        <span class="car-title">Lamborghini</span>
+                        <span class="car-sub">Turbo • Racing Gold</span>
+                    </div>
+                    <div class="car-card" onclick="selectCar('Ferrari', '#c62828', 50, this)">
+                        <span style="font-size:28px;">🏎️</span>
+                        <span class="car-title">Ferrari</span>
+                        <span class="car-sub">Sport • Crimson Red</span>
+                    </div>
+                    <div class="car-card" onclick="selectCar('Porsche', '#2e7d32', 46, this)">
+                        <span style="font-size:28px;">🚗</span>
+                        <span class="car-title">Porsche</span>
+                        <span class="car-sub">Agile • Emerald Green</span>
+                    </div>
+                    <div class="car-card" onclick="selectCar('BMW', '#212121', 44, this)">
+                        <span style="font-size:28px;">🚙</span>
+                        <span class="car-title">BMW</span>
+                        <span class="car-sub">Precision • Midnight Black</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="car-number">2. Number Assigned to Your Car (2 to 12):</label>
+                <input type="number" id="car-number" min="2" max="12" value="4">
+            </div>
+
+            <div class="input-group">
+                <label for="goal-count">3. How Many Multiples Do You Want to Touch?</label>
+                <input type="number" id="goal-count" min="1" max="50" value="8">
+            </div>
+
+            <button type="button" class="action-btn" onclick="startGame()">Start Driving</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: DRIVING ROAD -->
+    <div id="screen-play" class="hidden">
+        <div class="hud">
+            <div id="hud-car">Bugatti (×4)</div>
+            <div id="hud-progress">Multiples: 0 / 8</div>
+            <div id="hud-wrong" style="color: #ff8a80;">Wrong Hits: 0 / 10</div>
+        </div>
+
+        <div class="game-area">
+            <div class="road" id="road">
+                <div class="lane-line l1"></div>
+                <div class="lane-line l2"></div>
+                <div class="car" id="player-car" style="left: 151px; top: 325px;">
+                    <div class="car-body" id="car-body" style="background: #0d47a1;">
+                        <span class="car-brand-tag" id="car-brand-label">Bugatti</span>
+                        <span class="car-num-tag" id="car-num-label">×4</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <p style="font-weight:bold; margin-bottom:8px;">Controls</p>
+                <div class="dpad">
+                    <div></div>
+                    <button type="button" onclick="moveCar(0, -1)">⬆️</button>
+                    <div></div>
+                    <button type="button" onclick="moveCar(-1, 0)">⬅️</button>
+                    <div style="line-height:58px; font-size:12px; color:#666;">DRIVE</div>
+                    <button type="button" onclick="moveCar(1, 0)">➡️</button>
+                    <div></div>
+                    <button type="button" onclick="moveCar(0, 1)">⬇️</button>
+                    <div></div>
+                </div>
+                <p style="font-size:12px; color:#555; margin-top:10px;">Click buttons or use<br>Arrow Keys to drive!</p>
+            </div>
+        </div>
+
+        <div class="feedback" id="feedback">Touch ONLY multiples of your car number!</div>
+    </div>
+
+    <!-- SCREEN 3: PUNISHMENT QUIZ (10 WRONG HITS) -->
+    <div id="screen-punish" class="hidden">
+        <div class="punish-banner">
+            <h2>⚠️ Punishment Time! (10 Wrong Numbers Touched)</h2>
+            <p>Identify whether each wrong number you touched is <strong>Prime</strong>, <strong>Composite</strong>, <strong>Twin Prime</strong>, or <strong>Co-prime</strong> with your car number (<strong id="punish-car-num"></strong>) to unlock your <strong id="punish-car-brand"></strong>!</p>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Wrong Number Touched</th>
+                    <th>Select Number Type</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="punish-body"></tbody>
+        </table>
+        <button type="button" class="action-btn" onclick="checkPunishment()">Submit Punishment Answers</button>
