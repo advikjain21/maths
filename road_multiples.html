@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Road Multiples Real Cars Game</title>
+    <title>Road Multiples Real Driving Game</title>
     <style>
         body { font-family: Arial, sans-serif; background: #e8f5e9; color: #222; margin: 0; padding: 12px; display: flex; justify-content: center; }
         .container { max-width: 860px; width: 100%; background: #fff; padding: 18px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.12); text-align: center; }
@@ -21,16 +21,20 @@
         button.action-btn { background: #2e7d32; color: #fff; border: none; padding: 12px 26px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; margin-top: 10px; }
         .hud { display: flex; justify-content: space-around; background: #263238; color: #fff; padding: 10px; border-radius: 8px; font-size: 15px; font-weight: bold; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
         .game-area { display: flex; justify-content: center; align-items: center; gap: 25px; flex-wrap: wrap; }
-        .road { position: relative; width: 380px; height: 430px; background: #2c3539; border-left: 8px solid #fbc02d; border-right: 8px solid #fbc02d; overflow: hidden; border-radius: 8px; }
-        .lane-line { position: absolute; top: 0; bottom: 0; width: 4px; background: repeating-linear-gradient(to bottom, #fff 0px, #fff 18px, transparent 18px, transparent 36px); }
+        .road { position: relative; width: 380px; height: 430px; background: #263238; border-left: 8px solid #fbc02d; border-right: 8px solid #fbc02d; overflow: hidden; border-radius: 8px; box-shadow: inset 0 0 25px rgba(0,0,0,0.6); }
+        /* Moving Highway Lines */
+        .lane-line { position: absolute; top: -40px; bottom: 0; width: 5px; background: repeating-linear-gradient(to bottom, #fff 0px, #fff 22px, transparent 22px, transparent 44px); }
         .l1 { left: 124px; }
         .l2 { left: 252px; }
-        .car { position: absolute; width: 92px; height: 76px; text-align: center; user-select: none; z-index: 10; transition: left 0.08s, top 0.08s; }
-        .car img { width: 92px; height: 60px; object-fit: cover; border-radius: 8px; border: 2px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.6); display: block; background: #111; }
+        /* Smooth Tilting Car */
+        .car { position: absolute; width: 92px; height: 76px; text-align: center; user-select: none; z-index: 10; transition: transform 0.12s ease-out; }
+        .car img { width: 92px; height: 60px; object-fit: cover; border-radius: 8px; border: 2px solid #fff; box-shadow: 0 6px 14px rgba(0,0,0,0.7); display: block; background: #111; }
         .car-num-pill { background: #fbc02d; color: #000; font-weight: bold; font-size: 12px; padding: 1px 8px; border-radius: 10px; border: 1.5px solid #000; display: inline-block; margin-top: -8px; position: relative; z-index: 12; }
-        .num-box { position: absolute; width: 52px; height: 38px; line-height: 38px; background: #fff; color: #111; font-weight: bold; font-size: 18px; border-radius: 8px; border: 3px solid #0288d1; user-select: none; z-index: 5; }
+        .boost-flame { font-size: 18px; position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%); opacity: 0; transition: opacity 0.1s; }
+        .num-box { position: absolute; width: 52px; height: 38px; line-height: 38px; background: #fff; color: #111; font-weight: bold; font-size: 18px; border-radius: 8px; border: 3px solid #0288d1; box-shadow: 0 4px 8px rgba(0,0,0,0.4); user-select: none; z-index: 5; }
         .dpad { display: grid; grid-template-columns: repeat(3, 68px); grid-template-rows: repeat(3, 58px); gap: 6px; justify-content: center; }
-        .dpad button { background: #0288d1; color: #fff; border: none; border-radius: 10px; font-size: 22px; cursor: pointer; font-weight: bold; }
+        .dpad button { background: #0288d1; color: #fff; border: none; border-radius: 10px; font-size: 22px; cursor: pointer; font-weight: bold; user-select: none; }
+        .dpad button:active { background: #01579b; transform: scale(0.95); }
         .feedback { font-size: 16px; font-weight: bold; min-height: 24px; margin-top: 10px; }
         .good { color: #2e7d32; }
         .bad { color: #c62828; }
@@ -42,7 +46,7 @@
 <body>
 <div class="container">
     <div id="screen-start">
-        <h1>🏎️ Road Multiples Real Car Challenge</h1>
+        <h1>🏎️ Road Multiples Real Driving Challenge</h1>
         <div class="setup-box">
             <div class="input-group">
                 <label>1. Choose Your Real Car:</label>
@@ -67,27 +71,35 @@
         <div class="hud">
             <div id="hud-car">Bugatti Chiron (×4)</div>
             <div id="hud-progress">Multiples: 0 / 8</div>
+            <div id="hud-speed" style="color: #81d4fa;">Speed: 120 km/h</div>
             <div id="hud-wrong" style="color: #ff8a80;">Wrong Hits: 0</div>
         </div>
 
         <div class="game-area">
             <div class="road" id="road">
-                <div class="lane-line l1"></div>
-                <div class="lane-line l2"></div>
-                <div class="car" id="player-car" style="left: 144px; top: 330px;">
+                <div class="lane-line l1" id="line1"></div>
+                <div class="lane-line l2" id="line2"></div>
+                <div class="car" id="player-car" style="left: 144px; top: 325px;">
                     <img id="road-car-img" alt="Selected Car">
                     <div class="car-num-pill" id="car-num-label">Bugatti ×4</div>
+                    <div class="boost-flame" id="boost-flame">🔥</div>
                 </div>
             </div>
 
             <div>
-                <p style="font-weight:bold; margin-bottom:8px;">Controls</p>
+                <p style="font-weight:bold; margin-bottom:8px;">Real Steering & Pedals</p>
                 <div class="dpad">
-                    <div></div><button type="button" onclick="moveCar(0, -1)">⬆️</button><div></div>
-                    <button type="button" onclick="moveCar(-1, 0)">⬅️</button><div style="line-height:58px; font-size:12px; color:#666;">DRIVE</div><button type="button" onclick="moveCar(1, 0)">➡️</button>
-                    <div></div><button type="button" onclick="moveCar(0, 1)">⬇️</button><div></div>
+                    <div></div>
+                    <button type="button" onmousedown="setHold('up', true)" onmouseup="setHold('up', false)" onmouseleave="setHold('up', false)" ontouchstart="setHold('up', true)" ontouchend="setHold('up', false)">⬆️</button>
+                    <div></div>
+                    <button type="button" onmousedown="setHold('left', true)" onmouseup="setHold('left', false)" onmouseleave="setHold('left', false)" ontouchstart="setHold('left', true)" ontouchend="setHold('left', false)">⬅️</button>
+                    <div style="line-height:58px; font-size:11px; color:#666; font-weight:bold;">STEER</div>
+                    <button type="button" onmousedown="setHold('right', true)" onmouseup="setHold('right', false)" onmouseleave="setHold('right', false)" ontouchstart="setHold('right', true)" ontouchend="setHold('right', false)">➡️</button>
+                    <div></div>
+                    <button type="button" onmousedown="setHold('down', true)" onmouseup="setHold('down', false)" onmouseleave="setHold('down', false)" ontouchstart="setHold('down', true)" ontouchend="setHold('down', false)">⬇️</button>
+                    <div></div>
                 </div>
-                <p style="font-size:12px; color:#555; margin-top:10px;">Click buttons or use<br>Arrow Keys to drive!</p>
+                <p style="font-size:12px; color:#555; margin-top:10px;">Hold <b>Arrow Keys</b> or buttons<br>to steer, boost, or brake!</p>
             </div>
         </div>
 
@@ -117,12 +129,12 @@
 <script>
     var wikiPath = 'https://' + 'commons.wikimedia.org/wiki/Special:FilePath/';
     var carCatalog = [
-        { name: 'Bugatti Chiron', speed: 54, img: wikiPath + 'Bugatti_Chiron_1.jpg?width=400' },
-        { name: 'Rolls-Royce Phantom', speed: 38, img: wikiPath + '2019_Rolls-Royce_Phantom_V12_Automatic_6.75.jpg?width=400' },
-        { name: 'Lamborghini Aventador', speed: 52, img: wikiPath + '2023_Lamborghini_Aventador_Ultimae.jpg?width=400' },
-        { name: 'Ferrari SF90', speed: 50, img: wikiPath + 'Red_2019_Ferrari_SF90_Stradale_(48264238897)_(cropped).jpg?width=400' },
-        { name: 'Porsche 911', speed: 46, img: wikiPath + 'Porsche_911_No_1000000,_70_Years_Porsche_Sports_Car,_Berlin_(1X7A3888).jpg?width=400' },
-        { name: 'BMW M4', speed: 44, img: wikiPath + '2021_BMW_M4_Competition_Automatic_3.0_Front.jpg?width=400' }
+        { name: 'Bugatti Chiron', steerSpeed: 7, img: wikiPath + 'Bugatti_Chiron_1.jpg?width=400' },
+        { name: 'Rolls-Royce Phantom', steerSpeed: 5, img: wikiPath + '2019_Rolls-Royce_Phantom_V12_Automatic_6.75.jpg?width=400' },
+        { name: 'Lamborghini Aventador', steerSpeed: 6.5, img: wikiPath + '2023_Lamborghini_Aventador_Ultimae.jpg?width=400' },
+        { name: 'Ferrari SF90', steerSpeed: 6.5, img: wikiPath + 'Red_2019_Ferrari_SF90_Stradale_(48264238897)_(cropped).jpg?width=400' },
+        { name: 'Porsche 911', steerSpeed: 6, img: wikiPath + 'Porsche_911_No_1000000,_70_Years_Porsche_Sports_Car,_Berlin_(1X7A3888).jpg?width=400' },
+        { name: 'BMW M4', steerSpeed: 5.8, img: wikiPath + '2021_BMW_M4_Competition_Automatic_3.0_Front.jpg?width=400' }
     ];
 
     var selectedCarObj = carCatalog[0];
@@ -132,10 +144,12 @@
     var wrongCount = 0;
     var currentWrongNumber = 0;
     var carX = 144;
-    var carY = 330;
+    var carY = 325;
+    var roadOffset = 0;
     var itemsOnRoad = new Array();
     var gameTimer = null;
     var spawnCounter = 0;
+    var keysHeld = { left: false, right: false, up: false, down: false };
 
     function buildCards() {
         var grid = document.getElementById('car-grid');
@@ -169,13 +183,32 @@
 
     buildCards();
 
+    function setHold(dir, state) {
+        keysHeld[dir] = state;
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowLeft') { keysHeld.left = true; e.preventDefault(); }
+        if (e.key === 'ArrowRight') { keysHeld.right = true; e.preventDefault(); }
+        if (e.key === 'ArrowUp') { keysHeld.up = true; e.preventDefault(); }
+        if (e.key === 'ArrowDown') { keysHeld.down = true; e.preventDefault(); }
+    });
+
+    document.addEventListener('keyup', function(e) {
+        if (e.key === 'ArrowLeft') { keysHeld.left = false; }
+        if (e.key === 'ArrowRight') { keysHeld.right = false; }
+        if (e.key === 'ArrowUp') { keysHeld.up = false; }
+        if (e.key === 'ArrowDown') { keysHeld.down = false; }
+    });
+
     function startGame() {
         carNum = parseInt(document.getElementById('car-number').value, 10) || 4;
         targetGoal = parseInt(document.getElementById('goal-count').value, 10) || 8;
         collectedMultiples = new Array();
         wrongCount = 0;
         carX = 144;
-        carY = 330;
+        carY = 325;
+        keysHeld = { left: false, right: false, up: false, down: false };
 
         document.getElementById('road-car-img').src = selectedCarObj.img;
         document.getElementById('car-num-label').innerText = selectedCarObj.name.split(' ')[0] + ' ×' + carNum;
@@ -193,8 +226,9 @@
     }
 
     function resumeLoop() {
+        keysHeld = { left: false, right: false, up: false, down: false };
         if (gameTimer) { clearInterval(gameTimer); }
-        gameTimer = setInterval(gameTick, 40);
+        gameTimer = setInterval(gameTick, 25);
     }
 
     function updateHUD() {
@@ -202,23 +236,6 @@
         document.getElementById('hud-progress').innerText = 'Multiples: ' + collectedMultiples.length + ' / ' + targetGoal;
         document.getElementById('hud-wrong').innerText = 'Wrong Hits: ' + wrongCount;
     }
-
-    function moveCar(dirX, dirY) {
-        if (!document.getElementById('wrong-modal').classList.contains('hidden')) { return; }
-        carX = Math.max(8, Math.min(280, carX + dirX * selectedCarObj.speed));
-        carY = Math.max(8, Math.min(345, carY + dirY * (selectedCarObj.speed - 8)));
-        var carEl = document.getElementById('player-car');
-        carEl.style.left = carX + 'px';
-        carEl.style.top = carY + 'px';
-    }
-
-    document.addEventListener('keydown', function(e) {
-        if (document.getElementById('screen-play').classList.contains('hidden')) { return; }
-        if (e.key === 'ArrowLeft') { moveCar(-1, 0); }
-        if (e.key === 'ArrowRight') { moveCar(1, 0); }
-        if (e.key === 'ArrowUp') { moveCar(0, -1); }
-        if (e.key === 'ArrowDown') { moveCar(0, 1); }
-    });
 
     function clearRoadItems() {
         for (var i = 0; i < itemsOnRoad.length; i++) { itemsOnRoad[i].el.remove(); }
@@ -244,17 +261,58 @@
     }
 
     function gameTick() {
+        var carEl = document.getElementById('player-car');
+        var flameEl = document.getElementById('boost-flame');
+        var tiltAngle = 0;
+        var roadSpeed = 3.2;
+
+        // Smooth continuous steering
+        if (keysHeld.left) {
+            carX -= selectedCarObj.steerSpeed;
+            tiltAngle = -12;
+        }
+        if (keysHeld.right) {
+            carX += selectedCarObj.steerSpeed;
+            tiltAngle = 12;
+        }
+        if (keysHeld.up) {
+            carY -= selectedCarObj.steerSpeed * 0.8;
+            roadSpeed = 5.5;
+            flameEl.style.opacity = '1';
+            document.getElementById('hud-speed').innerText = 'Speed: 240 km/h 🔥';
+        } else if (keysHeld.down) {
+            carY += selectedCarObj.steerSpeed * 0.8;
+            roadSpeed = 1.8;
+            flameEl.style.opacity = '0';
+            document.getElementById('hud-speed').innerText = 'Speed: 60 km/h (Braking)';
+        } else {
+            flameEl.style.opacity = '0';
+            document.getElementById('hud-speed').innerText = 'Speed: 120 km/h';
+        }
+
+        // Keep car inside road boundaries
+        carX = Math.max(8, Math.min(280, carX));
+        carY = Math.max(15, Math.min(340, carY));
+        carEl.style.left = carX + 'px';
+        carEl.style.top = carY + 'px';
+        carEl.style.transform = 'rotate(' + tiltAngle + 'deg)';
+
+        // Scroll highway dashed lines continuously
+        roadOffset = (roadOffset + roadSpeed * 1.5) % 44;
+        document.getElementById('line1').style.top = (roadOffset - 44) + 'px';
+        document.getElementById('line2').style.top = (roadOffset - 44) + 'px';
+
         spawnCounter++;
-        if (spawnCounter % 28 === 0) { spawnNumberBox(); }
+        if (spawnCounter % 42 === 0) { spawnNumberBox(); }
         var fb = document.getElementById('feedback');
 
         for (var i = itemsOnRoad.length - 1; i >= 0; i--) {
             var item = itemsOnRoad[i];
-            item.y += 4;
+            item.y += roadSpeed;
             item.el.style.top = item.y + 'px';
 
-            var hitX = Math.abs((carX + 46) - (item.x + 26)) < 58;
-            var hitY = Math.abs((carY + 38) - (item.y + 19)) < 46;
+            var hitX = Math.abs((carX + 46) - (item.x + 26)) < 54;
+            var hitY = Math.abs((carY + 38) - (item.y + 19)) < 44;
 
             if (hitX && hitY) {
                 item.el.remove();
