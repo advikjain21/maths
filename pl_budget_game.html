@@ -19,9 +19,7 @@
         button.action-btn { background: #2563eb; color: #fff; border: none; padding: 12px 24px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; margin: 6px; }
         button.action-btn:hover { background: #1d4ed8; }
         button.take-btn { background: #16a34a; }
-        button.take-btn:hover { background: #15803d; }
         button.skip-btn { background: #dc2626; }
-        button.skip-btn:hover { background: #b91c1c; }
         .hud { display: flex; justify-content: space-around; background: #0f172a; color: #fff; padding: 12px; border-radius: 10px; font-size: 15px; font-weight: bold; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
         .life-panel { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
         .offer-card { background: #fffbeb; border: 3px solid #f59e0b; border-radius: 12px; padding: 16px; max-width: 520px; margin: 14px auto; }
@@ -39,7 +37,7 @@
 <div class="container">
     <div id="screen-setup">
         <h1>🌍 ₹90,000 Life & Career Simulator</h1>
-        <p>Start your life journey with <strong>₹90,000</strong>. Type any life goal—a <strong>Job</strong>, <strong>Home</strong>, <strong>Phone</strong>, <strong>Business</strong>, or <strong>Car</strong>—and manage your money across the years!</p>
+        <p>Start your journey with <strong>₹90,000</strong>. Type any goal—a <strong>Job</strong>, <strong>Home</strong>, <strong>Phone</strong>, <strong>Business</strong>, or <strong>Car</strong>—and manage your money across the years!</p>
 
         <div class="setup-box">
             <div class="input-group">
@@ -215,7 +213,6 @@
         var grows = Math.random() < 0.5;
         return { category: 'asset', title: '✨ Life Choice: ' + raw, cost: customCost, salary: 0, growthRate: grows ? 1.12 : 0.82, desc: 'Costs ₹' + customCost.toLocaleString('en-IN') + '. Will it help or hurt your final wealth?' };
     }
-
     function askAdvisor() {
         var query = document.getElementById('life-query').value.trim();
         var fb = document.getElementById('feedback');
@@ -321,3 +318,14 @@
             resEl.innerText = '🎉 Spot on! You achieved a ' + actualType + ' of ₹' + actualAmt.toLocaleString('en-IN') + '!';
         } else {
             resEl.style.color = '#dc2626';
+            resEl.innerText = '❌ Not quite! Compare ₹' + finalTotalWealth.toLocaleString('en-IN') + ' (Final) with ₹90,000 (Start) and try again.';
+        }
+    }
+
+    function resetLife() {
+        document.getElementById('screen-end').classList.add('hidden');
+        document.getElementById('screen-setup').classList.remove('hidden');
+    }
+</script>
+</body>
+</html>
