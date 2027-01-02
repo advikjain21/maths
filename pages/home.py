@@ -245,7 +245,7 @@ elif category == "Quiz":
       st.error("Question 9: Incorrect. 342 is divisible by 9 (3 + 4 + 2 = 9).")
 
     st.info(f"**Your Final Score: {score} / 9**")
-elif category == "Games":
+elif category == "Game":
   game_choice = st.radio(
       "Select Arcade Game:",
       [
