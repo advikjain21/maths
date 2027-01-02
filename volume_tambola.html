@@ -18,13 +18,11 @@
         button.action-btn:hover { background: #1d4ed8; }
         button.spin-btn { background: #d97706; font-size: 17px; padding: 13px 28px; }
         button.spin-btn:hover { background: #b45309; }
-        /* Spinner & Chit Area */
         .caller-zone { display: flex; justify-content: center; align-items: center; gap: 25px; background: #f1f5f9; padding: 16px; border-radius: 12px; border: 2px solid #cbd5e1; flex-wrap: wrap; margin-bottom: 18px; }
         .spinner-wheel { width: 86px; height: 86px; border-radius: 50%; border: 6px dashed #d97706; background: #fef3c7; display: flex; align-items: center; justify-content: center; font-size: 38px; transition: transform 0.6s ease-out; }
         .chit-card { background: #fffbeb; border: 3px solid #f59e0b; border-radius: 10px; padding: 14px 22px; min-width: 260px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
         .chit-shape { font-size: 18px; font-weight: bold; color: #b45309; text-transform: uppercase; letter-spacing: 0.5px; }
         .chit-dims { font-size: 17px; font-weight: bold; color: #1e293b; margin-top: 6px; }
-        /* Tickets Layout */
         .tickets-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px; }
         @media (max-width: 700px) { .tickets-grid { grid-template-columns: 1fr; } }
         .ticket-box { background: #f8fafc; border: 3px solid #3b82f6; border-radius: 12px; padding: 14px; }
@@ -33,6 +31,7 @@
         .cell-btn { background: #fff; border: 2px solid #93c5fd; border-radius: 8px; padding: 14px 6px; font-size: 18px; font-weight: bold; color: #1e293b; cursor: pointer; transition: 0.15s; }
         .cell-btn:hover:not(:disabled) { background: #dbeafe; }
         .cell-btn.cut { background: #16a34a; color: #fff; border-color: #15803d; text-decoration: line-through; cursor: default; }
+        .cell-btn.bot-cut { background: #7c3aed; color: #fff; border-color: #5b21b6; cursor: default; }
         .cell-btn:disabled { cursor: default; }
         .feedback { font-size: 16px; font-weight: bold; min-height: 24px; margin: 10px 0; }
         .good { color: #16a34a; }
@@ -41,7 +40,6 @@
 </head>
 <body>
 <div class="container">
-    <!-- SCREEN 1: SETUP -->
     <div id="screen-setup">
         <h1>🎲 Volume Tambola (Cube & Cuboid)</h1>
         <p>Spin the Tambola drum, calculate the volume from the drawn chit, and cut matching numbers on your ticket!</p>
@@ -67,7 +65,6 @@
         <button type="button" class="action-btn" onclick="startTambola()">Start Tambola Game</button>
     </div>
 
-    <!-- SCREEN 2: GAMEPLAY -->
     <div id="screen-game" class="hidden">
         <div class="caller-zone">
             <div>
@@ -89,7 +86,6 @@
         <div class="feedback" id="feedback">Spin the wheel to get your first Cube or Cuboid chit!</div>
 
         <div class="tickets-grid">
-            <!-- PLAYER 1 TICKET -->
             <div class="ticket-box">
                 <div class="ticket-header">
                     <span id="p1-title">👤 Advik's Ticket</span>
@@ -98,7 +94,6 @@
                 <div class="num-grid" id="p1-grid"></div>
             </div>
 
-            <!-- PLAYER 2 / COMPUTER TICKET -->
             <div class="ticket-box" style="border-color: #8b5cf6;">
                 <div class="ticket-header" style="color: #5b21b6;">
                     <span id="p2-title">🤖 Computer's Ticket</span>
@@ -109,7 +104,6 @@
         </div>
     </div>
 
-    <!-- SCREEN 3: WINNER -->
     <div id="screen-win" class="hidden">
         <h1>🏆 FULL HOUSE!</h1>
         <h2 id="winner-banner"></h2>
@@ -130,7 +124,6 @@
     var spinCount = 0;
     var rotationDeg = 0;
 
-    // Master list of Cube and Cuboid problems with unique volumes
     var masterProblems = [
         { shape: 'Cube', text: 'Side (s) = 2 cm', vol: 8 },
         { shape: 'Cube', text: 'Side (s) = 3 cm', vol: 27 },
@@ -193,7 +186,6 @@
 
         document.getElementById('p1-title').innerText = '👤 ' + p1Name + "'s Ticket";
 
-        // Build shuffled chit deck & pick 9 unique volumes for each ticket
         chitPool = shuffleList(masterProblems);
         var allVols = new Array();
         for (var i = 0; i < masterProblems.length; i++) { allVols.push(masterProblems[i].vol); }
@@ -235,10 +227,17 @@
             (function(val) {
                 var btn2 = document.createElement('button');
                 btn2.type = 'button';
-                btn2.className = 'cell-btn' + (p2Cut.indexOf(val) !== -1 ? ' cut' : '');
-                btn2.innerText = val + ' cm³';
-                btn2.disabled = (gameMode === 'bot' || p2Cut.indexOf(val) !== -1);
-                btn2.onclick = function() { handleCut(2, val); };
+                var isBotCut = (p2Cut.indexOf(val) !== -1);
+                if (gameMode === 'bot') {
+                    btn2.className = 'cell-btn' + (isBotCut ? ' bot-cut' : '');
+                    btn2.innerText = isBotCut ? '✓ Cut' : '? cm³';
+                    btn2.disabled = true;
+                } else {
+                    btn2.className = 'cell-btn' + (isBotCut ? ' cut' : '');
+                    btn2.innerText = val + ' cm³';
+                    btn2.disabled = isBotCut;
+                    btn2.onclick = function() { handleCut(2, val); };
+                }
                 g2.appendChild(btn2);
             })(p2Ticket[i]);
         }
@@ -267,13 +266,10 @@
         fb.className = 'feedback';
         fb.innerText = 'Calculate the volume and click the matching number on your ticket!';
 
-        // If playing vs Computer, bot automatically cuts its ticket if it has the volume
         if (gameMode === 'bot') {
             if (p2Ticket.indexOf(currentChit.vol) !== -1 && p2Cut.indexOf(currentChit.vol) === -1) {
                 p2Cut.push(currentChit.vol);
                 renderTickets();
-                fb.className = 'feedback bad';
-                fb.innerText = '🤖 Computer found ' + currentChit.vol + ' cm³ on its ticket and cut it! Check your ticket!';
                 if (p2Cut.length === 9) {
                     declareWinner(p2Name);
                 }
