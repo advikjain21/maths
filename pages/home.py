@@ -269,6 +269,43 @@ elif category == "Game":
       components.html(f.read(), height=600, scrolling=True)
 
   elif "Road Multiple Game" in game_choice:
+    import base64
+    import json
+    import urllib.request
+
     st.subheader("🏎️ Road Multiple Game")
+
+    @st.cache_data(show_spinner="Loading real cars...")
+    def get_real_car_images():
+      cars = {
+          "bugatti.jpg": "Bugatti_Chiron",
+          "rolls.jpg": "Rolls-Royce_Phantom_VIII",
+          "lambo.jpg": "Lamborghini_Aventador",
+          "ferrari.jpg": "Ferrari_SF90_Stradale",
+          "porsche.jpg": "Porsche_911",
+          "bmw.jpg": "BMW_M4",
+      }
+      b64_map = {}
+      headers = {"User-Agent": "Mozilla/5.0"}
+      base_api = "https://" + "en.wikipedia.org/api/rest_v1/page/summary/"
+      for filename, wiki_title in cars.items():
+        try:
+          req = urllib.request.Request(base_api + wiki_title, headers=headers)
+          with urllib.request.urlopen(req, timeout=5) as resp:
+            data = json.loads(resp.read().decode())
+            img_url = data["thumbnail"]["source"]
+            img_req = urllib.request.Request(img_url, headers=headers)
+            with urllib.request.urlopen(img_req, timeout=5) as img_resp:
+              b64 = base64.b64encode(img_resp.read()).decode("utf-8")
+              b64_map[filename] = f"data:image/jpeg;base64,{b64}"
+        except Exception:
+          pass
+      return b64_map
+
     with open("road_multiples.html", "r", encoding="utf-8") as f:
-      components.html(f.read(), height=680, scrolling=True)
+      raw_html = f.read()
+
+    for fname, data_uri in get_real_car_images().items():
+      raw_html = raw_html.replace(fname, data_uri)
+
+    components.html(raw_html, height=700, scrolling=True)
