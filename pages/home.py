@@ -267,6 +267,6 @@ elif category == "Game":
       components.html(f.read(), height=600, scrolling=True)
 
   elif "Road Multiple Game" in game_choice:
-        st.subheader("🏎️ Road Multiple Game")
+    st.subheader("🏎️ Road Multiple Game")
     with open("road_multiples.html", "r", encoding="utf-8") as f:
       components.html(f.read(), height=680, scrolling=True)
