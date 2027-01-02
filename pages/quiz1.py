@@ -139,4 +139,5 @@ st.title("▦Volume — Tambola Game")
 
 with open("volume_tambola.html", "r", encoding="utf-8") as f:
   components.html(f.read(), height=680, scrolling=True)
+pass
 
