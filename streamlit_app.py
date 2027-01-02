@@ -22,24 +22,28 @@ def welcome_screen():
   elif selected == "Profit and Loss":
     st.switch_page(profit_loss_page)
 
-st.divider()
+  st.divider()
 
   # 2. Understanding Level Part
-st.subheader("Understanding Level in the website")
-st.write("Read & Understand — Clear, easy chapter explanations.")
-st.write("Examples & Test — Easy examples and Simple questions.")
-st.write(
+  st.subheader("Understanding Level in the website")
+  st.write("Read & Understand — Clear, easy chapter explanations.")
+  st.write("Examples & Test — Easy examples and Simple questions.")
+  st.write(
       "Games — These Fun Educational Games help your child learn topics in a"
       " new and a friendly way."
   )
-st.divider()
+
+  st.divider()
+
   # 3. What is the website about
-st.subheader("What is the website about")
-st.write(
+  st.subheader("What is the website about")
+  st.write(
       "The website is related to Maths of class 5 which includes Factors and"
       " Multiples, Volume and Profit and Loss."
   )
 
+  # Adds vertical space before the summary box
+  st.markdown('<div style="margin-top: 60px;"></div>', unsafe_allow_html=True)
   st.divider()
 
   # 4. Last Summary (Dark Blue Box)
@@ -52,6 +56,7 @@ st.write(
             border-radius: 10px;
             border-left: 6px solid #60A5FA;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            margin-top: 20px;
             margin-bottom: 40px;
         ">
             <ul style="line-height: 1.7; margin-bottom: 0;">
