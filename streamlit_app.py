@@ -34,7 +34,7 @@ def welcome_screen():
 st.subheader(" What is the website about ")
 st. write("the website is related to Maths of class 5 which includes Factors and Multiples,Volume and Profit and Loss")
 
-  st.divider()
+ st.divider()
 
   # 3. Last Summary (Dark Blue Box)
   st.markdown(
