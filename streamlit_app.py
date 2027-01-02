@@ -40,7 +40,7 @@ def welcome_screen():
                 <li><b>Mentor:</b> Nishant Jain.</li>
                 <li><b>Developer:</b> Advik Jain.</li>
                 <li><b>📞 Mobile no.:</b> 7895451577 / 9927516722.</li>
-                <li><b>✉ Email ID:</b> Nehajain.cutegirl@gmail.com.</li>
+                <li><b>✉ Email ID:</b>advik21.jain@gmail.com.</li>
             </ul>
         </div>
         """,
