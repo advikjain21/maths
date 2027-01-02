@@ -138,7 +138,10 @@ elif category == "Game":
   else:
     with open("pl_retro.html", "r", encoding="utf-8") as f:
       components.html(f.read(), height=1000)
-st.title("💰 — Budget Game")
+import streamlit as st
+import streamlit.components.v1 as components
+
+st.title("💰 Profit and Loss — ₹90,000 Budget Game")
 
 with open("pl_budget_game.html", "r", encoding="utf-8") as f:
   components.html(f.read(), height=680, scrolling=True)
