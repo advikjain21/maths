@@ -1,141 +1,3 @@
-<script>
-    var targetNum = 4;
-    var currentLane = 1; // 0 = left, 1 = middle, 2 = right
-    var lanePositions =;
-    var score = 0;
-    var lives = 3;
-    var collected = [];
-    var gameLoop = null;
-    var activeRow = [];
-    var rowY = -50;
-    var speed = 4;
-
-    function startRace() {
-        targetNum = parseInt(document.getElementById('multiple-choice').value, 10);
-        currentLane = 1;
-        score = 0;
-        lives = 3;
-        collected = [];
-        speed = 4;
-
-        document.getElementById('hud-target').innerText = 'Multiples of ' + targetNum;
-        document.getElementById('hud-score').innerText = 'Score: 0';
-        document.getElementById('hud-lives').innerText = '❤️❤️❤️';
-        document.getElementById('player-car').style.left = lanePositions[currentLane] + 'px';
-
-        document.getElementById('screen-start').classList.add('hidden');
-        document.getElementById('screen-end').classList.add('hidden');
-        document.getElementById('screen-play').classList.remove('hidden');
-
-        spawnRow();
-        if (gameLoop) { clearInterval(gameLoop); }
-        gameLoop = setInterval(updateGame, 30);
-    }
-
-    function moveLeft() {
-        if (currentLane > 0) {
-            currentLane--;
-            document.getElementById('player-car').style.left = lanePositions[currentLane] + 'px';
-        }
-    }
-
-    function moveRight() {
-        if (currentLane < 2) {
-            currentLane++;
-            document.getElementById('player-car').style.left = lanePositions[currentLane] + 'px';
-        }
-    }
-
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'ArrowLeft') { moveLeft(); }
-        if (e.key === 'ArrowRight') { moveRight(); }
-    });
-
-    function spawnRow() {
-        clearGates();
-        rowY = -50;
-        var correctLane = Math.floor(Math.random() * 3);
-        var road = document.getElementById('road');
-
-        for (var lane = 0; lane < 3; lane++) {
-            var num;
-            if (lane === correctLane) {
-                num = targetNum * (Math.floor(Math.random() * 12) + 1);
-            } else {
-                do {
-                    num = Math.floor(Math.random() * (targetNum * 12)) + 1;
-                } while (num % targetNum === 0);
-            }
-
-            var gate = document.createElement('div');
-            gate.className = 'gate';
-            gate.style.left = (lanePositions[lane] - 3) + 'px';
-            gate.style.top = rowY + 'px';
-            gate.innerText = num;
-            road.appendChild(gate);
-            activeRow.push({ el: gate, lane: lane, val: num });
-        }
-    }
-
-    function clearGates() {
-        for (var i = 0; i < activeRow.length; i++) {
-            activeRow[i].el.remove();
-        }
-        activeRow = [];
-    }
-
-    function updateGame() {
-        rowY += speed;
-        for (var i = 0; i < activeRow.length; i++) {
-            activeRow[i].el.style.top = rowY + 'px';
-        }
-
-        // Check collision when row reaches the car (y between 320 and 385)
-        if (rowY >= 325 && rowY <= 375) {
-            var hitVal = activeRow[currentLane].val;
-            var fb = document.getElementById('feedback');
-
-            if (hitVal % targetNum === 0) {
-                score += 10;
-                collected.push(hitVal);
-                fb.className = 'feedback good';
-                fb.innerText = '✅ Great! ' + hitVal + ' is a multiple of ' + targetNum + ' (+10)';
-                if (score % 30 === 0 && speed < 8) { speed += 0.5; }
-            } else {
-                lives--;
-                fb.className = 'feedback bad';
-                fb.innerText = '❌ Oops! ' + hitVal + ' is NOT a multiple of ' + targetNum;
-            }
-
-            document.getElementById('hud-score').innerText = 'Score: ' + score;
-            document.getElementById('hud-lives').innerText = lives > 0 ? '❤️'.repeat(lives) : '💔';
-
-            if (lives <= 0) {
-                endRace();
-                return;
-            }
-            spawnRow();
-        }
-    }
-
-    function endRace() {
-        clearInterval(gameLoop);
-        clearGates();
-        document.getElementById('screen-play').classList.add('hidden');
-        document.getElementById('screen-end').classList.remove('hidden');
-        document.getElementById('final-stats').innerText = 'Final Score: ' + score + ' points!';
-        document.getElementById('collected-list').innerText = collected.length > 0
-            ? 'Multiples of ' + targetNum + ' collected: ' + collected.join(', ')
-            : 'No multiples collected this run. Try again!';
-    }
-
-    function resetRace() {
-        document.getElementById('screen-end').classList.add('hidden');
-        document.getElementById('screen-start').classList.remove('hidden');
-    }
-</script>
-</body>
-</html>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -154,7 +16,6 @@
         .car-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
         @media (max-width: 550px) { .car-grid { grid-template-columns: repeat(2, 1fr); } }
         .car-card { padding: 12px 8px; border: 3px solid #ccc; border-radius: 10px; background: #f9f9f9; cursor: pointer; transition: 0.2s; }
-        .car-card:hover { transform: translateY(-2px); }
         .car-card.selected { border-color: #2e7d32; background: #e8f5e9; box-shadow: 0 3px 8px rgba(46,125,50,0.25); }
         .car-title { font-weight: bold; font-size: 15px; display: block; margin-top: 4px; }
         .car-sub { font-size: 11px; color: #555; }
@@ -166,7 +27,6 @@
         .lane-line { position: absolute; top: 0; bottom: 0; width: 4px; background: repeating-linear-gradient(to bottom, #fff 0px, #fff 18px, transparent 18px, transparent 36px); }
         .l1 { left: 124px; }
         .l2 { left: 252px; }
-        /* Custom Styled Luxury Car on Road */
         .car { position: absolute; width: 78px; height: 72px; text-align: center; user-select: none; z-index: 5; }
         .car-body { border-radius: 14px 14px 8px 8px; padding: 6px 4px; color: #fff; font-weight: bold; border: 2px solid #fff; box-shadow: 0 4px 8px rgba(0,0,0,0.5); }
         .car-brand-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; display: block; }
@@ -186,7 +46,6 @@
 </head>
 <body>
 <div class="container">
-    <!-- SCREEN 1: SETUP -->
     <div id="screen-start">
         <h1>🏎️ Road Multiples Challenge</h1>
         <div class="setup-box">
@@ -240,7 +99,6 @@
         </div>
     </div>
 
-    <!-- SCREEN 2: DRIVING ROAD -->
     <div id="screen-play" class="hidden">
         <div class="hud">
             <div id="hud-car">Bugatti (×4)</div>
@@ -280,7 +138,6 @@
         <div class="feedback" id="feedback">Touch ONLY multiples of your car number!</div>
     </div>
 
-    <!-- SCREEN 3: PUNISHMENT QUIZ (10 WRONG HITS) -->
     <div id="screen-punish" class="hidden">
         <div class="punish-banner">
             <h2>⚠️ Punishment Time! (10 Wrong Numbers Touched)</h2>
@@ -297,3 +154,11 @@
             <tbody id="punish-body"></tbody>
         </table>
         <button type="button" class="action-btn" onclick="checkPunishment()">Submit Punishment Answers</button>
+        <p id="punish-feedback" style="font-weight:bold; margin-top:10px;"></p>
+    </div>
+
+    <div id="screen-win" class="hidden">
+        <h1>🏆 Mission Complete!</h1>
+        <h3 id="win-summary"></h3>
+        <p id="win-list" style="color:#1b5e20; font-weight:bold;"></p>
+</html>
