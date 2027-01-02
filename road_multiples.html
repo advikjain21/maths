@@ -115,43 +115,14 @@
     </div>
 </div>
 <script>
+    var wikiPath = 'https://' + 'commons.wikimedia.org/wiki/Special:FilePath/';
     var carCatalog = [
-        {
-            name: 'Bugatti Chiron',
-            speed: 54,
-            color: '#0d47a1',
-            img: 'https://wikimedia.org'
-        },
-        {
-            name: 'Rolls-Royce Phantom',
-            speed: 38,
-            color: '#4a148c',
-            img: 'https://wikimedia.org'
-        },
-        {
-            name: 'Lamborghini Aventador',
-            speed: 52,
-            color: '#f57f17',
-            img: 'https://wikimedia.org'
-        },
-        {
-            name: 'Ferrari SF90',
-            speed: 50,
-            color: '#c62828',
-            img: 'https://wikimedia.org'
-        },
-        {
-            name: 'Porsche 911',
-            speed: 46,
-            color: '#2e7d32',
-            img: 'https://wikimedia.org'
-        },
-        {
-            name: 'BMW M4',
-            speed: 44,
-            color: '#212121',
-            img: 'https://wikimedia.org'
-        }
+        { name: 'Bugatti Chiron', speed: 54, img: wikiPath + 'Bugatti_Chiron_1.jpg?width=400' },
+        { name: 'Rolls-Royce Phantom', speed: 38, img: wikiPath + '2019_Rolls-Royce_Phantom_V12_Automatic_6.75.jpg?width=400' },
+        { name: 'Lamborghini Aventador', speed: 52, img: wikiPath + '2023_Lamborghini_Aventador_Ultimae.jpg?width=400' },
+        { name: 'Ferrari SF90', speed: 50, img: wikiPath + 'Red_2019_Ferrari_SF90_Stradale_(48264238897)_(cropped).jpg?width=400' },
+        { name: 'Porsche 911', speed: 46, img: wikiPath + 'Porsche_911_No_1000000,_70_Years_Porsche_Sports_Car,_Berlin_(1X7A3888).jpg?width=400' },
+        { name: 'BMW M4', speed: 44, img: wikiPath + '2021_BMW_M4_Competition_Automatic_3.0_Front.jpg?width=400' }
     ];
 
     var selectedCarObj = carCatalog[0];
