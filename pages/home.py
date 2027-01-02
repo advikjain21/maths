@@ -270,7 +270,7 @@ elif category == "Game":
     )
     with open("retro_game.html", "r", encoding="utf-8") as f:
       components.html(f.read(), height=510)
-elif game_choice == "🏎 Road Multiple Game":
-  st.subheader("🏎 Road Multiple Game")
+elif "Road Multiple Game" in game_choice:
+  st.subheader("🏎️ Road Multiple Game")
   with open("road_multiples.html", "r", encoding="utf-8") as f:
     components.html(f.read(), height=680, scrolling=True)
