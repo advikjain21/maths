@@ -1,7 +1,7 @@
 import streamlit as st
 import streamlit.components.v1 as components
 
-st.header("📤Volume")
+st.header("📤 Volume")
 
 st.sidebar.divider()
 st.sidebar.subheader("Chapter Sections")
@@ -122,22 +122,24 @@ elif category == "Quiz":
 elif category == "Game":
   v_game = st.radio(
       "Select Volume Arcade Game:",
-      ["🎮 Volume Builder Arcade", "📦 Object & Shape Volume Challenge"],
-   horizontal = True,
+      [
+          "🎮 Volume Builder Arcade",
+          "📦 Object & Shape Volume Challenge",
+          "▦ Volume Tambola Game",
+      ],
+      horizontal=True,
       key="vol_game_selector",
   )
+
   if v_game == "🎮 Volume Builder Arcade":
     with open("vol_game.html", "r", encoding="utf-8") as f:
       components.html(f.read(), height=540)
-  else:
+
+  elif v_game == "📦 Object & Shape Volume Challenge":
     with open("vol_retro.html", "r", encoding="utf-8") as f:
       components.html(f.read(), height=620)
-        import streamlit as st
-import streamlit.components.v1 as components
 
-st.title("▦Volume — Tambola Game")
-
-with open("volume_tambola.html", "r", encoding="utf-8") as f:
-  components.html(f.read(), height=680, scrolling=True)
-pass
-
+  elif "Volume Tambola Game" in v_game:
+    st.subheader("▦ Volume — Tambola Game")
+    with open("volume_tambola.html", "r", encoding="utf-8") as f:
+      components.html(f.read(), height=680, scrolling=True)
