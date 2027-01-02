@@ -128,21 +128,22 @@ elif category == "Quiz":
 elif category == "Game":
   pl_game = st.radio(
       "Select Profit & Loss Arcade Game:",
-      ["🎮 Profit & Loss Builder Arcade", "🛒 shoping game","💰 Budget Game"],
+      [
+          "🎮 Profit & Loss Builder Arcade",
+          "🛒 shoping game",
+          "💰 Budget Game",
+      ],
       horizontal=True,
-      key="pl_game_selector",
   )
-  if pl_game == "🎮 Profit & Loss Builder Arcade":
+
+  if "Builder Arcade" in pl_game:
     with open("pl_game.html", "r", encoding="utf-8") as f:
-      components.html(f.read(), height=540)
-  else:
+      components.html(f.read(), height=600, scrolling=True)
+
+  elif "shoping game" in pl_game:
     with open("pl_retro.html", "r", encoding="utf-8") as f:
-      components.html(f.read(), height=1000)
-import streamlit as st
-import streamlit.components.v1 as components
+      components.html(f.read(), height=740, scrolling=True)
 
-st.title("💰 Budget Game")
-
-with open("pl_budget_game.html", "r", encoding="utf-8") as f:
-  components.html(f.read(), height=680, scrolling=True)
-
+  elif "Budget Game" in pl_game:
+    with open("pl_budget_game.html", "r", encoding="utf-8") as f:
+      components.html(f.read(), height=680, scrolling=True)
