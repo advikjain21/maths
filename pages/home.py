@@ -244,18 +244,39 @@ elif category == "Quiz":
     else:
       st.error("Question 9: Incorrect. 342 is divisible by 9 (3 + 4 + 2 = 9).")
 
-    st.info(f"**Your Final Score: {score} / 9**")
-# Example: If your st.radio variable is named 'selected_game'
-elif "Road Multiple Game" in selected_game:
-  st.subheader("🏎️ Road Multiple Game")
-  with open("road_multiples.html", "r", encoding="utf-8") as f:
-    raw_html = f.read()
+       st.info(f"**Your Final Score: {score} / 9**")
 
-  if "<script>" not in raw_html and "var selectedBrand" in raw_html:
-    raw_html = raw_html.replace(
-        "var selectedBrand", "<script>\nvar selectedBrand", 1
-    )
-  if "</script>" not in raw_html:
-    raw_html += "\n</script>\n</body>\n</html>"
+# --- Keep your Quiz section ending cleanly above ---
 
-  components.html(raw_html, height=680, scrolling=True)
+elif category == "Game":
+  game_choice = st.radio(
+      "Select Arcade Game:",
+      [
+          "🎮 Factor Builder Arcade",
+          "🕹️ Factor Catcher 1985 (Retro)",
+          "🏎️ Road Multiple Game",
+      ],
+      horizontal=True,
+  )
+
+  if game_choice == "🎮 Factor Builder Arcade":
+    # (Keep your existing Factor Builder code here)
+    ...
+
+  elif game_choice == "🕹️ Factor Catcher 1985 (Retro)":
+    # (Keep your existing Factor Catcher code here)
+    ...
+
+  elif "Road Multiple Game" in game_choice:
+    st.subheader("🏎️ Road Multiple Game")
+    with open("road_multiples.html", "r", encoding="utf-8") as f:
+      raw_html = f.read()
+
+    if "<script>" not in raw_html and "var selectedBrand" in raw_html:
+      raw_html = raw_html.replace(
+          "var selectedBrand", "<script>\nvar selectedBrand", 1
+      )
+    if "</script>" not in raw_html:
+      raw_html += "\n</script>\n</body>\n</html>"
+
+    components.html(raw_html, height=680, scrolling=True)
