@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Road Multiples Realistic Car Game</title>
+    <title>Road Multiples Real Cars Game</title>
     <style>
         body { font-family: Arial, sans-serif; background: #e8f5e9; color: #222; margin: 0; padding: 12px; display: flex; justify-content: center; }
         .container { max-width: 860px; width: 100%; background: #fff; padding: 18px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.12); text-align: center; }
         h1, h2 { color: #1b5e20; margin-top: 0; }
         .hidden { display: none !important; }
-        .setup-box { max-width: 640px; margin: 0 auto; }
+        .setup-box { max-width: 680px; margin: 0 auto; }
         .input-group { margin: 14px 0; }
         .input-group label { display: block; font-weight: bold; margin-bottom: 8px; }
         select, input[type="number"] { padding: 10px; font-size: 16px; border-radius: 8px; border: 2px solid #2e7d32; width: 190px; text-align: center; }
-        .car-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-        .car-card { padding: 10px 6px; border: 3px solid #ccc; border-radius: 10px; background: #f9f9f9; cursor: pointer; transition: 0.2s; }
+        .car-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .car-card { padding: 8px; border: 3px solid #ccc; border-radius: 10px; background: #f9f9f9; cursor: pointer; transition: 0.2s; }
         .car-card.selected { border-color: #2e7d32; background: #e8f5e9; transform: scale(1.03); }
-        .car-title { font-weight: bold; font-size: 15px; display: block; margin-top: 4px; }
-        .car-sub { font-size: 11px; color: #555; }
+        .car-card img { width: 100%; height: 95px; object-fit: cover; border-radius: 6px; display: block; background: #1e293b; }
+        .car-title { font-weight: bold; font-size: 14px; display: block; margin-top: 6px; }
         button.action-btn { background: #2e7d32; color: #fff; border: none; padding: 12px 26px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; margin-top: 10px; }
         .hud { display: flex; justify-content: space-around; background: #263238; color: #fff; padding: 10px; border-radius: 8px; font-size: 15px; font-weight: bold; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
         .game-area { display: flex; justify-content: center; align-items: center; gap: 25px; flex-wrap: wrap; }
@@ -25,63 +25,28 @@
         .lane-line { position: absolute; top: 0; bottom: 0; width: 4px; background: repeating-linear-gradient(to bottom, #fff 0px, #fff 18px, transparent 18px, transparent 36px); }
         .l1 { left: 124px; }
         .l2 { left: 252px; }
-        /* Realistic Car Wrapper on Road */
-        .car { position: absolute; width: 64px; height: 98px; text-align: center; user-select: none; z-index: 10; transition: left 0.08s, top 0.08s; }
-        .car-num-pill { position: absolute; top: 38px; left: 50%; transform: translateX(-50%); background: #fff; color: #000; font-weight: bold; font-size: 13px; padding: 1px 6px; border-radius: 8px; border: 1.5px solid #000; z-index: 12; }
-        .num-box { position: absolute; width: 52px; height: 38px; line-height: 38px; background: #fff; color: #111; font-weight: bold; font-size: 18px; border-radius: 8px; border: 3px solid #0288d1; box-shadow: 0 3px 6px rgba(0,0,0,0.4); user-select: none; z-index: 5; }
+        .car { position: absolute; width: 92px; height: 76px; text-align: center; user-select: none; z-index: 10; transition: left 0.08s, top 0.08s; }
+        .car img { width: 92px; height: 60px; object-fit: cover; border-radius: 8px; border: 2px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.6); display: block; background: #111; }
+        .car-num-pill { background: #fbc02d; color: #000; font-weight: bold; font-size: 12px; padding: 1px 8px; border-radius: 10px; border: 1.5px solid #000; display: inline-block; margin-top: -8px; position: relative; z-index: 12; }
+        .num-box { position: absolute; width: 52px; height: 38px; line-height: 38px; background: #fff; color: #111; font-weight: bold; font-size: 18px; border-radius: 8px; border: 3px solid #0288d1; user-select: none; z-index: 5; }
         .dpad { display: grid; grid-template-columns: repeat(3, 68px); grid-template-rows: repeat(3, 58px); gap: 6px; justify-content: center; }
         .dpad button { background: #0288d1; color: #fff; border: none; border-radius: 10px; font-size: 22px; cursor: pointer; font-weight: bold; }
-        .dpad button:active { background: #01579b; transform: scale(0.95); }
         .feedback { font-size: 16px; font-weight: bold; min-height: 24px; margin-top: 10px; }
         .good { color: #2e7d32; }
         .bad { color: #c62828; }
-        /* Instant Wrong Hit Quiz Overlay */
-        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.75); display: flex; justify-content: center; align-items: center; z-index: 999; padding: 15px; }
-        .modal-box { background: #fff; border: 4px solid #c62828; border-radius: 12px; padding: 22px; max-width: 440px; width: 100%; text-align: center; box-shadow: 0 8px 25px rgba(0,0,0,0.4); }
-        .modal-box h3 { color: #c62828; margin-top: 0; }
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.78); display: flex; justify-content: center; align-items: center; z-index: 999; padding: 15px; }
+        .modal-box { background: #fff; border: 4px solid #c62828; border-radius: 12px; padding: 22px; max-width: 440px; width: 100%; text-align: center; }
         .wrong-num-display { font-size: 36px; font-weight: bold; color: #b71c1c; background: #ffebee; display: inline-block; padding: 6px 22px; border-radius: 10px; margin: 8px 0; border: 2px solid #ef9a9a; }
     </style>
 </head>
 <body>
 <div class="container">
-    <!-- SCREEN 1: SETUP -->
     <div id="screen-start">
-        <h1>🏎️ Road Multiples Challenge</h1>
+        <h1>🏎️ Road Multiples Real Car Challenge</h1>
         <div class="setup-box">
             <div class="input-group">
                 <label>1. Choose Your Real Car:</label>
-                <div class="car-grid" id="car-grid">
-                    <div class="car-card selected" onclick="selectCar('Bugatti', '#0d47a1', '#64b5f6', 52, this)">
-                        <div id="preview-bugatti"></div>
-                        <span class="car-title">Bugatti Chiron</span>
-                        <span class="car-sub">Hyper Speed • Blue</span>
-                    </div>
-                    <div class="car-card" onclick="selectCar('Rolls-Royce', '#4a148c', '#ce93d8', 38, this)">
-                        <div id="preview-rolls"></div>
-                        <span class="car-title">Rolls-Royce Phantom</span>
-                        <span class="car-sub">Luxury • Royal Purple</span>
-                    </div>
-                    <div class="car-card" onclick="selectCar('Lamborghini', '#f57f17', '#fff176', 50, this)">
-                        <div id="preview-lambo"></div>
-                        <span class="car-title">Lamborghini Aventador</span>
-                        <span class="car-sub">Turbo • Racing Gold</span>
-                    </div>
-                    <div class="car-card" onclick="selectCar('Ferrari', '#c62828', '#ef9a9a', 48, this)">
-                        <div id="preview-ferrari"></div>
-                        <span class="car-title">Ferrari SF90</span>
-                        <span class="car-sub">Sport • Crimson Red</span>
-                    </div>
-                    <div class="car-card" onclick="selectCar('Porsche', '#2e7d32', '#a5d6a7', 45, this)">
-                        <div id="preview-porsche"></div>
-                        <span class="car-title">Porsche 911</span>
-                        <span class="car-sub">Agile • Emerald Green</span>
-                    </div>
-                    <div class="car-card" onclick="selectCar('BMW', '#212121', '#90caf9', 43, this)">
-                        <div id="preview-bmw"></div>
-                        <span class="car-title">BMW M4</span>
-                        <span class="car-sub">Precision • Midnight Black</span>
-                    </div>
-                </div>
+                <div class="car-grid" id="car-grid"></div>
             </div>
 
             <div class="input-group">
@@ -98,10 +63,9 @@
         </div>
     </div>
 
-    <!-- SCREEN 2: DRIVING ROAD -->
     <div id="screen-play" class="hidden">
         <div class="hud">
-            <div id="hud-car">Bugatti (×4)</div>
+            <div id="hud-car">Bugatti Chiron (×4)</div>
             <div id="hud-progress">Multiples: 0 / 8</div>
             <div id="hud-wrong" style="color: #ff8a80;">Wrong Hits: 0</div>
         </div>
@@ -110,9 +74,9 @@
             <div class="road" id="road">
                 <div class="lane-line l1"></div>
                 <div class="lane-line l2"></div>
-                <div class="car" id="player-car" style="left: 158px; top: 315px;">
-                    <div id="road-car-svg"></div>
-                    <div class="car-num-pill" id="car-num-label">×4</div>
+                <div class="car" id="player-car" style="left: 144px; top: 330px;">
+                    <img id="road-car-img" alt="Selected Car">
+                    <div class="car-num-pill" id="car-num-label">Bugatti ×4</div>
                 </div>
             </div>
 
@@ -130,10 +94,9 @@
         <div class="feedback" id="feedback">Touch ONLY multiples of your car number!</div>
     </div>
 
-    <!-- POPUP QUIZ WHEN TOUCHING A WRONG NUMBER -->
     <div id="wrong-modal" class="modal-overlay hidden">
         <div class="modal-box">
-            <h3>⚠️ Wrong Number Touched!</h3>
+            <h3 style="color:#c62828; margin-top:0;">⚠️ Wrong Number Touched!</h3>
             <p>You hit a non-multiple of <strong id="modal-car-num">4</strong>:</p>
             <div class="wrong-num-display" id="modal-wrong-val">7</div>
             <p style="font-weight:bold;">What type of number is this?</p>
@@ -144,85 +107,107 @@
         </div>
     </div>
 
-    <!-- SCREEN 3: WIN SCREEN -->
     <div id="screen-win" class="hidden">
         <h1>🏆 Mission Complete!</h1>
         <h3 id="win-summary"></h3>
         <p id="win-list" style="color:#1b5e20; font-weight:bold;"></p>
         <button type="button" class="action-btn" onclick="resetGame()">Play Again</button>
     </div>
+</div>
 <script>
-    var selectedBrand = 'Bugatti';
-    var selectedColor = '#0d47a1';
-    var selectedStripe = '#64b5f6';
-    var carStepSpeed = 52;
+    var carCatalog = [
+        {
+            name: 'Bugatti Chiron',
+            speed: 54,
+            color: '#0d47a1',
+            img: 'https://wikimedia.org'
+        },
+        {
+            name: 'Rolls-Royce Phantom',
+            speed: 38,
+            color: '#4a148c',
+            img: 'https://wikimedia.org'
+        },
+        {
+            name: 'Lamborghini Aventador',
+            speed: 52,
+            color: '#f57f17',
+            img: 'https://wikimedia.org'
+        },
+        {
+            name: 'Ferrari SF90',
+            speed: 50,
+            color: '#c62828',
+            img: 'https://wikimedia.org'
+        },
+        {
+            name: 'Porsche 911',
+            speed: 46,
+            color: '#2e7d32',
+            img: 'https://wikimedia.org'
+        },
+        {
+            name: 'BMW M4',
+            speed: 44,
+            color: '#212121',
+            img: 'https://wikimedia.org'
+        }
+    ];
+
+    var selectedCarObj = carCatalog[0];
     var carNum = 4;
     var targetGoal = 8;
     var collectedMultiples = new Array();
     var wrongCount = 0;
     var currentWrongNumber = 0;
-    var carX = 158;
-    var carY = 315;
+    var carX = 144;
+    var carY = 330;
     var itemsOnRoad = new Array();
     var gameTimer = null;
     var spawnCounter = 0;
 
-    // Generates a realistic top-down sports/luxury car SVG
-    function buildCarSVG(bodyColor, stripeColor, width, height) {
-        return '<svg width="' + width + '" height="' + height + '" viewBox="0 0 64 98" xmlns="http://w3.org">' +
-            // Tires
-            '<rect x="3" y="16" width="7" height="18" rx="3" fill="#111"/>' +
-            '<rect x="54" y="16" width="7" height="18" rx="3" fill="#111"/>' +
-            '<rect x="3" y="64" width="7" height="18" rx="3" fill="#111"/>' +
-            '<rect x="54" y="64" width="7" height="18" rx="3" fill="#111"/>' +
-            // Car Body
-            '<path d="M14 8 Q32 2 50 8 L55 28 L55 82 Q55 92 46 93 L18 93 Q9 92 9 82 L9 28 Z" fill="' + bodyColor + '" stroke="#fff" stroke-width="1.5"/>' +
-            // Racing Stripe
-            '<rect x="28" y="6" width="8" height="85" fill="' + stripeColor + '" opacity="0.65"/>' +
-            // Front Windshield
-            '<path d="M16 28 Q32 22 48 28 L45 42 Q32 39 19 42 Z" fill="#1a237e" stroke="#90caf9" stroke-width="1"/>' +
-            // Roof
-            '<rect x="18" y="43" width="28" height="24" rx="5" fill="' + bodyColor + '" stroke="#ffffff55" stroke-width="1"/>' +
-            // Rear Window
-            '<path d="M19 68 Q32 71 45 68 L47 79 Q32 82 17 79 Z" fill="#1a237e" stroke="#90caf9" stroke-width="1"/>' +
-            // Headlights
-            '<ellipse cx="16" cy="11" rx="3" ry="5" fill="#fffde7"/>' +
-            '<ellipse cx="48" cy="11" rx="3" ry="5" fill="#fffde7"/>' +
-            // Rear Spoiler
-            '<rect x="11" y="88" width="42" height="5" rx="2" fill="#111"/>' +
-            '</svg>';
+    function buildCards() {
+        var grid = document.getElementById('car-grid');
+        grid.innerHTML = '';
+        for (var i = 0; i < carCatalog.length; i++) {
+            (function(idx) {
+                var c = carCatalog[idx];
+                var card = document.createElement('div');
+                card.className = 'car-card' + (idx === 0 ? ' selected' : '');
+                card.onclick = function() {
+                    selectedCarObj = c;
+                    var all = document.querySelectorAll('.car-card');
+                    for (var j = 0; j < all.length; j++) { all[j].classList.remove('selected'); }
+                    card.classList.add('selected');
+                };
+
+                var img = document.createElement('img');
+                img.src = c.img;
+                img.alt = c.name;
+
+                var title = document.createElement('span');
+                title.className = 'car-title';
+                title.innerText = c.name;
+
+                card.appendChild(img);
+                card.appendChild(title);
+                grid.appendChild(card);
+            })(i);
+        }
     }
 
-    // Render small realistic car previews on the selection cards
-    window.onload = function() {
-        document.getElementById('preview-bugatti').innerHTML = buildCarSVG('#0d47a1', '#64b5f6', 36, 54);
-        document.getElementById('preview-rolls').innerHTML = buildCarSVG('#4a148c', '#ce93d8', 36, 54);
-        document.getElementById('preview-lambo').innerHTML = buildCarSVG('#f57f17', '#fff176', 36, 54);
-        document.getElementById('preview-ferrari').innerHTML = buildCarSVG('#c62828', '#ef9a9a', 36, 54);
-        document.getElementById('preview-porsche').innerHTML = buildCarSVG('#2e7d32', '#a5d6a7', 36, 54);
-        document.getElementById('preview-bmw').innerHTML = buildCarSVG('#212121', '#90caf9', 36, 54);
-    };
-
-    function selectCar(brand, color, stripe, stepSpeed, cardEl) {
-        selectedBrand = brand;
-        selectedColor = color;
-        selectedStripe = stripe;
-        carStepSpeed = stepSpeed;
-        var cards = document.querySelectorAll('.car-card');
-        for (var i = 0; i < cards.length; i++) { cards[i].classList.remove('selected'); }
-        cardEl.classList.add('selected');
-    }
+    buildCards();
 
     function startGame() {
         carNum = parseInt(document.getElementById('car-number').value, 10) || 4;
         targetGoal = parseInt(document.getElementById('goal-count').value, 10) || 8;
         collectedMultiples = new Array();
         wrongCount = 0;
-        carX = 158;
-        carY = 315;
+        carX = 144;
+        carY = 330;
 
-        document.getElementById('road-car-svg').innerHTML = buildCarSVG(selectedColor, selectedStripe, 64, 98);
-        document.getElementById('car-num-label').innerText = '×' + carNum;
+        document.getElementById('road-car-img').src = selectedCarObj.img;
+        document.getElementById('car-num-label').innerText = selectedCarObj.name.split(' ')[0] + ' ×' + carNum;
         document.getElementById('player-car').style.left = carX + 'px';
         document.getElementById('player-car').style.top = carY + 'px';
         updateHUD();
@@ -242,15 +227,15 @@
     }
 
     function updateHUD() {
-        document.getElementById('hud-car').innerText = selectedBrand + ' (×' + carNum + ')';
+        document.getElementById('hud-car').innerText = selectedCarObj.name + ' (×' + carNum + ')';
         document.getElementById('hud-progress').innerText = 'Multiples: ' + collectedMultiples.length + ' / ' + targetGoal;
         document.getElementById('hud-wrong').innerText = 'Wrong Hits: ' + wrongCount;
     }
 
     function moveCar(dirX, dirY) {
         if (!document.getElementById('wrong-modal').classList.contains('hidden')) { return; }
-        carX = Math.max(10, Math.min(306, carX + dirX * carStepSpeed));
-        carY = Math.max(10, Math.min(325, carY + dirY * (carStepSpeed - 8)));
+        carX = Math.max(8, Math.min(280, carX + dirX * selectedCarObj.speed));
+        carY = Math.max(8, Math.min(345, carY + dirY * (selectedCarObj.speed - 8)));
         var carEl = document.getElementById('player-car');
         carEl.style.left = carX + 'px';
         carEl.style.top = carY + 'px';
@@ -297,8 +282,8 @@
             item.y += 4;
             item.el.style.top = item.y + 'px';
 
-            var hitX = Math.abs((carX + 32) - (item.x + 26)) < 48;
-            var hitY = Math.abs((carY + 49) - (item.y + 19)) < 56;
+            var hitX = Math.abs((carX + 46) - (item.x + 26)) < 58;
+            var hitY = Math.abs((carY + 38) - (item.y + 19)) < 46;
 
             if (hitX && hitY) {
                 item.el.remove();
@@ -370,7 +355,7 @@
             fb.innerText = '✅ Correct! ' + currentWrongNumber + ' is a ' + chosen + ' number. Keep driving!';
             resumeLoop();
         } else {
-            document.getElementById('modal-error-msg').innerText = '❌ Not quite! Think about factors of ' + currentWrongNumber + ' and try again.';
+            document.getElementById('modal-error-msg').innerText = '❌ Not quite! Check the factors of ' + currentWrongNumber + ' and try again.';
         }
     }
 
@@ -379,7 +364,7 @@
         clearRoadItems();
         document.getElementById('screen-play').classList.add('hidden');
         document.getElementById('screen-win').classList.remove('hidden');
-        document.getElementById('win-summary').innerText = 'You drove your ' + selectedBrand + ' and collected all ' + targetGoal + ' multiples of ' + carNum + '!';
+        document.getElementById('win-summary').innerText = 'You drove your ' + selectedCarObj.name + ' and collected all ' + targetGoal + ' multiples of ' + carNum + '!';
         document.getElementById('win-list').innerText = 'Multiples Collected: ' + collectedMultiples.join(', ');
     }
 
