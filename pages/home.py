@@ -248,8 +248,12 @@ elif category == "Quiz":
 if game_choice == "🎮 Factor Builder Arcade":
   # code for game 1
 
+    
+
 elif game_choice == "🕹️ Factor Catcher 1985 (Retro)":
   # code for game 2
+
+
 
 elif "Road Multiple Game" in game_choice:
   st.subheader("🏎️ Road Multiple Game")
