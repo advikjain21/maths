@@ -37,7 +37,7 @@ st. write("the website is related to Maths of class 5 which includes Factors and
 st.divider()
 
   # 3. Last Summary (Dark Blue Box)
-  st.markdown(
+st.markdown(
       """
         <div style="
             background-color: #0B3D91;
