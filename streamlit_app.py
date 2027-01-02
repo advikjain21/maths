@@ -28,10 +28,10 @@ st.write("Read & Understand — Clear, easy chapter explanations.")
 st.write("Examples & Test — Easy examples and Simple questions.")
 st.write(" Games — These Fun Educational Games help your child learn topics in a new and a freindly way.")
         
-  st.divider()
+st.divider()
 
   # Dark blue box at the end showing your details
-  st.markdown(
+st.markdown(
       """
         <div style="
             background-color: #0B3D91;
