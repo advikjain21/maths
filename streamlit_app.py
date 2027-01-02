@@ -23,10 +23,10 @@ def welcome_screen():
   # Pushes the dark blue box down so it appears only when scrolling
   st.markdown('<div style="margin-top: 80vh;"></div>', unsafe_allow_html=True)
 
-  st.write("Read & Understand — Clear, easy chapter explanations."
-           "Examples & Test — Easy examples and Simple questions."
-           " Games — These Fun Educational Games help your child learn topics in a new and a freindly way."
-          )
+  st.write("Read & Understand — Clear, easy chapter explanations.")
+  st.write("Examples & Test — Easy examples and Simple questions.)"
+  st.write(" Games — These Fun Educational Games help your child learn topics in a new and a freindly way.")
+        
   st.divider()
 
   # Dark blue box at the end showing your details
