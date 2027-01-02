@@ -245,31 +245,12 @@ elif category == "Quiz":
       st.error("Question 9: Incorrect. 342 is divisible by 9 (3 + 4 + 2 = 9).")
 
     st.info(f"**Your Final Score: {score} / 9**")
-elif category == "Game":
-  game_choice = st.radio(
-      "Select Arcade Game:",
-      ["🎮 Factor Builder Arcade", "🕹️ Factor Catcher 1985 (Retro)","🏎 Road Multiple Game"],
-      horizontal=True,
-      key="factors_game_selector",
-  )
+if game_choice == "🎮 Factor Builder Arcade":
+  # code for game 1
 
-  if game_choice == "🎮 Factor Builder Arcade":
-    st.subheader("🎮 Factor Builder Arcade Game")
-    st.write(
-        "Use **Left (←) / Right (→) arrow keys** or **move your"
-        " mouse/finger** to catch all factors!"
-    )
-    with open("game.html", "r", encoding="utf-8") as f:
-      components.html(f.read(), height=560)
+elif game_choice == "🕹️ Factor Catcher 1985 (Retro)":
+  # code for game 2
 
-  elif game_choice == "🕹️ Factor Catcher 1985 (Retro)":
-    st.subheader("🕹️ Factor Catcher 1985")
-    st.write(
-        "Select your **Number of Levels**, press **START**, and slide the"
-        " catcher!"
-    )
-    with open("retro_game.html", "r", encoding="utf-8") as f:
-      components.html(f.read(), height=510)
 elif "Road Multiple Game" in game_choice:
   st.subheader("🏎️ Road Multiple Game")
   with open("road_multiples.html", "r", encoding="utf-8") as f:
