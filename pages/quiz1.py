@@ -132,3 +132,11 @@ elif category == "Game":
   else:
     with open("vol_retro.html", "r", encoding="utf-8") as f:
       components.html(f.read(), height=620)
+        import streamlit as st
+import streamlit.components.v1 as components
+
+st.title("▦Volume — Tambola Game")
+
+with open("volume_tambola.html", "r", encoding="utf-8") as f:
+  components.html(f.read(), height=680, scrolling=True)
+
