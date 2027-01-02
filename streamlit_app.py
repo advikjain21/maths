@@ -32,7 +32,7 @@ def welcome_screen():
       "Games — These Fun Educational Games help your child learn topics in a"
       " new and a friendly way."
   )
-
+st.divider()
   # 3. What is the website about
   st.subheader("What is the website about")
   st.write(
