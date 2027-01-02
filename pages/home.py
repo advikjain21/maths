@@ -245,12 +245,12 @@ elif category == "Quiz":
       st.error("Question 9: Incorrect. 342 is divisible by 9 (3 + 4 + 2 = 9).")
 
     st.info(f"**Your Final Score: {score} / 9**")
-elif "Road Multiple Game" in game_choice:
+# Example: If your st.radio variable is named 'selected_game'
+elif "Road Multiple Game" in selected_game:
   st.subheader("🏎️ Road Multiple Game")
   with open("road_multiples.html", "r", encoding="utf-8") as f:
     raw_html = f.read()
 
-  # Automatically fix missing <script> or closing tags if cut off during copy-paste
   if "<script>" not in raw_html and "var selectedBrand" in raw_html:
     raw_html = raw_html.replace(
         "var selectedBrand", "<script>\nvar selectedBrand", 1
@@ -259,4 +259,3 @@ elif "Road Multiple Game" in game_choice:
     raw_html += "\n</script>\n</body>\n</html>"
 
   components.html(raw_html, height=680, scrolling=True)
-
