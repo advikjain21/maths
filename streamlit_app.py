@@ -34,8 +34,8 @@ def welcome_screen():
   )
 st.divider()
   # 3. What is the website about
-  st.subheader("What is the website about")
-  st.write(
+st.subheader("What is the website about")
+st.write(
       "The website is related to Maths of class 5 which includes Factors and"
       " Multiples, Volume and Profit and Loss."
   )
