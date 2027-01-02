@@ -72,7 +72,7 @@ def welcome_screen():
 
 
 welcome_page = st.Page(welcome_screen, title="Home / Chapters", default=True)
-factors_page = st.Page("pages/home.py", title="Factors and Multiples")
+factors_page = st.Page("pages/Factors and multiples.py", title="Factors and Multiples")
 volume_page = st.Page("pages/quiz1.py", title="Volume")
 profit_loss_page = st.Page("pages/quiz.py", title="Profit and Loss")
 
