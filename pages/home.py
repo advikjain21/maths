@@ -249,12 +249,13 @@ elif category == "Game":
   game_choice = st.radio(
       "Select Arcade Game:",
       ["🎮 Factor Builder Arcade", "🕹️ Factor Catcher 1985 (Retro)"],
-      ["🎮 Factor Builder Arcade", "🕹️ Factor Catcher 1985 (Retro)","🏎 Road Multiple Game"],
       horizontal=True,
       key="factors_game_selector",
   )
-@@ -270,3 +270,7 @@
-    )
+st.subheader("🎮 Factor Builder Arcade")
+    with open("game.html", "r", encoding="utf-8") as f:
+      components.html(f.read(), height=510)
+stsubheader("🕹️ Factor Catcher 1985 (Retro)")
     with open("retro_game.html", "r", encoding="utf-8") as f:
       components.html(f.read(), height=510)
 elif game_choice == "🏎 Road Multiple Game":
