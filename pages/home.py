@@ -244,9 +244,7 @@ elif category == "Quiz":
     else:
       st.error("Question 9: Incorrect. 342 is divisible by 9 (3 + 4 + 2 = 9).")
 
-       st.info(f"**Your Final Score: {score} / 9**")
-
-# --- Keep your Quiz section ending cleanly above ---
+         st.info(f"**Your Final Score: {score} / 9**")
 
 elif category == "Game":
   game_choice = st.radio(
@@ -260,12 +258,14 @@ elif category == "Game":
   )
 
   if game_choice == "🎮 Factor Builder Arcade":
-    # (Keep your existing Factor Builder code here)
-    ...
+    st.subheader("🎮 Factor Builder Arcade")
+    with open("factor_builder.html", "r", encoding="utf-8") as f:
+      components.html(f.read(), height=600, scrolling=True)
 
   elif game_choice == "🕹️ Factor Catcher 1985 (Retro)":
-    # (Keep your existing Factor Catcher code here)
-    ...
+    st.subheader("🕹️ Factor Catcher 1985 (Retro)")
+    with open("factor_catcher.html", "r", encoding="utf-8") as f:
+      components.html(f.read(), height=600, scrolling=True)
 
   elif "Road Multiple Game" in game_choice:
     st.subheader("🏎️ Road Multiple Game")
