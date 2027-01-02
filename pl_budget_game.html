@@ -3,57 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>₹90,000 Budget Profit & Loss Game</title>
+    <title>₹90,000 Life & Career Profit & Loss Simulator</title>
     <style>
-        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0fdf4; color: #1e293b; margin: 0; padding: 14px; display: flex; justify-content: center; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #eff6ff; color: #1e293b; margin: 0; padding: 14px; display: flex; justify-content: center; }
         .container { max-width: 880px; width: 100%; background: #fff; padding: 22px; border-radius: 14px; box-shadow: 0 4px 18px rgba(0,0,0,0.1); text-align: center; }
-        h1, h2 { color: #14532d; margin-top: 0; }
+        h1, h2 { color: #1e3a8a; margin-top: 0; }
         .hidden { display: none !important; }
         .setup-box { max-width: 560px; margin: 0 auto; }
         .input-group { margin: 15px 0; }
         .input-group label { display: block; font-weight: bold; margin-bottom: 6px; }
-        input[type="text"], input[type="number"] { padding: 10px; font-size: 16px; border: 2px solid #86efac; border-radius: 8px; width: 240px; text-align: center; }
+        input[type="text"], input[type="number"], select { padding: 10px; font-size: 16px; border: 2px solid #93c5fd; border-radius: 8px; width: 240px; text-align: center; }
         .avatar-grid { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
         .avatar-btn { font-size: 32px; padding: 8px 12px; border: 3px solid #cbd5e1; border-radius: 10px; background: #f8fafc; cursor: pointer; }
-        .avatar-btn.selected { border-color: #16a34a; background: #dcfce7; transform: scale(1.08); }
-        button.action-btn { background: #16a34a; color: #fff; border: none; padding: 12px 24px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; margin: 6px; }
-        button.action-btn:hover { background: #15803d; }
-        button.danger-btn { background: #dc2626; }
-        button.danger-btn:hover { background: #b91c1c; }
-        button.next-btn { background: #2563eb; }
-        button.next-btn:hover { background: #1d4ed8; }
-        .hud { display: flex; justify-content: space-around; background: #1e293b; color: #fff; padding: 12px; border-radius: 10px; font-size: 16px; font-weight: bold; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
-        .search-panel { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
-        .offer-card { background: #fffbeb; border: 3px solid #f59e0b; border-radius: 12px; padding: 18px; max-width: 520px; margin: 14px auto; }
+        .avatar-btn.selected { border-color: #2563eb; background: #dbeafe; transform: scale(1.08); }
+        button.action-btn { background: #2563eb; color: #fff; border: none; padding: 12px 24px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; margin: 6px; }
+        button.action-btn:hover { background: #1d4ed8; }
+        button.take-btn { background: #16a34a; }
+        button.take-btn:hover { background: #15803d; }
+        button.skip-btn { background: #dc2626; }
+        button.skip-btn:hover { background: #b91c1c; }
+        .hud { display: flex; justify-content: space-around; background: #0f172a; color: #fff; padding: 12px; border-radius: 10px; font-size: 15px; font-weight: bold; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
+        .life-panel { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+        .offer-card { background: #fffbeb; border: 3px solid #f59e0b; border-radius: 12px; padding: 16px; max-width: 520px; margin: 14px auto; }
         .offer-title { font-size: 20px; font-weight: bold; color: #b45309; }
-        .offer-price { font-size: 24px; font-weight: bold; color: #1e293b; margin: 8px 0; }
+        .offer-price { font-size: 22px; font-weight: bold; color: #0f172a; margin: 8px 0; }
         .offer-desc { font-size: 14px; color: #475569; margin-bottom: 12px; }
+        .log-box { background: #f1f5f9; border-radius: 8px; padding: 10px; max-width: 600px; margin: 10px auto; text-align: left; font-size: 13px; max-height: 110px; overflow-y: auto; border: 1px solid #cbd5e1; }
+        .quiz-card { background: #f0fdf4; border: 3px solid #16a34a; border-radius: 12px; padding: 20px; max-width: 540px; margin: 15px auto; }
         .feedback { font-size: 16px; font-weight: bold; min-height: 24px; margin: 10px 0; }
         .good { color: #16a34a; }
         .bad { color: #dc2626; }
-        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
-        th, td { border: 1px solid #cbd5e1; padding: 9px; text-align: center; }
-        th { background: #14532d; color: #fff; }
-        .summary-banner { padding: 16px; border-radius: 10px; font-size: 18px; font-weight: bold; margin: 15px 0; }
     </style>
 </head>
 <body>
 <div class="container">
-    <!-- SCREEN 1: SETUP -->
+    <!-- SCREEN 1: AVATAR & YEARS SETUP -->
     <div id="screen-setup">
-        <h1>💰 ₹90,000 Smart Budget: Profit & Loss</h1>
-        <p>Start with <strong>₹90,000</strong>. Type anything you want (Phone, Home, Job, Car, Shop, Gold...) and decide whether to <strong>Take</strong> or <strong>Not Take</strong>!</p>
+        <h1>🌍 ₹90,000 Life & Career Simulator</h1>
+        <p>Start your life journey with <strong>₹90,000</strong>. Type any life goal—a <strong>Job</strong>, <strong>Home</strong>, <strong>Phone</strong>, <strong>Business</strong>, or <strong>Car</strong>—and manage your money across the years!</p>
 
         <div class="setup-box">
             <div class="input-group">
-                <label>1. Choose Your Avatar:</label>
+                <label>1. Choose Your Character Avatar:</label>
                 <div class="avatar-grid">
                     <button type="button" class="avatar-btn selected" onclick="pickAvatar('🧑‍💼', this)">🧑‍💼</button>
                     <button type="button" class="avatar-btn" onclick="pickAvatar('👩‍💼', this)">👩‍💼</button>
                     <button type="button" class="avatar-btn" onclick="pickAvatar('🧑‍🎓', this)">🧑‍🎓</button>
+                    <button type="button" class="avatar-btn" onclick="pickAvatar('👩‍⚕️', this)">👩‍⚕️</button>
+                    <button type="button" class="avatar-btn" onclick="pickAvatar('🧑‍🔧', this)">🧑‍🔧</button>
                     <button type="button" class="avatar-btn" onclick="pickAvatar('🦸‍♂️', this)">🦸‍♂️</button>
-                    <button type="button" class="avatar-btn" onclick="pickAvatar('🦁', this)">🦁</button>
-                    <button type="button" class="avatar-btn" onclick="pickAvatar('🤖', this)">🤖</button>
                 </div>
             </div>
 
@@ -63,71 +61,88 @@
             </div>
 
             <div class="input-group">
-                <label for="years-input">3. Number of Years to Play (1 to 20):</label>
-                <input type="number" id="years-input" min="1" max="20" value="3">
+                <label for="years-input">3. How Many Years Do You Want to Play? (1 to 15):</label>
+                <input type="number" id="years-input" min="1" max="15" value="4">
             </div>
 
-            <button type="button" class="action-btn" onclick="startBudgetGame()">Start With ₹90,000</button>
+            <button type="button" class="action-btn" onclick="startLife()">Begin Life With ₹90,000</button>
         </div>
     </div>
 
-    <!-- SCREEN 2: YEARLY BUDGET GAME -->
+    <!-- SCREEN 2: YEARLY LIFE DECISIONS -->
     <div id="screen-play" class="hidden">
         <div class="hud">
             <div id="hud-player">🧑‍💼 Advik</div>
-            <div id="hud-year">📅 Year 1 of 3</div>
-            <div id="hud-budget" style="color: #86efac;">💵 Budget Left: ₹90,000</div>
+            <div id="hud-year">📅 Year 1 of 4</div>
+            <div id="hud-cash" style="color: #86efac;">💵 Cash: ₹90,000</div>
+            <div id="hud-job" style="color: #93c5fd;">💼 Job: None</div>
         </div>
 
-        <div class="search-panel">
-            <label for="item-query" style="font-weight:bold; display:block; margin-bottom:8px;">
-                What do you want this year? (e.g. Phone, Home, Job, Car, Laptop, Shop, Gold, Bike)
+        <div class="life-panel">
+            <label for="life-query" style="font-weight:bold; display:block; margin-bottom:8px;">
+                What do you want to pursue this year? (e.g., Phone, Home, Job, Car, Shop, Gold, Laptop)
             </label>
-            <input type="text" id="item-query" placeholder="Type Phone, Home, Job...">
-            <button type="button" class="action-btn" onclick="checkItemPrice()">🔍 Check Price</button>
+            <input type="text" id="life-query" placeholder="Type Phone, Home, Job...">
+            <button type="button" class="action-btn" onclick="askAdvisor()">💬 Get Quote</button>
 
             <div id="offer-box" class="offer-card hidden">
-                <div class="offer-title" id="offer-name">📱 Smartphone</div>
-                <div class="offer-price" id="offer-cost">Cost Price (CP): ₹25,000</div>
-                <div class="offer-desc" id="offer-hint">After 1 year, its value changes!</div>
-                <button type="button" class="action-btn" onclick="decideItem(true)">✅ Take</button>
-                <button type="button" class="action-btn danger-btn" onclick="decideItem(false)">❌ Not Take</button>
+                <div class="offer-title" id="offer-name"></div>
+                <div class="offer-price" id="offer-cost"></div>
+                <div class="offer-desc" id="offer-desc"></div>
+                <button type="button" class="action-btn take-btn" onclick="makeDecision(true)">✅ Take</button>
+                <button type="button" class="action-btn skip-btn" onclick="makeDecision(false)">❌ Not Take</button>
             </div>
         </div>
 
-        <div class="feedback" id="feedback">Type any item or job above to see its price!</div>
+        <div class="feedback" id="feedback">Enter a life choice above to see what it costs!</div>
+        <div class="log-box" id="life-log"><strong>📜 Life Journal:</strong><br>Year 1 started with ₹90,000 budget.</div>
 
-        <button type="button" class="action-btn next-btn" id="next-year-btn" onclick="advanceYear()">⏭️ Finish Year 1 & Go to Next Year</button>
+        <button type="button" class="action-btn" id="next-year-btn" onclick="nextYear()">⏭️ End Year 1 & Move to Next Year</button>
     </div>
 
-    <!-- SCREEN 3: FINAL PROFIT & LOSS REPORT -->
+    <!-- SCREEN 3: END-OF-LIFE PROFIT & LOSS CHALLENGE -->
     <div id="screen-end" class="hidden">
-        <h1>📊 Final Profit & Loss Statement</h1>
-        <div id="final-banner" class="summary-banner"></div>
-        <table>
-            <thead>
-                <tr>
-                    <th>Year</th>
-                    <th>Choice Taken</th>
-                    <th>Cost Price (CP)</th>
-                    <th>End Value (SP)</th>
-                    <th>Profit / Loss</th>
-                </tr>
-            </thead>
-            <tbody id="history-body"></tbody>
-        </table>
-        <button type="button" class="action-btn" style="margin-top: 16px;" onclick="resetBudgetGame()">Play Again</button>
+        <h1>📊 End of Journey: Calculate Your Profit or Loss!</h1>
+        <p id="end-summary" style="font-size: 17px;"></p>
+
+        <div class="quiz-card">
+            <h3>🧮 Your Final Math Check</h3>
+            <p>Starting Budget (CP): <strong>₹90,000</strong><br>
+            Final Total Wealth (SP): <strong id="final-wealth-display">₹0</strong></p>
+
+            <div class="input-group">
+                <label for="user-pl-type">Did you make a Profit or Loss?</label>
+                <select id="user-pl-type">
+                    <option value="">-- Select Profit or Loss --</option>
+                    <option value="Profit">Profit</option>
+                    <option value="Loss">Loss</option>
+                    <option value="No Profit, No Loss">No Profit, No Loss</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="user-pl-amount">By how much amount (₹)?</label>
+                <input type="number" id="user-pl-amount" placeholder="Enter amount in ₹">
+            </div>
+
+            <button type="button" class="action-btn take-btn" onclick="checkFinalMath()">Check My Answer</button>
+            <p id="quiz-result" style="font-size: 17px; font-weight: bold; margin-top: 12px;"></p>
+        </div>
+
+        <button type="button" class="action-btn" onclick="resetLife()">Play Again</button>
     </div>
 </div>
 <script>
     var chosenAvatar = '🧑‍💼';
     var playerName = 'Advik';
-    var totalYears = 3;
+    var totalYears = 4;
     var currentYear = 1;
-    var startingBudget = 90000;
-    var currentBudget = 90000;
-    var currentOffer = null;
-    var takenHistory = new Array();
+    var cash = 90000;
+    var annualSalary = 0;
+    var activeJobName = 'None';
+    var assets = new Array();
+    var pendingOption = null;
+    var finalTotalWealth = 0;
 
     function pickAvatar(emoji, btnEl) {
         chosenAvatar = emoji;
@@ -136,24 +151,31 @@
         btnEl.classList.add('selected');
     }
 
-    function startBudgetGame() {
-        var nameVal = document.getElementById('player-name').value.trim();
-        playerName = nameVal !== '' ? nameVal : 'Player';
+    function addLog(text) {
+        var box = document.getElementById('life-log');
+        box.innerHTML += '<br>• ' + text;
+        box.scrollTop = box.scrollHeight;
+    }
 
-        var yrs = parseInt(document.getElementById('years-input').value, 10);
-        if (isNaN(yrs) || yrs < 1) { yrs = 1; }
-        if (yrs > 20) { yrs = 20; }
-        totalYears = yrs;
+    function startLife() {
+        var n = document.getElementById('player-name').value.trim();
+        playerName = n !== '' ? n : 'Player';
+        var y = parseInt(document.getElementById('years-input').value, 10);
+        if (isNaN(y) || y < 1) { y = 1; }
+        if (y > 15) { y = 15; }
+        totalYears = y;
 
         currentYear = 1;
-        startingBudget = 90000;
-        currentBudget = 90000;
-        takenHistory = new Array();
-        currentOffer = null;
+        cash = 90000;
+        annualSalary = 0;
+        activeJobName = 'None';
+        assets = new Array();
+        pendingOption = null;
 
+        document.getElementById('life-log').innerHTML = '<strong>📜 Life Journal:</strong><br>Year 1 started with ₹90,000.';
         document.getElementById('offer-box').classList.add('hidden');
-        document.getElementById('item-query').value = '';
-        document.getElementById('feedback').innerText = 'Type anything you want (Phone, Home, Job, Car, Shop...) and click Check Price!';
+        document.getElementById('life-query').value = '';
+        document.getElementById('feedback').innerText = 'Type Phone, Home, Job, Car, or anything else to see its price!';
         updateHUD();
 
         document.getElementById('screen-setup').classList.add('hidden');
@@ -164,185 +186,194 @@
     function updateHUD() {
         document.getElementById('hud-player').innerText = chosenAvatar + ' ' + playerName;
         document.getElementById('hud-year').innerText = '📅 Year ' + currentYear + ' of ' + totalYears;
-        document.getElementById('hud-budget').innerText = '💵 Budget: ₹' + currentBudget.toLocaleString('en-IN');
+        document.getElementById('hud-cash').innerText = '💵 Cash: ₹' + cash.toLocaleString('en-IN');
+        document.getElementById('hud-job').innerText = '💼 Job: ' + activeJobName;
 
-        var nextBtn = document.getElementById('next-year-btn');
+        var btn = document.getElementById('next-year-btn');
         if (currentYear < totalYears) {
-            nextBtn.innerText = '⏭️ Finish Year ' + currentYear + ' & Go to Year ' + (currentYear + 1);
+            btn.innerText = '⏭️ End Year ' + currentYear + ' & Move to Year ' + (currentYear + 1);
         } else {
-            nextBtn.innerText = '🏁 Finish Year ' + currentYear + ' & See Final Profit / Loss';
+            btn.innerText = '🏁 Finish Year ' + currentYear + ' & Calculate Profit / Loss';
         }
     }
 
-    function generateOfferDetails(rawText) {
-        var key = rawText.toLowerCase();
-        if (key.indexOf('phone') !== -1 || key.indexOf('mobile') !== -1) {
-            return { label: '📱 Smartphone (' + rawText + ')', cp: 25000, sp: 16000, note: 'Electronics lose resale value over time!' };
+    function evaluateRequest(raw) {
+        var q = raw.toLowerCase();
+        if (q.indexOf('job') !== -1 || q.indexOf('work') !== -1 || q.indexOf('teacher') !== -1 || q.indexOf('engineer') !== -1 || q.indexOf('doctor') !== -1) {
+            return {
+                category: 'job',
+                title: '💼 Career: ' + raw,
+                cost: 12000,
+                salary: 22000,
+                growthRate: 1.0,
+                desc: 'Training & setup costs ₹12,000 now, and pays you ₹22,000 salary at the end of every year!'
+            };
         }
-        if (key.indexOf('home') !== -1 || key.indexOf('house') !== -1 || key.indexOf('flat') !== -1) {
-            return { label: '🏠 Home / Property (' + rawText + ')', cp: 75000, sp: 98000, note: 'Real estate property appreciates in value!' };
+        if (q.indexOf('home') !== -1 || q.indexOf('house') !== -1 || q.indexOf('flat') !== -1 || q.indexOf('land') !== -1) {
+            return {
+                category: 'asset',
+                title: '🏠 Property: ' + raw,
+                cost: 70000,
+                salary: 0,
+                growthRate: 1.15,
+                desc: 'Down payment & registration costs ₹70,000. Real estate grows in value each year!'
+            };
         }
-        if (key.indexOf('job') !== -1 || key.indexOf('work') !== -1 || key.indexOf('business') !== -1) {
-            return { label: '💼 Job / Skill Training (' + rawText + ')', cp: 10000, sp: 32000, note: 'Training & travel cost ₹10,000, earning you ₹32,000 salary!' };
+        if (q.indexOf('phone') !== -1 || q.indexOf('mobile') !== -1 || q.indexOf('iphone') !== -1) {
+            return {
+                category: 'asset',
+                title: '📱 Smartphone: ' + raw,
+                cost: 28000,
+                salary: 0,
+                growthRate: 0.72,
+                desc: 'Costs ₹28,000. Gadgets lose resale value every year!'
+            };
         }
-        if (key.indexOf('car') !== -1 || key.indexOf('bike') !== -1) {
-            return { label: '🚗 Vehicle (' + rawText + ')', cp: 55000, sp: 40000, note: 'Vehicles depreciate after purchase!' };
+        if (q.indexOf('car') !== -1 || q.indexOf('bike') !== -1) {
+            return {
+                category: 'asset',
+                title: '🚗 Vehicle: ' + raw,
+                cost: 55000,
+                salary: 0,
+                growthRate: 0.80,
+                desc: 'Costs ₹55,000. Vehicles require upkeep and lose value over time.'
+            };
         }
-        if (key.indexOf('gold') !== -1 || key.indexOf('shop') !== -1 || key.indexOf('land') !== -1) {
-            return { label: '🏆 Smart Asset (' + rawText + ')', cp: 40000, sp: 54000, note: 'Smart investments grow your wealth!' };
-        }
-        if (key.indexOf('laptop') !== -1 || key.indexOf('pc') !== -1 || key.indexOf('tv') !== -1) {
-            return { label: '💻 Gadget (' + rawText + ')', cp: 45000, sp: 30000, note: 'Gadgets lose value as newer models come out!' };
+        if (q.indexOf('shop') !== -1 || q.indexOf('business') !== -1 || q.indexOf('gold') !== -1) {
+            return {
+                category: 'asset',
+                title: '📈 Investment: ' + raw,
+                cost: 40000,
+                salary: 0,
+                growthRate: 1.18,
+                desc: 'Costs ₹40,000. Smart assets increase in value every year!'
+            };
         }
 
-        // Custom item pricing for anything else the user types
-        var randomCp = (Math.floor(Math.random() * 12) + 2) * 5000;
-        var isProfit = Math.random() < 0.5;
-        var diff = (Math.floor(Math.random() * 4) + 1) * 3000;
-        var randomSp = isProfit ? (randomCp + diff) : Math.max(2000, randomCp - diff);
+        var customCost = (Math.floor(Math.random() * 9) + 2) * 5000;
+        var grows = Math.random() < 0.5;
         return {
-            label: '🛍️ ' + rawText,
-            cp: randomCp,
-            sp: randomSp,
-            note: 'Decide wisely if this fits your ₹90,000 budget!'
+            category: 'asset',
+            title: '✨ Life Choice: ' + raw,
+            cost: customCost,
+            salary: 0,
+            growthRate: grows ? 1.12 : 0.82,
+            desc: 'Costs ₹' + customCost.toLocaleString('en-IN') + '. Will it help or hurt your final wealth?'
         };
     }
-    function checkItemPrice() {
-        var query = document.getElementById('item-query').value.trim();
+    function askAdvisor() {
+        var query = document.getElementById('life-query').value.trim();
         var fb = document.getElementById('feedback');
         if (query === '') {
             fb.className = 'feedback bad';
-            fb.innerText = '⚠️ Please type something first (like Phone, Home, or Job)!';
+            fb.innerText = '⚠️ Type something you want first (like Phone, Home, or Job)!';
             return;
         }
-
-        currentOffer = generateOfferDetails(query);
-        document.getElementById('offer-name').innerText = currentOffer.label;
-        document.getElementById('offer-cost').innerText = 'Price (CP): ₹' + currentOffer.cp.toLocaleString('en-IN');
-        document.getElementById('offer-hint').innerText = currentOffer.note;
+        pendingOption = evaluateRequest(query);
+        document.getElementById('offer-name').innerText = pendingOption.title;
+        document.getElementById('offer-cost').innerText = 'Price: ₹' + pendingOption.cost.toLocaleString('en-IN');
+        document.getElementById('offer-desc').innerText = pendingOption.desc;
         document.getElementById('offer-box').classList.remove('hidden');
-        fb.innerText = 'Click "Take" to buy/accept or "Not Take" to skip.';
+        fb.className = 'feedback';
+        fb.innerText = 'Decide wisely: click Take or Not Take.';
     }
 
-    function decideItem(isTaken) {
+    function makeDecision(takeIt) {
         var fb = document.getElementById('feedback');
-        if (!currentOffer) { return; }
+        if (!pendingOption) { return; }
 
-        if (!isTaken) {
+        if (!takeIt) {
             fb.className = 'feedback';
-            fb.innerText = '❌ You chose NOT to take ' + currentOffer.label + '. Your budget stays ₹' + currentBudget.toLocaleString('en-IN') + '.';
+            fb.innerText = '❌ You chose NOT to take ' + pendingOption.title + '.';
+            addLog('Year ' + currentYear + ': Skipped ' + pendingOption.title + '.');
             document.getElementById('offer-box').classList.add('hidden');
-            document.getElementById('item-query').value = '';
-            currentOffer = null;
+            document.getElementById('life-query').value = '';
+            pendingOption = null;
             return;
         }
 
-        if (currentBudget < currentOffer.cp) {
+        if (cash < pendingOption.cost) {
             fb.className = 'feedback bad';
-            fb.innerText = '🚫 Not enough budget! You need ₹' + currentOffer.cp.toLocaleString('en-IN') + ' but only have ₹' + currentBudget.toLocaleString('en-IN') + '.';
+            fb.innerText = '🚫 Insufficient cash! You need ₹' + pendingOption.cost.toLocaleString('en-IN') + '.';
             return;
         }
 
-        // Deduct Cost Price now, and credit the Selling Price / Return value
-        currentBudget = currentBudget - currentOffer.cp + currentOffer.sp;
-        var netChange = currentOffer.sp - currentOffer.cp;
-
-        takenHistory.push({
-            year: currentYear,
-            name: currentOffer.label,
-            cp: currentOffer.cp,
-            sp: currentOffer.sp,
-            diff: netChange
-        });
-
-        if (netChange >= 0) {
+        cash -= pendingOption.cost;
+        if (pendingOption.category === 'job') {
+            activeJobName = pendingOption.title.replace('💼 Career: ', '');
+            annualSalary = pendingOption.salary;
             fb.className = 'feedback good';
-            fb.innerText = '✅ Taken! CP = ₹' + currentOffer.cp.toLocaleString('en-IN') + ', Value = ₹' + currentOffer.sp.toLocaleString('en-IN') + ' → Profit of ₹' + netChange.toLocaleString('en-IN') + '!';
+            fb.innerText = '✅ Hired! Paid ₹' + pendingOption.cost.toLocaleString('en-IN') + ' setup. You will earn ₹' + annualSalary.toLocaleString('en-IN') + '/year!';
+            addLog('Year ' + currentYear + ': Started ' + activeJobName + ' (-₹' + pendingOption.cost.toLocaleString('en-IN') + ').');
         } else {
-            fb.className = 'feedback bad';
-            fb.innerText = '✅ Taken! CP = ₹' + currentOffer.cp.toLocaleString('en-IN') + ', Value = ₹' + currentOffer.sp.toLocaleString('en-IN') + ' → Loss of ₹' + Math.abs(netChange).toLocaleString('en-IN') + '!';
+            assets.push({ name: pendingOption.title, value: pendingOption.cost, rate: pendingOption.growthRate });
+            fb.className = 'feedback good';
+            fb.innerText = '✅ Taken! Spent ₹' + pendingOption.cost.toLocaleString('en-IN') + ' on ' + pendingOption.title + '.';
+            addLog('Year ' + currentYear + ': Acquired ' + pendingOption.title + ' (-₹' + pendingOption.cost.toLocaleString('en-IN') + ').');
         }
 
         updateHUD();
         document.getElementById('offer-box').classList.add('hidden');
-        document.getElementById('item-query').value = '';
-        currentOffer = null;
+        document.getElementById('life-query').value = '';
+        pendingOption = null;
     }
 
-    function advanceYear() {
+    function nextYear() {
+        // Apply yearly salary and asset value changes
+        if (annualSalary > 0) {
+            cash += annualSalary;
+            addLog('End of Year ' + currentYear + ': Earned +₹' + annualSalary.toLocaleString('en-IN') + ' salary from ' + activeJobName + '.');
+        }
+        for (var i = 0; i < assets.length; i++) {
+            assets[i].value = Math.round(assets[i].value * assets[i].rate);
+        }
+
         if (currentYear < totalYears) {
             currentYear++;
             document.getElementById('offer-box').classList.add('hidden');
-            document.getElementById('item-query').value = '';
-            currentOffer = null;
-            var fb = document.getElementById('feedback');
-            fb.className = 'feedback';
-            fb.innerText = '📅 Welcome to Year ' + currentYear + '! Type what you want this year.';
+            document.getElementById('life-query').value = '';
+            pendingOption = null;
+            document.getElementById('feedback').className = 'feedback';
+            document.getElementById('feedback').innerText = '📅 Welcome to Year ' + currentYear + '! Make your move.';
             updateHUD();
         } else {
-            showFinalReport();
+            finishSimulation();
         }
     }
 
-    function showFinalReport() {
+    function finishSimulation() {
+        var assetTotal = 0;
+        for (var i = 0; i < assets.length; i++) {
+            assetTotal += assets[i].value;
+        }
+        finalTotalWealth = cash + assetTotal;
+
         document.getElementById('screen-play').classList.add('hidden');
         document.getElementById('screen-end').classList.remove('hidden');
+        document.getElementById('end-summary').innerText = chosenAvatar + ' ' + playerName + ', after ' + totalYears + ' year(s), you have ₹' + cash.toLocaleString('en-IN') + ' in cash and ₹' + assetTotal.toLocaleString('en-IN') + ' in asset value.';
+        document.getElementById('final-wealth-display').innerText = '₹' + finalTotalWealth.toLocaleString('en-IN');
+        document.getElementById('quiz-result').innerText = '';
+    }
 
-        var totalDiff = currentBudget - startingBudget;
-        var banner = document.getElementById('final-banner');
+    function checkFinalMath() {
+        var userType = document.getElementById('user-pl-type').value;
+        var userAmt = parseFloat(document.getElementById('user-pl-amount').value);
+        var resEl = document.getElementById('quiz-result');
 
-        if (totalDiff > 0) {
-            banner.style.background = '#dcfce7';
-            banner.style.color = '#14532d';
-            banner.innerText = chosenAvatar + ' ' + playerName + ' ended with ₹' + currentBudget.toLocaleString('en-IN') + ' — Total PROFIT of ₹' + totalDiff.toLocaleString('en-IN') + '!';
-        } else if (totalDiff < 0) {
-            banner.style.background = '#fee2e2';
-            banner.style.color = '#991b1b';
-            banner.innerText = chosenAvatar + ' ' + playerName + ' ended with ₹' + currentBudget.toLocaleString('en-IN') + ' — Total LOSS of ₹' + Math.abs(totalDiff).toLocaleString('en-IN') + '!';
+        var diff = finalTotalWealth - 90000;
+        var actualType = diff > 0 ? 'Profit' : (diff < 0 ? 'Loss' : 'No Profit, No Loss');
+        var actualAmt = Math.abs(diff);
+
+        if (userType === actualType && (actualType === 'No Profit, No Loss' ? (isNaN(userAmt) || userAmt === 0) : userAmt === actualAmt)) {
+            resEl.style.color = '#16a34a';
+            resEl.innerText = '🎉 Spot on! You achieved a ' + actualType + ' of ₹' + actualAmt.toLocaleString('en-IN') + '!';
         } else {
-            banner.style.background = '#e2e8f0';
-            banner.style.color = '#1e293b';
-            banner.innerText = chosenAvatar + ' ' + playerName + ' ended with ₹90,000 — No Profit, No Loss!';
-        }
-
-        var tbody = document.getElementById('history-body');
-        tbody.innerHTML = '';
-
-        if (takenHistory.length === 0) {
-            var tr = document.createElement('tr');
-            var td = document.createElement('td');
-            td.colSpan = 5;
-            td.innerText = 'You did not take any items across ' + totalYears + ' year(s).';
-            tr.appendChild(td);
-            tbody.appendChild(tr);
-            return;
-        }
-
-        for (var i = 0; i < takenHistory.length; i++) {
-            var row = takenHistory[i];
-            var tr = document.createElement('tr');
-
-            var tdY = document.createElement('td'); tdY.innerText = 'Year ' + row.year;
-            var tdN = document.createElement('td'); tdN.innerText = row.name;
-            var tdCp = document.createElement('td'); tdCp.innerText = '₹' + row.cp.toLocaleString('en-IN');
-            var tdSp = document.createElement('td'); tdSp.innerText = '₹' + row.sp.toLocaleString('en-IN');
-            var tdRes = document.createElement('td');
-            tdRes.style.fontWeight = 'bold';
-
-            if (row.diff >= 0) {
-                tdRes.style.color = '#16a34a';
-                tdRes.innerText = 'Profit +₹' + row.diff.toLocaleString('en-IN');
-            } else {
-                tdRes.style.color = '#dc2626';
-                tdRes.innerText = 'Loss -₹' + Math.abs(row.diff).toLocaleString('en-IN');
-            }
-
-            tr.appendChild(tdY); tr.appendChild(tdN); tr.appendChild(tdCp); tr.appendChild(tdSp); tr.appendChild(tdRes);
-            tbody.appendChild(tr);
+            resEl.style.color = '#dc2626';
+            resEl.innerText = '❌ Not quite! Compare ₹' + finalTotalWealth.toLocaleString('en-IN') + ' (Final) with ₹90,000 (Start) and try again.';
         }
     }
 
-    function resetBudgetGame() {
+    function resetLife() {
         document.getElementById('screen-end').classList.add('hidden');
         document.getElementById('screen-setup').classList.remove('hidden');
     }
