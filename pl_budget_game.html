@@ -37,7 +37,7 @@
 <div class="container">
     <div id="screen-setup">
         <h1>🌍 ₹90,000 Life & Career Simulator</h1>
-        <p>Start your journey with <strong>₹90,000</strong>. Type any goal—a <strong>Job</strong>, <strong>Home</strong>, <strong>Phone</strong>, <strong>Business</strong>, or <strong>Car</strong>—and manage your money across the years!</p>
+        <p>Start your journey with <strong>₹90,000</strong>. Type anything—open a <strong>Shop</strong>, start a <strong>Business</strong>, play <strong>Cricket / Football</strong>, get a <strong>Job</strong>, or buy a <strong>Home / Phone</strong>!</p>
 
         <div class="setup-box">
             <div class="input-group">
@@ -71,14 +71,14 @@
             <div id="hud-player">🧑‍💼 Advik</div>
             <div id="hud-year">📅 Year 1 of 4</div>
             <div id="hud-cash" style="color: #86efac;">💵 Cash: ₹90,000</div>
-            <div id="hud-job" style="color: #93c5fd;">💼 Job: None</div>
+            <div id="hud-income" style="color: #93c5fd;">📈 Yearly Income: ₹0</div>
         </div>
 
         <div class="life-panel">
             <label for="life-query" style="font-weight:bold; display:block; margin-bottom:8px;">
-                What do you want to pursue this year? (e.g., Phone, Home, Job, Car, Shop, Gold, Laptop)
+                What do you want to do this year? (e.g., Open a Shop, Own Business, Playing Cricket, Playing Football, Phone, Home, Job)
             </label>
-            <input type="text" id="life-query" placeholder="Type Phone, Home, Job...">
+            <input type="text" id="life-query" placeholder="Type Shop, Business, Cricket, Home...">
             <button type="button" class="action-btn" onclick="askAdvisor()">💬 Get Quote</button>
 
             <div id="offer-box" class="offer-card hidden">
@@ -133,8 +133,8 @@
     var totalYears = 4;
     var currentYear = 1;
     var cash = 90000;
-    var annualSalary = 0;
-    var activeJobName = 'None';
+    var annualIncome = 0;
+    var annualExpense = 0;
     var assets = new Array();
     var pendingOption = null;
     var finalTotalWealth = 0;
@@ -162,15 +162,15 @@
 
         currentYear = 1;
         cash = 90000;
-        annualSalary = 0;
-        activeJobName = 'None';
+        annualIncome = 0;
+        annualExpense = 0;
         assets = new Array();
         pendingOption = null;
 
         document.getElementById('life-log').innerHTML = '<strong>📜 Life Journal:</strong><br>Year 1 started with ₹90,000.';
         document.getElementById('offer-box').classList.add('hidden');
         document.getElementById('life-query').value = '';
-        document.getElementById('feedback').innerText = 'Type Phone, Home, Job, Car, or anything else to see its price!';
+        document.getElementById('feedback').innerText = 'Type Open a Shop, Own Business, Cricket, Football, Phone, Home, or Job!';
         updateHUD();
 
         document.getElementById('screen-setup').classList.add('hidden');
@@ -182,7 +182,8 @@
         document.getElementById('hud-player').innerText = chosenAvatar + ' ' + playerName;
         document.getElementById('hud-year').innerText = '📅 Year ' + currentYear + ' of ' + totalYears;
         document.getElementById('hud-cash').innerText = '💵 Cash: ₹' + cash.toLocaleString('en-IN');
-        document.getElementById('hud-job').innerText = '💼 Job: ' + activeJobName;
+        var netYearly = annualIncome - annualExpense;
+        document.getElementById('hud-income').innerText = '📈 Net/Yr: ' + (netYearly >= 0 ? '+₹' : '-₹') + Math.abs(netYearly).toLocaleString('en-IN');
 
         var btn = document.getElementById('next-year-btn');
         if (currentYear < totalYears) {
@@ -194,31 +195,112 @@
 
     function evaluateRequest(raw) {
         var q = raw.toLowerCase();
+
+        // 1. Opening any type of shop on own rupees -> earn much
+        if (q.indexOf('shop') !== -1 || q.indexOf('store') !== -1 || q.indexOf('bakery') !== -1 || q.indexOf('cafe') !== -1 || q.indexOf('salon') !== -1 || q.indexOf('stall') !== -1) {
+            return {
+                category: 'income',
+                title: '🏪 Own Shop: ' + raw,
+                cost: 30000,
+                yearlyGain: 35000,
+                yearlyLoss: 0,
+                growthRate: 1.10,
+                desc: '🌟 Opening your own shop on your own rupees—you will earn much! Setup costs ₹30,000 and brings +₹35,000 profit every year!'
+            };
+        }
+
+        // 2. Playing sports (cricket, football, etc.) -> requires too much rupees
+        if (q.indexOf('cricket') !== -1 || q.indexOf('football') !== -1 || q.indexOf('sport') !== -1 || q.indexOf('tennis') !== -1 || q.indexOf('badminton') !== -1 || q.indexOf('hockey') !== -1 || q.indexOf('basketball') !== -1 || q.indexOf('play') !== -1) {
+            return {
+                category: 'expense',
+                title: '🏏 Sports: ' + raw,
+                cost: 65000,
+                yearlyGain: 0,
+                yearlyLoss: 8000,
+                growthRate: 0.50,
+                desc: '⚠️ Playing sports adds too much rupees! Kit, stadium fees, and coaching cost ₹65,000 upfront plus ₹8,000/year in expenses!'
+            };
+        }
+
+        // 3. Own business -> get some money
+        if (q.indexOf('business') !== -1 || q.indexOf('startup') !== -1 || q.indexOf('company') !== -1 || q.indexOf('factory') !== -1) {
+            return {
+                category: 'income',
+                title: '💼 Own Business: ' + raw,
+                cost: 35000,
+                yearlyGain: 25000,
+                yearlyLoss: 0,
+                growthRate: 1.08,
+                desc: '💰 Starting your own business—you will get some good money! Invest ₹35,000 now and earn +₹25,000 every year!'
+            };
+        }
+
         if (q.indexOf('job') !== -1 || q.indexOf('work') !== -1 || q.indexOf('teacher') !== -1 || q.indexOf('engineer') !== -1 || q.indexOf('doctor') !== -1) {
-            return { category: 'job', title: '💼 Career: ' + raw, cost: 12000, salary: 22000, growthRate: 1.0, desc: 'Training & setup costs ₹12,000 now, and pays you ₹22,000 salary at the end of every year!' };
+            return {
+                category: 'income',
+                title: '👔 Job: ' + raw,
+                cost: 12000,
+                yearlyGain: 20000,
+                yearlyLoss: 0,
+                growthRate: 1.0,
+                desc: 'Training & travel costs ₹12,000 now, and pays you +₹20,000 salary every year!'
+            };
         }
+
         if (q.indexOf('home') !== -1 || q.indexOf('house') !== -1 || q.indexOf('flat') !== -1 || q.indexOf('land') !== -1) {
-            return { category: 'asset', title: '🏠 Property: ' + raw, cost: 70000, salary: 0, growthRate: 1.15, desc: 'Down payment & registration costs ₹70,000. Real estate grows in value each year!' };
+            return {
+                category: 'asset',
+                title: '🏠 Property: ' + raw,
+                cost: 70000,
+                yearlyGain: 0,
+                yearlyLoss: 0,
+                growthRate: 1.15,
+                desc: 'Down payment costs ₹70,000. Real estate grows in value each year!'
+            };
         }
+
         if (q.indexOf('phone') !== -1 || q.indexOf('mobile') !== -1 || q.indexOf('iphone') !== -1) {
-            return { category: 'asset', title: '📱 Smartphone: ' + raw, cost: 28000, salary: 0, growthRate: 0.72, desc: 'Costs ₹28,000. Gadgets lose resale value every year!' };
+            return {
+                category: 'asset',
+                title: '📱 Smartphone: ' + raw,
+                cost: 28000,
+                yearlyGain: 0,
+                yearlyLoss: 0,
+                growthRate: 0.72,
+                desc: 'Costs ₹28,000. Gadgets lose resale value every year!'
+            };
         }
+
         if (q.indexOf('car') !== -1 || q.indexOf('bike') !== -1) {
-            return { category: 'asset', title: '🚗 Vehicle: ' + raw, cost: 55000, salary: 0, growthRate: 0.80, desc: 'Costs ₹55,000. Vehicles require upkeep and lose value over time.' };
+            return {
+                category: 'asset',
+                title: '🚗 Vehicle: ' + raw,
+                cost: 55000,
+                yearlyGain: 0,
+                yearlyLoss: 0,
+                growthRate: 0.80,
+                desc: 'Costs ₹55,000. Vehicles require upkeep and lose value over time.'
+            };
         }
-        if (q.indexOf('shop') !== -1 || q.indexOf('business') !== -1 || q.indexOf('gold') !== -1) {
-            return { category: 'asset', title: '📈 Investment: ' + raw, cost: 40000, salary: 0, growthRate: 1.18, desc: 'Costs ₹40,000. Smart assets increase in value every year!' };
-        }
-        var customCost = (Math.floor(Math.random() * 9) + 2) * 5000;
+
+        var customCost = (Math.floor(Math.random() * 8) + 2) * 5000;
         var grows = Math.random() < 0.5;
-        return { category: 'asset', title: '✨ Life Choice: ' + raw, cost: customCost, salary: 0, growthRate: grows ? 1.12 : 0.82, desc: 'Costs ₹' + customCost.toLocaleString('en-IN') + '. Will it help or hurt your final wealth?' };
+        return {
+            category: 'asset',
+            title: '✨ Life Choice: ' + raw,
+            cost: customCost,
+            yearlyGain: 0,
+            yearlyLoss: 0,
+            growthRate: grows ? 1.12 : 0.82,
+            desc: 'Costs ₹' + customCost.toLocaleString('en-IN') + '. Decide wisely if it fits your budget!'
+        };
     }
     function askAdvisor() {
         var query = document.getElementById('life-query').value.trim();
         var fb = document.getElementById('feedback');
         if (query === '') {
             fb.className = 'feedback bad';
-            fb.innerText = '⚠️ Type something you want first (like Phone, Home, or Job)!';
+            fb.innerText = '⚠️ Type something you want first (like Shop, Business, Cricket, Home, or Phone)!';
             return;
         }
         pendingOption = evaluateRequest(query);
@@ -246,17 +328,22 @@
 
         if (cash < pendingOption.cost) {
             fb.className = 'feedback bad';
-            fb.innerText = '🚫 Insufficient cash! You need ₹' + pendingOption.cost.toLocaleString('en-IN') + '.';
+            fb.innerText = '🚫 Not enough rupees! You need ₹' + pendingOption.cost.toLocaleString('en-IN') + ' but only have ₹' + cash.toLocaleString('en-IN') + '.';
             return;
         }
 
         cash -= pendingOption.cost;
-        if (pendingOption.category === 'job') {
-            activeJobName = pendingOption.title.replace('💼 Career: ', '');
-            annualSalary = pendingOption.salary;
+        annualIncome += pendingOption.yearlyGain;
+        annualExpense += pendingOption.yearlyLoss;
+
+        if (pendingOption.yearlyGain > 0) {
             fb.className = 'feedback good';
-            fb.innerText = '✅ Hired! Paid ₹' + pendingOption.cost.toLocaleString('en-IN') + ' setup. You will earn ₹' + annualSalary.toLocaleString('en-IN') + '/year!';
-            addLog('Year ' + currentYear + ': Started ' + activeJobName + ' (-₹' + pendingOption.cost.toLocaleString('en-IN') + ').');
+            fb.innerText = '✅ Taken! Spent ₹' + pendingOption.cost.toLocaleString('en-IN') + '. You will earn +₹' + pendingOption.yearlyGain.toLocaleString('en-IN') + '/year!';
+            addLog('Year ' + currentYear + ': Started ' + pendingOption.title + ' (-₹' + pendingOption.cost.toLocaleString('en-IN') + ', +₹' + pendingOption.yearlyGain.toLocaleString('en-IN') + '/yr).');
+        } else if (pendingOption.yearlyLoss > 0) {
+            fb.className = 'feedback bad';
+            fb.innerText = '✅ Taken! Spent ₹' + pendingOption.cost.toLocaleString('en-IN') + ' (High sports cost + ₹' + pendingOption.yearlyLoss.toLocaleString('en-IN') + '/yr fees).';
+            addLog('Year ' + currentYear + ': Joined ' + pendingOption.title + ' (-₹' + pendingOption.cost.toLocaleString('en-IN') + ').');
         } else {
             assets.push({ name: pendingOption.title, value: pendingOption.cost, rate: pendingOption.growthRate });
             fb.className = 'feedback good';
@@ -271,9 +358,13 @@
     }
 
     function nextYear() {
-        if (annualSalary > 0) {
-            cash += annualSalary;
-            addLog('End of Year ' + currentYear + ': Earned +₹' + annualSalary.toLocaleString('en-IN') + ' salary from ' + activeJobName + '.');
+        if (annualIncome > 0) {
+            cash += annualIncome;
+            addLog('End of Year ' + currentYear + ': Earned +₹' + annualIncome.toLocaleString('en-IN') + ' from your shop/business/job!');
+        }
+        if (annualExpense > 0) {
+            cash = Math.max(0, cash - annualExpense);
+            addLog('End of Year ' + currentYear + ': Paid -₹' + annualExpense.toLocaleString('en-IN') + ' in yearly sports fees.');
         }
         for (var i = 0; i < assets.length; i++) {
             assets[i].value = Math.round(assets[i].value * assets[i].rate);
